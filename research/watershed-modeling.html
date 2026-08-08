@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watershed &amp; land modeling — Sandip Pantha</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../index.html#research">All research</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero" style="background-image:url('https://images.pexels.com/photos/8877747/pexels-photo-8877747.jpeg?auto=compress&cs=tinysrgb&w=1600');">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../index.html#research">← Back to research</a>
+    <h1>Watershed &amp; land modeling</h1>
+    <div class="subhero-meta"><span>2024 – 2026</span><span>Marshyangdi, Kandra &amp; Bheri basins, Nepal</span></div>
+  </div>
+</section>
+
+<section style="padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Overview</p>
+    <p style="font-size:16.5px;max-width:700px;color:var(--text);">Three complementary modeling projects on how land and water interact at the basin scale: prioritizing sub-watersheds by morphometric risk, estimating soil erosion to target conservation, and modeling how land-use change reshapes hydrological response.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <p class="eyebrow-label" style="color:var(--teal);">Project 01</p>
+    <h2 class="section-title" style="font-size:26px;margin-bottom:18px;">Soil erosion estimation using RUSLE modeling — Kandra sub-river basin, Nepal</h2>
+    <p style="font-size:15.5px;max-width:760px;color:var(--text-dim);margin-bottom:32px;">Reliable estimation of soil erosion is essential for identifying erosion-prone areas and supporting the development of effective soil and water conservation strategies. This study examines decadal changes (2003–2023) in soil erosion by analyzing spatial and temporal variations in soil loss in the Kandra sub-river basin using the Revised Universal Soil Loss Equation (RUSLE) model integrated with a Geographic Information System.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr 1fr;margin-bottom:28px;">
+      <div class="map-slot" style="aspect-ratio:4/3.2;"><img src="images/kandra/study-area-map.webp" alt="Study area map of the Kandra watershed, Nepal"></div>
+      <div class="map-slot" style="aspect-ratio:4/3.2;"><img src="images/kandra/rusle-factors.webp" alt="RUSLE R, K, LS and P factor maps for the Kandra basin"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:-10px 0 36px;">Left: study area location within Nepal and Sudurpaschim Province. Right: RUSLE input factors — rainfall erosivity (R), soil erodibility (K), slope length-steepness (LS), and support practice (P).</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:16/6;"><img src="images/kandra/soil-loss-2003-2013-2023.webp" alt="Annual soil loss maps for the Kandra basin, 2003, 2013 and 2023"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 36px;">Annual soil loss (t ha⁻¹ yr⁻¹) for (A) 2003, (B) 2013, and (C) 2023 — ranging 0–52.08, 0–61.08, and 0–59.85 t ha⁻¹ yr⁻¹ respectively.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:16/6;"><img src="images/kandra/c-factor-2003-2013-2023.webp" alt="Cover management C-factor maps for the Kandra basin, 2003, 2013 and 2023"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 36px;">Cover-management (C) factor for (A) 2003, (B) 2013, and (C) 2023, reflecting land-cover change across the two decades.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:16/6;"><img src="images/kandra/land-cover.webp" alt="Land cover maps for the Kandra basin, 2003, 2013 and 2023"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 36px;">Land cover for (A) 2003, (B) 2013, and (C) 2023.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:16/6;"><img src="images/kandra/severity-classes.webp" alt="Erosion severity class maps for the Kandra basin, 2003, 2013 and 2023"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 36px;">Erosion severity classes for (A) 2003, (B) 2013, and (C) 2023. Areas of very severe erosion (&gt;20 t ha⁻¹ yr⁻¹) declined from 2.34 ha in 2003 to 1.62 ha in 2023.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr 1fr;">
+      <div class="map-slot" style="aspect-ratio:4/3.2;"><img src="images/kandra/erosion-trend.webp" alt="Erosion trend map for the Kandra basin, increasing versus decreasing"></div>
+      <div class="map-slot" style="aspect-ratio:4/3.2;"><img src="images/kandra/conservation-priority.webp" alt="Conservation priority map for the Kandra basin"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 8px;">Left: 2003–2023 erosion trend by pixel. Right: conservation priority levels — the northern Siwalik region emerges as the most erosion-prone area due to steep slopes, high rainfall erosivity, and land-cover conditions.</p>
+  </div>
+</section>
+
+<section style="padding-top:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label" style="color:var(--gold);">Project 02</p>
+    <h2 class="section-title" style="font-size:26px;margin-bottom:18px;">Sub-watershed prioritization for soil and water conservation in the Marshyangdi watershed</h2>
+    <p style="font-size:15.5px;max-width:760px;color:var(--text-dim);margin-bottom:32px;">Sub-watershed prioritization has gained momentum globally due to escalating erosion and water scarcity driven by population growth, climate change, and shifting land use. This study identifies the sub-watersheds within the Marshyangdi watershed most susceptible to erosion and runoff-driven land degradation, using nineteen morphometric parameters derived from DEM-based GIS analysis, combined with two statistical weight-assignment models — Principal Component Analysis (PCA) and an integrated PCA-Weighted Sum Analysis (PCA-WSA) — across ten delineated sub-watersheds (SW1–SW10).</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr 1fr;margin-bottom:28px;">
+      <div class="map-slot" style="aspect-ratio:4/2.9;"><img src="images/marshyangdi/dem-landcover.webp" alt="Marshyangdi watershed elevation (DEM) and land cover maps"></div>
+      <div class="map-slot" style="aspect-ratio:4/2.9;"><img src="images/marshyangdi/sub-watersheds-stream-order.webp" alt="Marshyangdi ten sub-watersheds SW1 to SW10 with stream order"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:-10px 0 36px;">Left: (a) DEM and drainage network, (b) land cover across the watershed. Right: the ten delineated sub-watersheds (SW1–SW10) with Strahler stream order.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;margin-bottom:8px;">
+      <div class="map-slot" style="aspect-ratio:16/8;"><img src="images/marshyangdi/morphometric-ranking-category.webp" alt="Baseline morphometric priority ranking and category map"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 36px;">Baseline morphometric analysis: (a) priority ranking and (b) priority category by sub-watershed — this method flagged SW2, SW3, and SW9 as high-priority.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;margin-bottom:8px;">
+      <div class="map-slot" style="aspect-ratio:16/8;"><img src="images/marshyangdi/pca-ranking-category.webp" alt="PCA priority ranking and category map"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 36px;">Principal Component Analysis (PCA): (a) ranking and (b) category — flagging SW4, SW5, SW6, and SW9 as high-priority.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:16/8;"><img src="images/marshyangdi/pca-wsa-ranking-category.webp" alt="PCA-WSA priority ranking and category map"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 8px;">Integrated PCA-Weighted Sum Analysis (PCA-WSA): (a) ranking and (b) category — flagging SW4, SW5, SW6, SW7, and SW9 as high-priority. All three methods converged on SW9 as the common highest-priority sub-watershed, marked by high bifurcation ratio, ruggedness, and drainage density.</p>
+
+    <ul class="conf-list" style="margin-top:24px;">
+      <li><b>Sub-watershed prioritization of Marshyangdi river watershed using morphometric parameters</b> <span>· Hydrology Research, under review</span></li>
+    </ul>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <p class="eyebrow-label" style="color:var(--ember);">Project 03</p>
+    <h2 class="section-title" style="font-size:24px;margin-bottom:16px;">Hydrological response to land-use change — Bheri River Basin</h2>
+    <p style="font-size:15px;max-width:700px;color:var(--text-dim);margin-bottom:24px;">SWAT modeling of how land-use and land-cover change reshape hydrological response in the Bheri River Basin.</p>
+    <div class="map-gallery">
+      <div class="map-slot"><div class="slot-label">Send me your SWAT model output map and I'll place it here</div></div>
+      <div class="map-slot"><div class="slot-label">Send me a land-use change figure and I'll place it here</div></div>
+    </div>
+    <ul class="conf-list" style="margin-top:24px;">
+      <li><b>Assessment of hydrological responses to land use and land cover changes in Bheri River Basin using SWAT model</b> <span>· Journal of Sedimentary Environments, under review</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+</body>
+</html>

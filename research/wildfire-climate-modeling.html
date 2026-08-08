@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wildfire–climate spatial modeling — Sandip Pantha</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../index.html#research">All research</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero" style="background-image:url('https://images.pexels.com/photos/20759661/pexels-photo-20759661.jpeg?auto=compress&cs=tinysrgb&w=1600');">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../index.html#research">← Back to research</a>
+    <h1>Wildfire–climate spatial modeling</h1>
+    <div class="subhero-meta"><span>Spring 2026</span><span>Wyoming &amp; Teton County</span><span>GIST 5220 — Spatial Modeling &amp; Data Analysis</span></div>
+  </div>
+</section>
+
+<section style="padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Overview</p>
+    <p style="font-size:16.5px;max-width:760px;color:var(--text);">Wildfire activity has intensified across the western United States as fuel aridity rises and fire seasons lengthen. Wyoming is highly exposed — since 1980, roughly 68% of the state's disaster declarations have been wildfire-related — yet it remains understudied relative to neighboring states. This project analyzes the spatial and temporal patterns of wildfire hotspots across Wyoming and evaluates how temperature, precipitation, drought severity (SPEI), and vegetation condition shape wildfire occurrence, using VIIRS active fire detections, PRISM climate data, and geographically weighted statistical models.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;margin-top:32px;">
+      <div class="map-slot" style="aspect-ratio:16/10;"><img src="images/wildfire-climate/study-area.webp" alt="Study area map of northwest Wyoming for the wildfire-climate analysis"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 8px;">Study area: northwest Wyoming, spanning Yellowstone and Grand Teton National Parks through the Bighorn Basin — the region analyzed for wildfire hotspots and, at finer resolution, Teton County for the GWR/GWLR modeling stage.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Data used</p>
+    <div class="timeline" style="border-top:1px solid var(--line);">
+      <div class="tl-item" style="grid-template-columns:190px 1fr;">
+        <div class="tl-date">VIIRS Active Fire</div>
+        <div><p class="tl-org" style="margin:0;">~375 m · NASA FIRMS — primary fire-point inventory for hotspot detection (Getis-Ord Gi*)</p></div>
+      </div>
+      <div class="tl-item" style="grid-template-columns:190px 1fr;">
+        <div class="tl-date">PRISM Climate</div>
+        <div><p class="tl-org" style="margin:0;">~800 m · NOAA NCEI / PRISM Climate Group — temperature and precipitation, independent variables for GWR</p></div>
+      </div>
+      <div class="tl-item" style="grid-template-columns:190px 1fr;">
+        <div class="tl-date">Landsat 8/9 OLI</div>
+        <div><p class="tl-org" style="margin:0;">30 m · USGS EarthExplorer / MRLC — surface reflectance used to derive NDVI for fuel moisture and vegetation stress</p></div>
+      </div>
+      <div class="tl-item" style="grid-template-columns:190px 1fr;">
+        <div class="tl-date">CERES Radiation</div>
+        <div><p class="tl-org" style="margin:0;">NASA Earthdata — solar radiation and surface energy balance</p></div>
+      </div>
+      <div class="tl-item" style="grid-template-columns:190px 1fr;border-bottom:none;">
+        <div class="tl-date">SPEI Drought Index</div>
+        <div><p class="tl-org" style="margin:0;">Global SPEI Database / derived from PRISM — multi-scalar (1, 3, 6, 12-month) drought severity</p></div>
+      </div>
+    </div>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;margin-top:32px;">
+      <div class="map-slot" style="aspect-ratio:2/3;max-width:420px;margin:0 auto;"><img src="images/wildfire-climate/methodology-flowchart.webp" alt="Methodological flowchart: data acquisition through spatial modeling and risk mapping"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);text-align:center;margin:8px 0 0;">Methodological flow: data acquisition → pre-processing &amp; integration → hotspot analysis (Getis-Ord Gi*) → climatic/drought driver characterization → GWR/GWLR spatial modeling and risk mapping.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <p class="eyebrow-label" style="color:var(--ember);">Lab 6 — Model verification, calibration &amp; validation</p>
+    <h2 class="section-title" style="font-size:24px;margin-bottom:14px;">Testing whether the GWR/GWLR model can be trusted</h2>
+    <p style="font-size:15.5px;max-width:760px;color:var(--text-dim);margin-bottom:28px;">Applied to Teton County (2012–2025), modeling cumulative Fire Radiative Power (FRP, continuous) and fire presence/absence (binary) against peak-season temperature, precipitation, NDVI, and SPEI. Three questions were tested in sequence: is the model behaving as expected (verification), is the bandwidth parameter genuinely optimal (calibration), and do the results generalize beyond the training data (validation)?</p>
+
+    <table style="width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:12px;">
+      <thead>
+        <tr style="border-bottom:1.5px solid var(--line-strong);">
+          <th style="text-align:left;padding:10px 12px 10px 0;color:var(--text-faint);font-family:var(--font-mono);font-weight:400;font-size:11.5px;text-transform:uppercase;">Stage</th>
+          <th style="text-align:left;padding:10px 12px;color:var(--text-faint);font-family:var(--font-mono);font-weight:400;font-size:11.5px;text-transform:uppercase;">Method</th>
+          <th style="text-align:left;padding:10px 0 10px 12px;color:var(--text-faint);font-family:var(--font-mono);font-weight:400;font-size:11.5px;text-transform:uppercase;">Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 12px 10px 0;color:var(--text);">Verification</td><td style="padding:10px 12px;color:var(--text-dim);">GWR local R² range</td><td style="padding:10px 0 10px 12px;color:var(--text-dim);">Min = −0.295, max = 0.997 — valid range, few unstable cells</td></tr>
+        <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 12px 10px 0;color:var(--text);">Verification</td><td style="padding:10px 12px;color:var(--text-dim);">OLS residual normality</td><td style="padding:10px 0 10px 12px;color:var(--text-dim);">Shapiro-Wilk p = 0.000, skewness = 6.11 — expected right skew</td></tr>
+        <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 12px 10px 0;color:var(--text);">Verification</td><td style="padding:10px 12px;color:var(--text-dim);">Spatial autocorrelation</td><td style="padding:10px 0 10px 12px;color:var(--text-dim);">Moran's I: 0.5814 → 0.3514 — GWR reduced it by 40%</td></tr>
+        <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 12px 10px 0;color:var(--text);">Calibration</td><td style="padding:10px 12px;color:var(--text-dim);">GWR bandwidth (AICc)</td><td style="padding:10px 0 10px 12px;color:var(--text-dim);">bw = 15 gives AICc = Inf; bw = 25 confirmed as stable optimum</td></tr>
+        <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 12px 10px 0;color:var(--text);">Validation A</td><td style="padding:10px 12px;color:var(--text-dim);">5-fold spatial CV (OLS)</td><td style="padding:10px 0 10px 12px;color:var(--text-dim);">RMSE = 2238 MW, R² = −6.81 — OLS does not generalize spatially</td></tr>
+        <tr><td style="padding:10px 12px 10px 0;color:var(--text);">Validation B</td><td style="padding:10px 12px;color:var(--text-dim);">GWLR spatial holdout</td><td style="padding:10px 0 10px 12px;color:var(--text-dim);">AUC = 0.578, sensitivity = 0.000 — marginal discrimination</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:44px 0 16px;">Stage 1 — Verification</h3>
+    <p style="font-size:15px;color:var(--text-dim);max-width:740px;margin-bottom:20px;">The GWR mean local R² of 0.587 substantially exceeds the global OLS R² of 0.114, confirming genuine spatial non-stationarity in fire–climate relationships — about 60% of cells reached local R² ≥ 0.50. OLS residuals depart sharply from normality (expected for fire data: most cells never burn, a few concentrate intense activity), and Moran's I of 0.5814 on OLS residuals confirms the global model systematically underpredicts fire intensity in the southeast and overpredicts elsewhere — the core justification for using GWR at all.</p>
+    <div class="map-gallery" style="grid-template-columns:1fr 1fr;">
+      <div class="map-slot" style="aspect-ratio:4/2.5;"><img src="images/wildfire-climate/gwr-local-r2-hist.webp" alt="Histogram of GWR local R-squared values across grid cells"></div>
+      <div class="map-slot" style="aspect-ratio:4/2.5;"><img src="images/wildfire-climate/ols-residual-hist.webp" alt="Histogram of OLS residuals showing right skew"></div>
+    </div>
+    <div class="map-gallery" style="grid-template-columns:1fr;margin-top:20px;">
+      <div class="map-slot" style="aspect-ratio:5/4;max-width:520px;margin:0 auto;"><img src="images/wildfire-climate/spatial-residual-map.webp" alt="Map of spatial distribution of OLS residuals across Teton County"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 0;text-align:center;">Spatial distribution of OLS residuals — strong overprediction concentrates in the southeast, matching the wildfire hotspot cluster.</p>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:44px 0 16px;">Stage 2 — Calibration</h3>
+    <p style="font-size:15px;color:var(--text-dim);max-width:740px;margin-bottom:20px;">Ten bandwidth values (15–200 adaptive nearest neighbours) were tested against AICc. A bandwidth of 15 returns AICc = Inf — numerical instability when local neighbourhoods hold too few observations relative to the four predictors. This confirms 25 neighbours, the value selected by automated AICc minimization, as a genuine stable optimum rather than a black-box default.</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:16/9;max-width:640px;margin:0 auto;"><img src="images/wildfire-climate/bandwidth-calibration.webp" alt="GWR R-squared versus bandwidth calibration curve"></div>
+    </div>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:44px 0 16px;">Stage 3 — Validation</h3>
+    <p style="font-size:15px;color:var(--text-dim);max-width:740px;margin-bottom:20px;">Validation is the honest test: in-sample fit can always be improved by adding complexity, but only held-out performance shows whether the model generalizes. Five-fold spatially blocked cross-validation of OLS gave a mean R² of −6.81 — worse than predicting the mean for every cell — because the high-FRP cells cluster geographically in the southeast and carry no signal once excluded from training. A 20% spatial holdout test of GWLR told the same story: AUC of 0.578 (barely above the 0.5 random baseline) and zero fire cells detected in the holdout, because the south holds a disproportionate share of fire-present cells that the north-trained model never learned to recognize.</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:16/8;"><img src="images/wildfire-climate/cv-metrics.webp" alt="Five-fold cross-validation metrics: MAE, R-squared, and RMSE by fold"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">5-fold spatial cross-validation (OLS): MAE, R², and RMSE by fold — spatially contiguous folds via k-means geographic blocking.</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:4/3;max-width:600px;margin:0 auto;"><img src="images/wildfire-climate/predicted-vs-actual.webp" alt="Predicted versus actual FRP scatter plot across cross-validation folds"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;text-align:center;">Predicted vs. actual FRP across all CV folds — predictions cluster in a narrow band regardless of actual fire intensity.</p>
+    <div class="map-gallery" style="grid-template-columns:1fr 1fr;">
+      <div class="map-slot" style="aspect-ratio:1/1;"><img src="images/wildfire-climate/roc-curve.webp" alt="GWLR ROC curve for the spatial holdout test"></div>
+      <div class="map-slot" style="aspect-ratio:4/2.5;"><img src="images/wildfire-climate/probability-density.webp" alt="Predicted fire probability density by observed class"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 0;">Left: GWLR ROC curve on the 20% spatial holdout (AUC = 0.578). Right: predicted fire probability by observed class — the distributions never cleanly separate at the 0.5 threshold.</p>
+
+    <div class="thesis-box reveal" style="margin-top:44px;">
+      <div class="tb-label">Takeaway</div>
+      <p style="margin:0;">This is a scientifically honest negative result, not a failed project: OLS and GWLR with four climate predictors at 4 km resolution cannot predict the location and magnitude of extreme fire events when those events are spatially concentrated and excluded from training. It reinforces the value of spatial-pattern analysis (Gi*, GWR coefficient surfaces) over prediction-based approaches for county-scale wildfire risk in Wyoming — and demonstrates why skipping verification, calibration, or validation would have let a misleadingly optimistic in-sample fit stand unchallenged.</p>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+</body>
+</html>

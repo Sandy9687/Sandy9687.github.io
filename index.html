@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandip Pantha — Geography of Vulnerability, Water & Wildfire</title>
+<meta name="description" content="Sandip Pantha — MS student in Geographic Information Science and Environment & Natural Resources, University of Wyoming. Research on social vulnerability, wildfire risk, water security, and GIS.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="rail" id="rail">
+  <svg viewBox="0 0 34 1000" preserveAspectRatio="none">
+    <path id="ridge" d="M17,0 L26,55 L9,120 L24,190 L6,260 L22,330 L11,400 L27,470 L8,540 L23,610 L10,680 L25,750 L14,820 L20,890 L17,940 L17,1000"/>
+  </svg>
+  <div class="rail-marker" id="railMarker"></div>
+</div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" style="background-image:url('https://images.pexels.com/photos/20759661/pexels-photo-20759661.jpeg?auto=compress&cs=tinysrgb&w=1920');">
+    <div class="hero-scrim"></div>
+    <span class="photo-credit">Photo: Robert Schrader / Pexels</span>
+    <div class="wrap hero-inner">
+      <p class="hero-eyebrow">Laramie, Wyoming</p>
+      <h1 class="hero-name">Sandip<br>Pantha</h1>
+      <p class="hero-tagline">Mapping who bears the risk — reading landscapes of wildfire, water, and social vulnerability through GIS.</p>
+      <div class="hero-meta">
+        <span>MS, Geographic Information Science &amp; Environment and Natural Resources — <b>University of Wyoming</b></span>
+        <span>Expected <b>May 2027</b></span>
+      </div>
+      <div class="risk-bar">
+        <div class="risk-bar-label"><span>Water security</span><span>Social vulnerability</span><span>Wildfire risk</span></div>
+        <div class="risk-bar-track"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num">01</span>
+        <h2 class="section-title">About</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-avatar reveal">
+          <img src="images/headshot-park.webp" alt="Sandip Pantha">
+        </div>
+        <div class="about-body reveal">
+          <p>I'm a graduate research assistant at the University of Wyoming, working at the intersection of geography, computing, and community resilience. My current research asks a deceptively simple question: as wildfire risk climbs across Wyoming, who is most exposed — and why does that exposure map onto existing patterns of social vulnerability?</p>
+          <p>My path here started in forestry. I earned my Bachelor of Science in Forestry Science from the Institute of Forestry at Tribhuvan University in Nepal, where I spent years in the field — running household surveys on flood-induced migration in the Chure-Terai region, assessing water security in Hindukush Himalayan mountain cities, and studying how buffer-zone community forests around Bardia National Park support local livelihoods and biodiversity.</p>
+          <p>That fieldwork left me convinced that good data and good geography are what turn community knowledge into policy that actually helps. It's what brought me to the <a href="https://jkhawes.github.io/" target="_blank" rel="noopener">Hawes Social-Environmental Systems Research Group</a> at UWyo, where I now work with Dr. Jake Hawes computing social vulnerability indices and connecting them to wildfire exposure across the state.</p>
+        </div>
+        <dl class="fact-list reveal">
+          <li><dt>Based in</dt><dd>Laramie, WY</dd></li>
+          <li><dt>MS thesis</dt><dd>The geography of social vulnerability &amp; wildfire risk across Wyoming</dd></li>
+          <li><dt>Advisor</dt><dd>Dr. Jake Hawes</dd></li>
+          <li><dt>BS Forestry Science</dt><dd>Tribhuvan University, 2024</dd></li>
+          <li><dt>GIS tools</dt><dd>ArcGIS Pro, QGIS, GEE</dd></li>
+          <li><dt>Email</dt><dd><a href="mailto:spantha@uwyo.edu">spantha@uwyo.edu</a></dd></li>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Research</h2>
+      </div>
+      <p class="section-sub reveal">Seven threads run through my work, from Nepal's floodplains to Wyoming's wildland-urban interface. Click into any of them for the fuller project summary and maps.</p>
+
+      <div class="research-grid reveal">
+        <a class="research-card" href="research/vulnerability-wildfire.html">
+          <div class="rc-index">01</div>
+          <h3>Social vulnerability &amp; wildfire</h3>
+          <p>Computing a Social Vulnerability Index for Wyoming with PCA over 39 variables, layered against wildfire risk to flag priority areas.</p>
+          <div class="rc-accent" style="background:var(--ember);"></div>
+          <div class="rc-more">View project &amp; maps →</div>
+        </a>
+        <a class="research-card" href="research/water-security.html">
+          <div class="rc-index">02</div>
+          <h3>Water security</h3>
+          <p>Household surveys and interviews on water access in Hindukush Himalayan mountain cities, and spring water quality across Nepal's mid-hills.</p>
+          <div class="rc-accent" style="background:var(--teal);"></div>
+          <div class="rc-more">View project &amp; maps →</div>
+        </a>
+        <a class="research-card" href="research/flood-migration.html">
+          <div class="rc-index">03</div>
+          <h3>Flood, migration &amp; hazard exposure</h3>
+          <p>Flood-induced migration and adaptation in the Chure-Terai region, and infrastructure exposure modeling in the Mohana-Khutiya basin.</p>
+          <div class="rc-accent" style="background:var(--teal);"></div>
+          <div class="rc-more">View project &amp; maps →</div>
+        </a>
+        <a class="research-card" href="research/community-forestry.html">
+          <div class="rc-index">04</div>
+          <h3>Community forestry</h3>
+          <p>544-household survey across ten buffer-zone community forests around Bardia National Park, measuring supply, demand, and biodiversity trade-offs.</p>
+          <div class="rc-accent" style="background:var(--gold);"></div>
+          <div class="rc-more">View project &amp; maps →</div>
+        </a>
+        <a class="research-card" href="research/watershed-modeling.html">
+          <div class="rc-index">05</div>
+          <h3>Watershed &amp; land modeling</h3>
+          <p>Sub-watershed prioritization, RUSLE-based soil erosion estimation, and SWAT modeling of land-use change effects on hydrology.</p>
+          <div class="rc-accent" style="background:var(--gold);"></div>
+          <div class="rc-more">View project &amp; maps →</div>
+        </a>
+        <a class="research-card" href="research/environmental-assessment.html">
+          <div class="rc-index">06</div>
+          <h3>Environmental assessment</h3>
+          <p>Initial Environmental Examinations and baseline surveys for infrastructure projects in Nepal, translating field data into regulatory reporting.</p>
+          <div class="rc-accent" style="background:var(--ember);"></div>
+          <div class="rc-more">View project &amp; maps →</div>
+        </a>
+        <a class="research-card" href="research/wildfire-climate-modeling.html">
+          <div class="rc-index">07</div>
+          <h3>Wildfire–climate spatial modeling</h3>
+          <p>Getis-Ord Gi* hotspot analysis and GWR/GWLR modeling of wildfire–climate relationships across Wyoming, with full verification, calibration, and validation.</p>
+          <div class="rc-accent" style="background:var(--ember);"></div>
+          <div class="rc-more">View project &amp; maps →</div>
+        </a>
+      </div>
+
+      <div class="thesis-box reveal">
+        <div class="tb-label">Current — Master's thesis</div>
+        <h3>The geography of social vulnerability and wildfire risk across Wyoming</h3>
+        <p>With Dr. Jake Hawes at the Hawes Social-Environmental Systems Research Group. The project builds a Social Vulnerability Index for Wyoming and asks how exposure to wildfire tracks — or diverges from — existing social vulnerability, across scales and over time.</p>
+        <ul class="thesis-points">
+          <li>SoVI built via Principal Component Analysis over 39 socioeconomic and demographic indicators</li>
+          <li>Rural-urban pattern comparison across spatial and temporal scales</li>
+          <li>Benchmarked against the CDC/ATSDR Social Vulnerability Index</li>
+          <li>Integrated with wildfire risk data to flag priority intervention areas</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" style="background-image:url('https://images.pexels.com/photos/18787171/pexels-photo-18787171.jpeg?auto=compress&cs=tinysrgb&w=1920');background-size:cover;background-position:center;position:relative;">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(234,243,250,0.94) 0%, rgba(234,243,250,0.97) 100%);"></div>
+    <span class="photo-credit" style="bottom:auto;top:16px;">Photo: Yunus Tuğ / Pexels</span>
+    <div class="wrap" style="position:relative;">
+      <div class="section-head reveal">
+        <span class="section-num">03</span>
+        <h2 class="section-title">Experience</h2>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <div class="tl-date">Aug 2025 — Present</div>
+          <div>
+            <h3 class="tl-role">Research Assistant — Co-Designing Climate Change Vulnerability Indices</h3>
+            <p class="tl-org">University of Wyoming <span>· Advisor: Dr. Jake Hawes</span></p>
+            <ul>
+              <li>Designed a methodological plan to compute a Social Vulnerability Index (SoVI) using PCA and socioeconomic-demographic indicators</li>
+              <li>Outlined spatial and temporal analyses to assess rural-urban patterns, multi-scale sensitivity, and change over time</li>
+              <li>Planned comparison of the computed SoVI against the CDC/ATSDR index, integrated with wildfire risk data</li>
+              <li>Performed preliminary analysis to compute SoVI for the state of Wyoming across 39 variables</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">May — Jun 2025</div>
+          <div>
+            <h3 class="tl-role">Environmental Consultant</h3>
+            <p class="tl-org">CARP Engineering Consultancy Pvt. Ltd., Nepal</p>
+            <ul>
+              <li>Conducted Initial Environmental Examinations (IEEs) and prepared assessment reports for two major road infrastructure projects</li>
+              <li>Led field data collection and environmental baseline surveys</li>
+              <li>Facilitated public consultations and community engagement sessions</li>
+              <li>Managed legal documentation and regulatory compliance per Nepal's environmental guidelines</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">Mar — Aug 2024</div>
+          <div>
+            <h3 class="tl-role">Research Assistant — Buffer Zone Community Forest &amp; Biodiversity Conservation</h3>
+            <p class="tl-org">Bardia National Park, Nepal <span>· Advisor: Keshab Raj Acharya</span></p>
+            <ul>
+              <li>Ran a preliminary household questionnaire survey across 30 households</li>
+              <li>Surveyed 544 households across 10 buffer-zone community forests at 20% sampling intensity to assess forest product supply and demand</li>
+              <li>Carried out data entry and hypothesis testing in SPSS 27</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">Aug 2023 — Feb 2024</div>
+          <div>
+            <h3 class="tl-role">Research Assistant — Sustainable Urban Water Management in the Hindukush Himalayan Region</h3>
+            <p class="tl-org">Thaha Rural Municipality, Makwanpur, Nepal <span>· Advisor: Dr. Menuka Maharjan</span></p>
+            <ul>
+              <li>Conducted household surveys and key-informant interviews using the Kobo app at 10% sampling intensity to assess water security needs</li>
+              <li>Spent 10 days living in the community to build trust and rapport</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">Jan — Jul 2023</div>
+          <div>
+            <h3 class="tl-role">Research Assistant — Flood-Induced Migration &amp; Adaptation in the Chure-Terai Region</h3>
+            <p class="tl-org">Chitwan &amp; Makwanpur, Nepal <span>· Funded by Tribhuvan University · Advisor: Dr. Menuka Maharjan</span></p>
+            <ul>
+              <li>Ran household surveys, key-informant interviews, and focus group discussions across Madi, Bharatpur, and Manahari using the Kobo app</li>
+              <li>Assessed flood-induced migration and adaptation strategies at 10% sampling intensity in flood-prone communities</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num">04</span>
+        <h2 class="section-title">Publications</h2>
+      </div>
+
+      <ul class="pub-list reveal">
+        <li class="pub-item">
+          <div></div>
+          <div class="pub-main">
+            <p class="pub-authors"><b>Pantha, S.</b>, Timilsina, S., Pantha, S., Manjan, S. K., &amp; Maharjan, M. (2022)</p>
+            <p class="pub-journal">Water quality index of springs in mid-hills of Nepal. <i>Environmental Challenges</i>, 9, 100658.</p>
+          </div>
+          <div class="pub-status published"><a href="https://doi.org/10.1016/j.envc.2022.100658" target="_blank" rel="noopener">DOI ↗</a><br>Scopus, Q1</div>
+        </li>
+        <li class="pub-item">
+          <div></div>
+          <div class="pub-main">
+            <p class="pub-authors">Adhikari, M., <b>Pantha, S.</b>, Gouli, M.R., Dulal, B., Manadhar, B., Sedhain, A., Maharjan, M., &amp; Thakuri, S. (2025)</p>
+            <p class="pub-journal">Exposure of public and private infrastructure to flood hazards in the Mohana-Khutiya River Basin, Nepal. <i>H2Open Journal</i>, 8(6), 443–464.</p>
+          </div>
+          <div class="pub-status published"><a href="https://doi.org/10.2166/h2oj.2025.024" target="_blank" rel="noopener">DOI ↗</a></div>
+        </li>
+        <li class="pub-item">
+          <div></div>
+          <div class="pub-main">
+            <p class="pub-authors"><b>Pantha, S.</b>, Pantha, S., Tripathi, S., Chhetri, T.B., Manjan, S. K., &amp; Maharjan, M. (2026)</p>
+            <p class="pub-journal">Sub-watershed prioritization of Marshyangdi river watershed using morphometric parameters. <i>Hydrology Research</i>.</p>
+          </div>
+          <div class="pub-status">Under review</div>
+        </li>
+        <li class="pub-item">
+          <div></div>
+          <div class="pub-main">
+            <p class="pub-authors"><b>Pantha, S.</b>, Yadav, D., Adhikari, M., Gelal, D., &amp; Maharjan, M. (2026)</p>
+            <p class="pub-journal">Soil erosion estimation in the Kandra River basin of Nepal using RUSLE modeling to assess priority areas for conservation. <i>H2Open Journal</i>.</p>
+          </div>
+          <div class="pub-status">Under review</div>
+        </li>
+        <li class="pub-item">
+          <div></div>
+          <div class="pub-main">
+            <p class="pub-authors">Chhetri, T.B., Chapagain, B., <b>Pantha, S.</b>, &amp; Maharjan, M. (2026)</p>
+            <p class="pub-journal">Assessment of hydrological responses to land use and land cover changes in Bheri River Basin using SWAT model. <i>Journal of Sedimentary Environments / Banko Janakari</i>.</p>
+          </div>
+          <div class="pub-status">Under review</div>
+        </li>
+      </ul>
+
+      <div class="section-head reveal" style="margin-top:64px;">
+        <span class="section-num">04b</span>
+        <h2 class="section-title" style="font-size:24px;">Conference presentations</h2>
+      </div>
+      <ul class="conf-list reveal">
+        <li><b>The geography of social vulnerability and wildfire risk across Wyoming</b> — Pantha, S., Hawes, J., &amp; Huber, R.W. <br><span>AAG Annual Meeting 2026 · Mar 17–21, 2026</span></li>
+        <li><b>The geography of social vulnerability and wildfire risk across Wyoming</b> (Poster) — Pantha, S., Hawes, J., &amp; Huber, R.W. <br><span>Love Data Week 2026 · Feb 10, 2026</span></li>
+        <li><b>Sub-watershed prioritization of the Marshyangdi river watershed using morphometric parameters</b> — Pantha, S., Pantha, S., Tripathi, S., Chhetri, T.B., Manjan, S.K., &amp; Maharjan, M. <br><span>11th Graduate Conference — Himalayan Knowledge Conclave (HKC) 2025 · Apr 5–6, 2025</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num">05</span>
+        <h2 class="section-title">Skills &amp; training</h2>
+      </div>
+
+      <div class="skills-grid reveal">
+        <div class="skill-group">
+          <h4>GIS software</h4>
+          <div class="chip-row"><span class="chip">ArcGIS Pro</span><span class="chip">QGIS</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Coding &amp; analysis</h4>
+          <div class="chip-row"><span class="chip">Google Earth Engine</span><span class="chip">Python</span><span class="chip">R</span><span class="chip">SPSS</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Field &amp; qualitative tools</h4>
+          <div class="chip-row"><span class="chip">Kobo Toolbox</span><span class="chip">MAXQDA</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Office &amp; reporting</h4>
+          <div class="chip-row"><span class="chip">MS Word</span><span class="chip">MS Excel</span><span class="chip">MS PowerPoint</span></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="reveal">
+          <h4 class="eyebrow-label">Conferences &amp; seminars attended</h4>
+          <ul class="mini-list">
+            <li><b>AAG Annual Meeting</b><span>2026</span></li>
+            <li><b>Open Science Data Summit</b><span>2026</span></li>
+            <li><b>Nuclear Energy: An Emerging Issue Forum</b><span>2026</span></li>
+            <li><b>1st Ecuadorian Dendrochronology Conference</b><span>2025</span></li>
+            <li><b>Wyoming Water Quality Conference</b><span>2025</span></li>
+            <li><b>11th Graduate Conf. — Himalayan Knowledge Conclave</b><span>2025</span></li>
+            <li><b>International Youth Conference, 10th ed.</b><span>2024</span></li>
+            <li><b>7th National Youth Conference on Climate Change</b><span>2020</span></li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <h4 class="eyebrow-label">The Round-One Assessment, Int'l Youth Summit</h4>
+          <ul class="mini-list">
+            <li><b>International Youth Summit</b><span>2020</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificates">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num">06</span>
+        <h2 class="section-title">Certificate courses</h2>
+      </div>
+      <p class="section-sub reveal">Add scans of the actual certificates and they'll drop into these frames.</p>
+      <div class="cert-grid reveal">
+        <div class="cert-card">
+          <div class="cert-thumb"><!-- <img src="images/certs/gis-climate-action.jpg" alt="GIS for Climate Action certificate"> --><div class="cert-placeholder">Certificate image goes here</div></div>
+          <div class="cert-body"><h4>GIS for Climate Action</h4><p>ESRI · 2025</p></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-thumb"><div class="cert-placeholder">Certificate image goes here</div></div>
+          <div class="cert-body"><h4>Going Places with Spatial Analysis</h4><p>ESRI · 2025</p></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-thumb"><div class="cert-placeholder">Certificate image goes here</div></div>
+          <div class="cert-body"><h4>GIS Data Acquisition &amp; Map Design</h4><p>University of Toronto · 2023</p></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-thumb"><div class="cert-placeholder">Certificate image goes here</div></div>
+          <div class="cert-body"><h4>Fundamentals of GIS</h4><p>UC Davis · 2022</p></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-thumb"><div class="cert-placeholder">Certificate image goes here</div></div>
+          <div class="cert-body"><h4>Writing in the Sciences</h4><p>Stanford Online · 2024</p></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-thumb"><div class="cert-placeholder">Certificate image goes here</div></div>
+          <div class="cert-body"><h4>How to Write &amp; Publish a Scientific Paper</h4><p>École Polytechnique · 2020</p></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-thumb"><div class="cert-placeholder">Certificate image goes here</div></div>
+          <div class="cert-body"><h4>Project Management</h4><p>UC Irvine · 2020</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap contact-inner">
+      <div class="section-head reveal" style="margin-bottom:0;">
+        <span class="section-num">07</span>
+        <h2 class="section-title">Get in touch</h2>
+      </div>
+      <h2 class="reveal">Working on vulnerability, water, or wildfire risk — or just want to talk GIS? I'd like to hear from you.</h2>
+      <div class="contact-links reveal">
+        <a href="mailto:spantha@uwyo.edu">spantha@uwyo.edu</a>
+        <a href="https://www.linkedin.com/in/sandippantha-67a148295/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Sandip Pantha</span>
+        <span>University of Wyoming · Laramie, WY</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:0.12});
+revealEls.forEach(el => io.observe(el));
+
+const ridge = document.getElementById('ridge');
+const marker = document.getElementById('railMarker');
+const railEl = document.getElementById('rail');
+function updateRail(){
+  const total = ridge.getTotalLength();
+  const doc = document.documentElement;
+  const scrollTop = doc.scrollTop || document.body.scrollTop;
+  const scrollHeight = (doc.scrollHeight - doc.clientHeight) || 1;
+  const progress = Math.min(Math.max(scrollTop/scrollHeight,0),1);
+  const pt = ridge.getPointAtLength(progress*total);
+  const railRect = railEl.getBoundingClientRect();
+  const scaleX = railRect.width/34;
+  const scaleY = railRect.height/1000;
+  marker.style.left = (pt.x*scaleX)+'px';
+  marker.style.top = (pt.y*scaleY)+'px';
+}
+window.addEventListener('scroll', updateRail, {passive:true});
+window.addEventListener('resize', updateRail);
+updateRail();
+</script>
+</body>
+</html>
