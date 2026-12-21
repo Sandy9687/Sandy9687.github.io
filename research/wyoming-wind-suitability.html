@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wyoming wind farm suitability and the path to the cities | Sandip Pantha</title>
+<meta name="description" content="A statewide wind farm suitability model for Wyoming that keeps turbines away from tourism areas, checked against 1,698 existing turbines, with a transmission network analysis of how far the power must travel to Cheyenne and other cities.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../projects.html">Projects</a></li><li><a href="../index.html#research">All research</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../projects.html">← Back to projects</a>
+    <h1>Where Wyoming could build wind farms, and how the power would reach the cities</h1>
+    <div class="subhero-meta"><span>Independent project · 2026</span><span>Wyoming, 250 m grid</span><span>Python · Weighted overlay · Network analysis</span></div>
+  </div>
+</section>
+
+<section style="padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Overview</p>
+    <p style="font-size:16.5px;max-width:760px;color:var(--text);">Wyoming has some of the strongest wind in the country, but most of it blows far from the places that use power. This project maps where new wind farms fit best across the whole state. It keeps turbines away from sensitive wildlife habitat, towns, airports and the parks that bring tourists to Wyoming. It then follows the transmission grid to measure how far the power would travel to reach cities like Cheyenne, where large new data centers are planned.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b>72%</b><span>of Wyoming's 1,698 existing turbines stand on land the model rates "very high", which is only 4.8% of the state</span></div>
+      <div class="stat"><b>48%</b><span>of the state remains after excluding habitat, protected land, towns, airports, steep ground and tourism buffers</span></div>
+      <div class="stat"><b>6.6%</b><span>of the very-high land is given up to keep turbines away from national and state parks</span></div>
+      <div class="stat"><b>19 km</b><span>along the grid from Cheyenne to the largest wind zone</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-faint);margin:0;">Wind data: Global Wind Atlas 3. Existing turbines: USGS U.S. Wind Turbine Database. Transmission lines: HIFLD. Full source list below.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Interactive map</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0 0 18px;">Hover over a wind zone to see its size, mean wind speed, possible capacity and distance along the grid to the nearest city and to Cheyenne. Use the layer box to show the tourism buffers and the existing turbines.</p>
+    <iframe class="map-frame" src="../maps/wyoming-wind-suitability.html" title="Interactive map of wind farm suitability, wind zones, transmission lines and tourism buffers in Wyoming" loading="lazy"></iframe>
+    <p style="font-size:13px;color:var(--text-faint);margin:8px 0 0;"><a href="../maps/wyoming-wind-suitability.html" style="color:var(--teal);">Open the map in its own tab →</a></p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Results</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:1804/1156;border-style:solid;"><img src="images/wyoming-wind-suitability/suitability-map.webp" alt="Map of Wyoming in five wind suitability classes with numbered wind zones. The largest very-high zones lie in the southeast between Laramie, Cheyenne and Wheatland, in Carbon County, and north of Casper in Converse and Campbell counties"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Suitability classes, transmission lines of 115 kV and up, and the ten largest wind zones, numbered by size.</p>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:0 0 12px;">The best land is in the southeast and central east</h3>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Wind speed carries half the weight, distance to a 115 kV or larger line 30%, slope and road access 10% each. The very-high class forms a few large blocks: the plains between Laramie, Cheyenne and Wheatland (Zone 1, about 4,060 km²), the Albany and Carbon county line northwest of Laramie (Zone 2), and Converse and Campbell counties north of Casper (Zones 3 and 4). Together, 23 zones of at least 20 km² cover 11,355 km². At the density of Wyoming's existing wind farms, measured from the turbine database at a median of 3.25 MW per km², they could hold about 36,900 MW.</p>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:36px 0 12px;">The model agrees with where turbines already stand</h3>
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:760px;">
+      <div class="map-slot" style="aspect-ratio:1352/595;border-style:solid;"><img src="images/wyoming-wind-suitability/turbine-check.webp" alt="Bar chart comparing the share of Wyoming land and the share of existing turbines in each suitability class. 72% of turbines are in the very high class, which is 5% of the land"></div>
+    </div>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin-top:16px;">The model was built without looking at turbine locations. Afterwards, I checked it against all 1,698 turbines in the USGS database. 72% stand on very-high land and 90% on high or very-high land, while those two classes cover only 12% of the state. Only 4% (60 turbines) stand on land the model excludes: 23 near towns, 15 near state parks or historic sites, 10 inside sage-grouse core areas, 9 on protected land and 3 on excluded land cover.</p>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:36px 0 12px;">What protecting tourism and wildlife costs</h3>
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:2000/660;border-style:solid;"><img src="images/wyoming-wind-suitability/wind-and-exclusions.webp" alt="Two maps of Wyoming. Left: mean wind speed at 100 m, highest in the southeast and along ridges. Right: the first rule that excludes each area, with sage-grouse core areas the largest"></div>
+    </div>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin-top:16px;">Sage-grouse core areas remove the most land, 59,000 km² beyond what physical limits already rule out. Wyoming's core area policy limits new development there. The tourism buffers keep turbines 16 km from every national park unit (Yellowstone, Grand Teton, Devils Tower, Fossil Butte, Fort Laramie and the Rockefeller Parkway) and 8 km from the 49 state parks and historic sites. They remove 8,000 km² of land that no other rule touches, but only 869 km² of it is very-high wind land: 6.6% of the best land. Keeping views clear around parks costs relatively little wind.</p>
+
+    <table class="data-table">
+      <thead><tr><th>Exclusion rule</th><th>Area it alone removes (km²)</th><th>Area removed beyond earlier rules (km²)</th></tr></thead>
+      <tbody>
+        <tr><td>Water, forest, wetland, built-up or snow</td><td>25,412</td><td>25,412</td></tr>
+        <tr><td>Slope over 20%</td><td>18,744</td><td>12,918</td></tr>
+        <tr><td>Protected land (PAD-US GAP 1 or 2)</td><td>29,796</td><td>13,331</td></tr>
+        <tr><td>Towns plus 2 km</td><td>11,856</td><td>9,471</td></tr>
+        <tr><td>Public airports plus 6 km</td><td>4,818</td><td>2,440</td></tr>
+        <tr><td>Sage-grouse core areas</td><td>63,728</td><td>59,273</td></tr>
+        <tr><td>Tourism: national park units plus 16 km</td><td>18,394</td><td>1,854</td></tr>
+        <tr><td>Tourism: state parks and historic sites plus 8 km</td><td>11,994</td><td>6,116</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:36px 0 12px;">Following the grid to the cities</h3>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Distance to the nearest line is not the whole story, because the power must then travel along the grid to where people use it. I turned the HIFLD lines into a network graph, joining line ends that meet within 500 m, and used Dijkstra's shortest path algorithm to measure the distance along the grid from each zone to Wyoming's eleven towns of 10,000 or more people. As a check, grid paths between cities run 1.2 to 1.25 times the straight-line distance, which is a sensible detour for real power lines.</p>
+    <table class="data-table">
+      <thead><tr><th>Zone</th><th>Counties</th><th>Area (km²)</th><th>Mean wind (m/s)</th><th>Possible capacity (MW)</th><th>Nearest city on the grid</th><th>Grid km to Cheyenne</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Albany, Goshen, Laramie, Platte</td><td>4,061</td><td>9.2</td><td>13,197</td><td>Cheyenne (19 km)</td><td>19</td></tr>
+        <tr><td>2</td><td>Albany, Carbon</td><td>2,036</td><td>9.5</td><td>6,617</td><td>Casper (167 km)</td><td>356</td></tr>
+        <tr><td>3</td><td>Converse</td><td>1,629</td><td>9.2</td><td>5,294</td><td>Casper (116 km)</td><td>313</td></tr>
+        <tr><td>4</td><td>Campbell</td><td>1,032</td><td>8.7</td><td>3,354</td><td>Casper (196 km)</td><td>394</td></tr>
+        <tr><td>5</td><td>Carbon, Sweetwater</td><td>664</td><td>9.4</td><td>2,157</td><td>Casper (149 km)</td><td>295</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Zone 2 lies northwest of Laramie, yet along the existing grid its power has to travel 356 km to reach Cheyenne. Long detours like this are what new transmission lines are built to shorten.</p>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:36px 0 12px;">Could nearby wind power Cheyenne's data centers?</h3>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Cheyenne already hosts data centers, and the Project Jade AI campus in Laramie County was announced in 2025 at 1.8 GW (<a href="https://www.wyomingpublicmedia.org/politics-government/2025-08-08/cheyenne-mayor-welcomes-1-8-gigawatt-data-center-as-cities-race-to-fuel-ai" style="color:var(--teal);">Wyoming Public Media</a>). A steady 1.8 GW load uses about 15,800 GWh a year. The six zones within 200 km of Cheyenne along the grid could make about 63,000 GWh a year (gross), four times that amount, and Zone 1 alone could make 57,000 GWh. Southeast Wyoming already has 859 turbines with 2,623 MW. Over a year, the wind is clearly there. The harder question is matching it hour by hour, which the <a href="cheyenne-datacenter-power.html" style="color:var(--teal);">Cheyenne data center project</a> takes up.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <p class="eyebrow-label">Method</p>
+    <ul class="method-list">
+      <li><span class="method-num">01</span><span><b>One statewide grid.</b> 250 m cells in CONUS Albers, an equal-area projection, so every cell is the same true size. The Wyoming window of the 750 MB U.S. wind file is read over the web without downloading the rest.</span></li>
+      <li><span class="method-num">02</span><span><b>Exclude.</b> Water, forest, wetland, towns and snow from 2023 land cover; slopes over 20%; PAD-US GAP 1 and 2 land; Census places plus 2 km; public airports plus about 6 km; sage-grouse core areas; and the tourism buffers.</span></li>
+      <li><span class="method-num">03</span><span><b>Score and combine.</b> Wind speed at 100 m (6 to 9 m/s), distance to a 115 kV+ line (5 to 50 km), slope (0 to 20%) and distance to a major road (1 to 20 km), each turned into a score from 0 to 1 and weighted 50, 30, 10 and 10%.</span></li>
+      <li><span class="method-num">04</span><span><b>Check.</b> Compare with the 1,698 existing turbines, rerun with equal weights (69% of the top land stays on top), and measure what the tourism buffers cost.</span></li>
+      <li><span class="method-num">05</span><span><b>Zones and potential.</b> Connected very-high areas of 20 km² or more. Capacity uses the median density of Wyoming's 32 wind farms with 10 or more turbines. Energy uses the Global Wind Atlas capacity factor.</span></li>
+      <li><span class="method-num">06</span><span><b>Grid network.</b> Lines of 115 kV and up as a graph, shortest paths from each town of 10,000+ people, and a check against straight-line distances.</span></li>
+    </ul>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">Limits</div>
+      <p style="margin:0 0 10px;">This is a statewide screen. Projects are studied at much finer detail, with wildlife surveys, land leases and local permits. The tourism buffers and the slope limit are my choices, not laws, and the notebook sets them in one place so they can be changed. Turbines can be seen from farther than the buffers, and this project does not model viewsheds.</p>
+      <p style="margin:0;">Energy estimates are gross: real output is lower after losses. Grid distance measures only geometry, not how much spare capacity each line has, which is often the real limit. The HIFLD line data date from 2014 to 2019 and may miss newer lines. The line network has 47 separate pieces. The largest holds 97% of the line length, but Gillette's nearest line falls in a separate piece, so no grid distance is reported for Gillette.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:44px;">Code</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0;">One Jupyter notebook, split into short sections that each explain what they do and why, downloads the data and produces every number, figure and map on this page. Town populations come from the Census API, which needs a free key.</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/wyoming-wind-suitability/blob/main/wind_suitability.ipynb">wind_suitability.ipynb</a>
+      <a href="https://github.com/Sandy9687/wyoming-wind-suitability">GitHub repository</a>
+      <a href="../projects/wyoming-wind-suitability/outputs/wind_zones.csv">Wind zones (CSV)</a>
+      <a href="../projects/wyoming-wind-suitability/outputs/wind_zones.geojson">Wind zones (GeoJSON)</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+</body>
+</html>

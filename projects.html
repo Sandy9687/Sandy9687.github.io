@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | Sandip Pantha</title>
+<meta name="description" content="GIS projects by Sandip Pantha: web mapping, spatial modeling, watershed analysis, and field mapping.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="index.html#about">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="index.html#publications">Publications</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero" style="background-image:url('https://images.pexels.com/photos/34031082/pexels-photo-34031082.jpeg?auto=compress&cs=tinysrgb&w=1600');">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="index.html">← Back to home</a>
+    <h1>Projects</h1>
+    <div class="subhero-meta"><span>Web GIS</span><span>Spatial modeling</span><span>Watersheds</span><span>Field mapping</span><span>County GIS</span><span>Energy</span><span>Maritime</span></div>
+  </div>
+</section>
+
+<section class="theme-block" style="padding-top:56px;">
+  <div class="wrap">
+    <div class="proj-grid">
+      <a class="proj-card featured" href="research/vulnerability-wildfire.html">
+        <div class="pf-main">
+          <div class="proj-kind">Featured · Master's thesis</div>
+          <h3>The geography of social vulnerability and wildfire risk across Wyoming</h3>
+          <p>A Social Vulnerability Index for Wyoming built with principal component analysis over 39 indicators, compared with the CDC/ATSDR index and layered against wildfire risk to find priority areas. Presented at AAG 2026.</p>
+          <div class="proj-tags"><span>PCA</span><span>Social vulnerability</span><span>Wildfire risk</span><span>R</span></div>
+          <span class="proj-link">Read the project →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="theme-block" style="padding-top:0;">
+  <div class="wrap">
+    <div class="theme-head"><span class="theme-tag">Theme 01</span><span class="theme-count">4 projects</span></div>
+    <h2 class="theme-title">Web GIS and interactive maps</h2>
+    <p class="theme-intro">Maps that people can open and explore, built on public data and open-source tools.</p>
+    <div class="proj-grid">
+      <a class="proj-card" href="projects/wyoming-snow-streamflow/index.html">
+        <div class="proj-kind">Live web map · Real-time APIs</div>
+        <h3>Wyoming snowpack and streamflow, live</h3>
+        <p>Every SNOTEL snow station and USGS stream gauge in Wyoming, loaded live from NRCS and USGS APIs and compared with normal for today's date. Click any site for its chart.</p>
+        <div class="proj-tags"><span>Leaflet</span><span>JavaScript</span><span>NRCS AWDB</span><span>USGS OGC API</span></div>
+        <span class="proj-link">Open the live map →</span>
+      </a>
+      <a class="proj-card" href="projects/wyoming-reservoir-dashboard/index.html">
+        <div class="proj-kind">Dashboard · Python ETL and live API</div>
+        <h3>Wyoming reservoir storage dashboard</h3>
+        <p>Today's storage in Wyoming's 20 federal reservoirs, compared with the 1991 to 2020 range for the same date. A Python script builds the daily normals; the page loads live storage from the Bureau of Reclamation.</p>
+        <div class="proj-tags"><span>Python</span><span>pandas</span><span>Leaflet</span><span>USBR RISE API</span></div>
+        <span class="proj-link">Open the dashboard →</span>
+      </a>
+      <a class="proj-card" href="projects/wyoming-parks-story/index.html">
+        <div class="proj-kind">Story map · Dashboard</div>
+        <h3>Wyoming's parks and public lands</h3>
+        <p>A scrolling story map of who owns Wyoming's land, how its national parks are visited, and what the state parks protect, with a dashboard of monthly visits for every National Park Service unit.</p>
+        <div class="proj-tags"><span>Leaflet</span><span>geopandas</span><span>PAD-US</span><span>NPS visitor statistics</span></div>
+        <span class="proj-link">Read the story →</span>
+      </a>
+      <a class="proj-card" href="explorer/wyoming-county-explorer.html">
+        <div class="proj-kind">Web map · Live demo</div>
+        <h3>Wyoming county vulnerability explorer</h3>
+        <p>An interactive choropleth of Wyoming's 23 counties. It uses American Community Survey indicators from the Census API and combines four of them into a simple composite index.</p>
+        <div class="proj-tags"><span>Leaflet</span><span>Census API</span><span>JavaScript</span></div>
+        <span class="proj-link">Open the map →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="theme-block">
+  <div class="wrap">
+    <div class="theme-head"><span class="theme-tag">Theme 02</span><span class="theme-count">8 projects</span></div>
+    <h2 class="theme-title">Spatial analysis and modeling</h2>
+    <p class="theme-intro">Statistical and hydrological models used to find patterns, compare places, and rank where action matters most.</p>
+    <div class="proj-grid">
+      <a class="proj-card" href="research/wyoming-fire-drought-trends.html">
+        <div class="proj-kind">Notebook · Independent project</div>
+        <h3>Fire and drought trends in Wyoming, 1984 to 2024</h3>
+        <p>Forty-one years of large wildfire perimeters from MTBS against NOAA summer climate. Big fire years line up closely with dry summers, and summers have warmed about 0.7 °F per decade.</p>
+        <div class="proj-tags"><span>Jupyter</span><span>GeoPandas</span><span>Mann-Kendall</span><span>NOAA</span></div>
+        <span class="proj-link">Read the project →</span>
+      </a>
+      <a class="proj-card" href="research/elk-fire-burn-severity.html">
+        <div class="proj-kind">Remote sensing · Independent project</div>
+        <h3>Burn severity of the 2024 Elk Fire</h3>
+        <p>Before and after Sentinel-2 composites from 208 cloud-masked scenes, turned into a dNBR burn severity map. 18% of the 98,700 acre fire burned at high severity and 39% shows little or no change.</p>
+        <div class="proj-tags"><span>Sentinel-2</span><span>STAC</span><span>rioxarray</span><span>dNBR</span></div>
+        <span class="proj-link">Read the project →</span>
+      </a>
+      <a class="proj-card" href="research/wyoming-broadband-gap.html">
+        <div class="proj-kind">Spatial statistics · Independent project</div>
+        <h3>Wyoming's broadband gap: hot spots and clusters</h3>
+        <p>Census tract estimates with margins of error, Moran's I, LISA and Getis-Ord Gi*. The one strong cluster of homes without broadband sits on the eastern plains, in Platte, Goshen, Converse and Niobrara counties.</p>
+        <div class="proj-tags"><span>PySAL</span><span>Census ACS</span><span>Jupyter</span><span>Hot spot analysis</span></div>
+        <span class="proj-link">Read the project →</span>
+      </a>
+      <a class="proj-card" href="research/wildfire-climate-modeling.html">
+        <div class="proj-kind">Course project · GIST 5220</div>
+        <h3>Wildfire and climate spatial modeling</h3>
+        <p>Hotspot analysis and geographically weighted regression of wildfire and climate in Wyoming, with a full check of how well the models hold up on new locations.</p>
+        <div class="proj-tags"><span>GWR</span><span>GWLR</span><span>Getis-Ord Gi*</span><span>R</span></div>
+        <span class="proj-link">Read the project →</span>
+      </a>
+      <a class="proj-card" href="research/watershed-modeling.html">
+        <div class="proj-kind">Research · Published</div>
+        <h3>Sub-watershed prioritization, Marshyangdi</h3>
+        <p>Ten sub-watersheds ranked with nineteen morphometric parameters and two statistical weighting methods. All three methods agreed on sub-watershed 9 as the top priority.</p>
+        <div class="proj-tags"><span>DEM</span><span>PCA</span><span>ArcGIS Pro</span></div>
+        <span class="proj-link">Read the project →</span>
+      </a>
+      <a class="proj-card" href="research/watershed-modeling.html">
+        <div class="proj-kind">Research · Under review</div>
+        <h3>Soil erosion in the Kandra basin</h3>
+        <p>RUSLE soil loss mapped for 2003, 2013, and 2023, ending in a conservation priority map that points to the northern Siwalik region.</p>
+        <div class="proj-tags"><span>RUSLE</span><span>Remote sensing</span><span>Land cover</span></div>
+        <span class="proj-link">Read the project →</span>
+      </a>
+      <a class="proj-card" href="research/watershed-modeling.html">
+        <div class="proj-kind">Research · Under review</div>
+        <h3>Land use change and hydrology, Bheri basin</h3>
+        <p>SWAT modeling of how changes in land use and land cover shift the hydrological response of the Bheri River Basin.</p>
+        <div class="proj-tags"><span>SWAT</span><span>Hydrology</span></div>
+        <span class="proj-link">Read the project →</span>
+      </a>
+      <a class="proj-card" href="research/flood-migration.html">
+        <div class="proj-kind">Research · Published</div>
+        <h3>Infrastructure exposure to floods</h3>
+        <p>Public and private infrastructure mapped against flood hazard in the Mohana-Khutiya River Basin, Nepal, alongside field work on flood-driven migration.</p>
+        <div class="proj-tags"><span>Flood hazard</span><span>Exposure</span><span>Nepal</span></div>
+        <span class="proj-link">Read the project →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="theme-block">
+  <div class="wrap">
+    <div class="theme-head"><span class="theme-tag">Theme 03</span><span class="theme-count">6 projects</span></div>
+    <h2 class="theme-title">Field data, surveys, and mapping</h2>
+    <p class="theme-intro">Projects that start with people and places on the ground: household surveys, forest inventory, and community and agency partners.</p>
+    <div class="proj-grid">
+      <a class="proj-card" href="research/laramie-walk-access.html">
+        <div class="proj-kind">Accessibility · Interactive map</div>
+        <h3>Laramie walking access to parks and bus stops</h3>
+        <p>Walking time from every Census block to the nearest park and bus stop on the real street and path network. 79% of residents live within a 10 minute walk of a named park.</p>
+        <div class="proj-tags"><span>Python</span><span>osmnx</span><span>Network analysis</span><span>Folium</span></div>
+        <span class="proj-link">Open the project →</span>
+      </a>
+      <a class="proj-card" href="research/community-forestry.html">
+        <div class="proj-kind">Field research · Nepal</div>
+        <h3>Buffer zone community forests, Bardia</h3>
+        <p>A 544-household survey across ten community forests around Bardia National Park, measuring forest product supply and demand.</p>
+        <div class="proj-tags"><span>Household survey</span><span>SPSS</span></div>
+        <span class="proj-link">Read the project →</span>
+      </a>
+      <a class="proj-card" href="research/water-security.html">
+        <div class="proj-kind">Field research · Nepal</div>
+        <h3>Water security in mountain cities</h3>
+        <p>Household surveys and key informant interviews on water access in the Hindukush Himalayan region, plus a water quality index for mid-hill springs.</p>
+        <div class="proj-tags"><span>Kobo Toolbox</span><span>Interviews</span><span>Water quality</span></div>
+        <span class="proj-link">Read the project →</span>
+      </a>
+      <a class="proj-card" href="research/environmental-assessment.html">
+        <div class="proj-kind">Consulting · Nepal</div>
+        <h3>Environmental examinations for road projects</h3>
+        <p>Baseline surveys, public consultations, and Initial Environmental Examination reports for two road infrastructure projects.</p>
+        <div class="proj-tags"><span>IEE</span><span>Field survey</span></div>
+        <span class="proj-link">Read the project →</span>
+      </a>
+      <div class="proj-card">
+        <div class="proj-kind">Class project · WYDOT</div>
+        <h3>School zone safety in Wyoming</h3>
+        <p>Geovisualization of school zone safety with a focus on Cheyenne, built with the Wyoming Department of Transportation as the community partner.</p>
+        <div class="proj-tags"><span>Geovisualization</span><span>Community partner</span></div>
+        <span class="proj-link muted">Details coming soon</span>
+      </div>
+      <div class="proj-card">
+        <div class="proj-kind">Planning · Logan Simpson</div>
+        <h3>Curt Gowdy State Park master plan</h3>
+        <p>Work on the visitor survey for the park's master plan, in partnership with Logan Simpson.</p>
+        <div class="proj-tags"><span>Visitor survey</span><span>Master plan</span></div>
+        <span class="proj-link muted">Details coming soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="theme-block">
+  <div class="wrap">
+    <div class="theme-head"><span class="theme-tag">Theme 04</span><span class="theme-count">2 projects</span></div>
+    <h2 class="theme-title">County and local government GIS</h2>
+    <p class="theme-intro">The daily work of a county GIS office: parcels, addressing, assessment data and keeping public records clean.</p>
+    <div class="proj-grid">
+      <a class="proj-card" href="research/sheridan-parcel-qa.html">
+        <div class="proj-kind">Data quality · Parcel editing</div>
+        <h3>Parcel data quality audit, Sheridan County</h3>
+        <p>Geometry, overlap, sliver, PIN, acreage, attribute and street-name checks on all 19,195 county parcels, written to an error log with a review map. 81% of features pass every check.</p>
+        <div class="proj-tags"><span>GeoPandas</span><span>Topology</span><span>Assessor data</span><span>Jupyter</span></div>
+        <span class="proj-link">Read the project →</span>
+      </a>
+      <a class="proj-card" href="research/laramie-address-qa.html">
+        <div class="proj-kind">E911 addressing · Data quality</div>
+        <h3>Address points vs. street centerlines, Laramie County</h3>
+        <p>45,751 address points checked against centerline names, ranges, odd and even sides and ZIP codes. 70% of wrong-side flags trace to 254 segments whose ranges run backwards, each fixable with one edit.</p>
+        <div class="proj-tags"><span>NENA checks</span><span>Address ranges</span><span>GeoPandas</span><span>Jupyter</span></div>
+        <span class="proj-link">Read the project →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="theme-block">
+  <div class="wrap">
+    <div class="theme-head"><span class="theme-tag">Theme 05</span><span class="theme-count">4 projects</span></div>
+    <h2 class="theme-title">Energy and infrastructure</h2>
+    <p class="theme-intro">Where renewable energy and large new loads could go, how power gets from one to the other, and who lives next to oil and gas development.</p>
+    <div class="proj-grid">
+      <a class="proj-card" href="research/albany-solar-suitability.html">
+        <div class="proj-kind">Site suitability · Independent project</div>
+        <h3>Solar farm suitability, Albany County</h3>
+        <p>A weighted overlay of grid distance, slope, aspect, road access and land cover on a 30 m grid, with exclusions and a weight test. The best land follows the transmission line across the Laramie Basin.</p>
+        <div class="proj-tags"><span>rasterio</span><span>Multi-criteria</span><span>3DEP</span><span>HIFLD</span></div>
+        <span class="proj-link">Read the project →</span>
+      </a>
+      <a class="proj-card" href="research/wyoming-wind-suitability.html">
+        <div class="proj-kind">Site suitability · Network analysis</div>
+        <h3>Wyoming wind farm suitability and the path to the cities</h3>
+        <p>A statewide model that keeps turbines away from wildlife habitat and tourism areas. 72% of Wyoming's existing turbines stand on the 5% of land it rates highest. A grid network analysis traces the power to Cheyenne.</p>
+        <div class="proj-tags"><span>Global Wind Atlas</span><span>Dijkstra</span><span>HIFLD</span><span>Jupyter</span></div>
+        <span class="proj-link">Read the project →</span>
+      </a>
+      <a class="proj-card" href="research/cheyenne-datacenter-power.html">
+        <div class="proj-kind">Parcel screening · Energy modeling</div>
+        <h3>Data centers near Cheyenne: sites and clean power</h3>
+        <p>County parcels screened by zoning, FEMA flood zones, slope and distance to high-voltage lines, then an hourly model of how much of a 24/7 load nearby wind, solar and batteries can cover.</p>
+        <div class="proj-tags"><span>County parcels</span><span>FEMA NFHL</span><span>NASA POWER</span><span>Jupyter</span></div>
+        <span class="proj-link">Read the project →</span>
+      </a>
+      <a class="proj-card" href="research/oil-gas-health.html">
+        <div class="proj-kind">Dashboard · Spatial regression</div>
+        <h3>Oil and gas wells and community health, top 10 producing states</h3>
+        <p>917,000 active wells and 11.2 million people living within 1 km of one, mapped by state, county, tract and block, with a controlled test of CDC health estimates and a drill-down dashboard.</p>
+        <div class="proj-tags"><span>NETL wells</span><span>CDC PLACES</span><span>spreg</span><span>Leaflet</span></div>
+        <span class="proj-link">Read the project →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="theme-block">
+  <div class="wrap">
+    <div class="theme-head"><span class="theme-tag">Theme 06</span><span class="theme-count">1 project</span></div>
+    <h2 class="theme-title">Maritime and global trade</h2>
+    <p class="theme-intro">Ships report where they are by radio, and much of that record is public. These projects turn it into evidence about trade, sanctions and the ports that depend on them.</p>
+    <div class="proj-grid">
+      <a class="proj-card" href="research/shadow-fleet.html">
+        <div class="proj-kind">AIS analysis · Sanctions screening</div>
+        <h3>Sanctioned tankers in the Danish straits</h3>
+        <p>84 days of Danish AIS joined to public sanctions lists and Global Fishing Watch port visits. 97% of listed tankers leaving the Baltic were loaded, and 61% of their trips next called in India.</p>
+        <div class="proj-tags"><span>AIS</span><span>OpenSanctions</span><span>GFW API</span><span>Jupyter</span></div>
+        <span class="proj-link">Read the project →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+</body>
+</html>

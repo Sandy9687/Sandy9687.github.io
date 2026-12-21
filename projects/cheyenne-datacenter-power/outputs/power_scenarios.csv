@@ -1,0 +1,5 @@
+scenario,wind_mw,solar_mw,battery_mwh,clean_energy_vs_use_pct,hourly_match_pct,hours_fully_covered_pct
+"1. Wind only, annual match",241,0,0,100,64.1,45.6
+"2. Wind and solar (30% of energy from sun), annual match",169,192,0,100,73.0,50.5
+3. Scenario 2 built 1.5 times larger,253,288,0,150,80.6,65.4
+4. Scenario 3 plus a 4-hour battery,253,288,400,150,89.9,83.2

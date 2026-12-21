@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wyoming County Vulnerability Explorer | Sandip Pantha</title>
+<meta name="description" content="Interactive map of Wyoming counties using American Community Survey indicators and a simple composite vulnerability index.">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<style>
+  .ex-wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start;}
+  #map{height:560px;background:#fff;border:1px solid var(--line);border-radius:6px;}
+  .ex-panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px;}
+  .ex-panel label{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);display:block;margin-bottom:8px;}
+  .ex-panel select{width:100%;padding:10px 12px;border:1px solid var(--line-strong);border-radius:6px;font:inherit;font-size:14.5px;background:#fff;color:var(--text);}
+  .ex-desc{font-size:13.5px;color:var(--text-dim);margin:12px 0 0;min-height:40px;}
+  .legend{margin-top:20px;}
+  .legend-bar{display:flex;height:12px;border-radius:3px;overflow:hidden;border:1px solid var(--line);}
+  .legend-bar span{flex:1;}
+  .legend-labels{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);margin-top:6px;}
+  .county-card{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);}
+  .county-card h3{font-family:var(--font-display);font-weight:500;font-size:20px;margin:0 0 10px;}
+  .county-card table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  .county-card td{padding:6px 0;border-bottom:1px solid var(--line);color:var(--text-dim);}
+  .county-card td:last-child{text-align:right;color:var(--text);font-family:var(--font-mono);font-size:12.5px;}
+  .ex-status{font-size:14px;color:var(--text-dim);padding:12px 14px;border:1px solid var(--line-strong);border-radius:6px;background:var(--bg-soft);margin-bottom:18px;}
+  .ex-status.err{border-color:var(--ember);color:var(--text);}
+  .rank-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px;}
+  .rank-table th{text-align:left;font-family:var(--font-mono);font-weight:400;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-faint);padding:10px 12px 10px 0;border-bottom:1.5px solid var(--line-strong);}
+  .rank-table td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);color:var(--text-dim);}
+  .rank-table td:first-child{color:var(--text-faint);font-family:var(--font-mono);font-size:12px;width:36px;}
+  .rank-table td:nth-child(2){color:var(--text);}
+  .note-box{margin-top:44px;border:1px solid var(--line-strong);background:var(--bg-soft);border-radius:4px;padding:24px 26px;}
+  .note-box h3{font-family:var(--font-display);font-weight:500;font-size:19px;margin:0 0 10px;}
+  .note-box p,.note-box li{font-size:14.5px;color:var(--text-dim);}
+  .leaflet-container{font-family:var(--font-body);}
+  @media(max-width:860px){.ex-wrap{grid-template-columns:1fr;}#map{height:420px;}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../projects.html">Projects</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero" style="background-image:url('https://images.pexels.com/photos/20759661/pexels-photo-20759661.jpeg?auto=compress&cs=tinysrgb&w=1600');">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../projects.html">← Back to projects</a>
+    <h1>Wyoming county vulnerability explorer</h1>
+    <div class="subhero-meta"><span>Interactive web map</span><span>Leaflet · Census ACS API · Python</span><span>23 counties</span></div>
+  </div>
+</section>
+
+<section style="padding-top:56px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:760px;color:var(--text);margin:0 0 28px;">Pick an indicator to see how it varies across Wyoming's 23 counties, or switch to the composite index to see where several kinds of disadvantage overlap. Click a county for its numbers. The data come from the Census Bureau API, saved by a small Python script each time a new ACS release comes out.</p>
+
+    <div id="status" class="ex-status">Loading Census data…</div>
+
+    <div class="ex-wrap">
+      <div id="map" role="application" aria-label="Map of Wyoming counties colored by the selected indicator"></div>
+      <div class="ex-panel">
+        <label for="indicator">Indicator</label>
+        <select id="indicator">
+          <option value="composite">Composite vulnerability index</option>
+          <option value="pov">Poverty rate (%)</option>
+          <option value="old">Population aged 65 and over (%)</option>
+          <option value="nov">Households with no vehicle (%)</option>
+          <option value="inc">Median household income ($)</option>
+          <option value="pop">Total population</option>
+        </select>
+        <p class="ex-desc" id="desc"></p>
+        <div class="legend" id="legend"></div>
+        <div class="county-card" id="county-card"><h3>Select a county</h3><p style="font-size:13.5px;color:var(--text-dim);margin:0;">Click any county on the map to see its values.</p></div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:22px;margin:48px 0 6px;">Counties ranked</h3>
+    <p style="font-size:14px;color:var(--text-dim);margin:0 0 6px;" id="rank-caption">Highest value first, for the indicator selected above.</p>
+    <table class="rank-table" aria-live="polite">
+      <thead><tr><th>#</th><th>County</th><th id="rank-head">Value</th></tr></thead>
+      <tbody id="rank-body"></tbody>
+    </table>
+
+    <div class="note-box">
+      <h3>About this index</h3>
+      <p>The composite score is a simple demonstration, not my thesis index. It averages each county's rank on four measures: poverty rate, share of residents aged 65 and over, share of households without a vehicle, and (reversed) median household income. A higher score means a county ranks worse on more of these measures than most other Wyoming counties.</p>
+      <p>My thesis work builds a Social Vulnerability Index for Wyoming with principal component analysis over 39 indicators and compares it with wildfire risk. See <a href="../research/vulnerability-wildfire.html" style="color:var(--teal);">that project</a> for the full approach.</p>
+      <p style="margin-bottom:0;">Data: U.S. Census Bureau, American Community Survey 5-year estimates (2019–2023), tables B01003, B01001, B17001, B19013, and B25044. Boundaries: U.S. Census Bureau county cartographic boundaries. Small counties have wide margins of error, so treat small differences between counties with caution.</p>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+
+<script src="leaflet/leaflet.js"></script>
+<script src="explorer.js"></script>
+</body>
+</html>

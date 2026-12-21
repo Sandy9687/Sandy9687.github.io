@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burn severity of the 2024 Elk Fire from Sentinel-2 | Sandip Pantha</title>
+<meta name="description" content="Mapping how severely the 2024 Elk Fire in Wyoming's Bighorn Mountains burned, using free Sentinel-2 satellite images, the Normalized Burn Ratio and Python.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../projects.html">Projects</a></li><li><a href="../index.html#research">All research</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../projects.html">← Back to projects</a>
+    <h1>Burn severity of the 2024 Elk Fire from satellite images</h1>
+    <div class="subhero-meta"><span>Independent project · 2026</span><span>Bighorn Mountains, Wyoming</span><span>Python · Sentinel-2 · STAC · rioxarray</span></div>
+  </div>
+</section>
+
+<section style="padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Overview</p>
+    <p style="font-size:16.5px;max-width:760px;color:var(--text);">A fire perimeter shows where a fire went, but not how hard it burned. Inside most perimeters there are patches where every tree died, patches where only the grass burned, and islands that did not burn at all. This project maps that pattern for the Elk Fire, which started on September 27, 2024 and burned about 98,800 acres in the Bighorn Mountains. It compares free Sentinel-2 satellite images from the summer before the fire with the summer after, using the same burn ratio that federal burn severity programs use.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b>18%</b><span>of the area inside the perimeter burned at high severity (18,137 acres)</span></div>
+      <div class="stat"><b>39%</b><span>burned at moderate or high severity</span></div>
+      <div class="stat"><b>39%</b><span>shows little or no change: unburned islands and very light burn</span></div>
+      <div class="stat"><b>208</b><span>Sentinel-2 scenes combined into the before and after images</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-faint);margin:0;">Shares of the 98,732 acres inside the MTBS perimeter at 20 meter resolution (MTBS lists 98,842 acres). Every pixel inside the perimeter had at least one clear view in both summers.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Interactive map</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0 0 18px;">Burn severity classes over USGS imagery. Use the layer box to turn the severity layer off and compare it with the imagery underneath, or switch to the USGS topographic map for roads and place names.</p>
+    <iframe class="map-frame" src="../maps/elk-fire-burn-severity.html" title="Interactive map of burn severity classes for the 2024 Elk Fire" loading="lazy"></iframe>
+    <p style="font-size:13px;color:var(--text-faint);margin:8px 0 0;"><a href="../maps/elk-fire-burn-severity.html" style="color:var(--teal);">Open the map in its own tab →</a></p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Results</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:2000/782;border-style:solid;"><img src="images/elk-fire-burn-severity/before-after-severity.webp" alt="Three panels: Sentinel-2 true color image from summer 2024, the same area in summer 2025 with burned slopes in brown, and the burn severity classes inside the fire perimeter"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Left and middle: median true color composites for July to September 2024 and July to September 2025, with the MTBS perimeter in white. Right: burn severity classes from the difference in Normalized Burn Ratio (dNBR).</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:760px;">
+      <div class="map-slot" style="aspect-ratio:1346/594;border-style:solid;"><img src="images/elk-fire-burn-severity/severity-acres.webp" alt="Bar chart of acres in each burn severity class"></div>
+    </div>
+
+    <table class="data-table" style="margin-top:24px;">
+      <thead><tr><th>Severity class</th><th>dNBR range</th><th>Acres</th><th>Share of perimeter</th></tr></thead>
+      <tbody>
+        <tr><td>Enhanced regrowth</td><td>below -0.10</td><td>2,757</td><td>2.8%</td></tr>
+        <tr><td>Unburned or very low</td><td>-0.10 to 0.10</td><td>38,768</td><td>39.3%</td></tr>
+        <tr><td>Low</td><td>0.10 to 0.27</td><td>19,139</td><td>19.4%</td></tr>
+        <tr><td>Moderate-low</td><td>0.27 to 0.44</td><td>10,175</td><td>10.3%</td></tr>
+        <tr><td>Moderate-high</td><td>0.44 to 0.66</td><td>9,757</td><td>9.9%</td></tr>
+        <tr><td>High</td><td>above 0.66</td><td>18,137</td><td>18.4%</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:36px 0 12px;">What the map shows</h3>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">The fire burned very unevenly. The most severe burn is in the northwest part of the fire, on the dark, forested slopes in the before image, where large connected patches reach the high class. Toward the southeast the fire narrows into a long strip with more low and moderate burn. About two of every five acres inside the perimeter show little or no change a year later, which is common for large fires: the perimeter wraps around unburned islands, meadows and rock.</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Burn severity maps like this one help land managers plan erosion control, replanting and closures after a fire. Because the images and tools are free, the same notebook can be pointed at any recent fire by changing the MTBS fire id and dates.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <p class="eyebrow-label">Method</p>
+    <ul class="method-list">
+      <li><span class="method-num">01</span><span><b>Get the perimeter.</b> Download the Elk Fire perimeter from Monitoring Trends in Burn Severity (MTBS), a USGS and USDA Forest Service program.</span></li>
+      <li><span class="method-num">02</span><span><b>Find images.</b> Search the Microsoft Planetary Computer STAC catalog for Sentinel-2 Level-2A scenes under 30% cloud: 84 scenes for July 1 to September 25, 2024 (before ignition) and 124 for July to September 2025 (one year after).</span></li>
+      <li><span class="method-num">03</span><span><b>Remove clouds and build composites.</b> Mask clouds, cloud shadows, cirrus and snow with each scene's classification layer, then take the per-pixel median of each summer at 20 meters in UTM zone 13N. Using the same season both years keeps normal seasonal change out of the result.</span></li>
+      <li><span class="method-num">04</span><span><b>Compute the burn ratio.</b> NBR = (NIR − SWIR2) / (NIR + SWIR2) with bands B8A and B12, and dNBR = NBR before − NBR after. Healthy plants reflect near infrared strongly, and burned ground reflects shortwave infrared, so dNBR rises with burn severity.</span></li>
+      <li><span class="method-num">05</span><span><b>Correct and classify.</b> Subtract the median dNBR of unburned land in a ring 1 to 4 km outside the perimeter (the offset was −0.001, so the two summers matched closely), then classify with the USGS thresholds of Key and Benson (2006) and count acres.</span></li>
+    </ul>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">Limits</div>
+      <p style="margin:0 0 10px;">dNBR measures change in the satellite signal, not damage seen on the ground. Field plots (such as the Composite Burn Index) would be needed to check the classes for this fire, and the standard thresholds are general values that may not fit this landscape exactly. Severity in sparse grass and shrubland tends to read lower than in forest because there was less vegetation to lose.</p>
+      <p style="margin:0;">This is a one year after (extended) assessment, so some of the "unburned or very low" area may have burned lightly and greened up again by summer 2025. Unlike the official MTBS product, which is made by an analyst for each fire, this result is fully automatic.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:44px;">Code</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0;">One Jupyter notebook, split into short sections that each explain what they do and why, finds the images, builds the composites, computes dNBR, and writes the GeoTIFFs, figures, table and map. It needs no account or API key and runs in about eight minutes.</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/elk-fire-burn-severity/blob/main/burn_severity.ipynb">burn_severity.ipynb</a>
+      <a href="https://github.com/Sandy9687/elk-fire-burn-severity">GitHub repository</a>
+      <a href="../projects/elk-fire-burn-severity/outputs/severity_acres.csv">Results table (CSV)</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+</body>
+</html>

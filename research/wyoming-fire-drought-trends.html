@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fire and drought trends in Wyoming | Sandip Pantha</title>
+<meta name="description" content="Forty-one years of large wildfires in Wyoming compared with NOAA summer temperature, rainfall and drought, in a reproducible Jupyter notebook.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../projects.html">Projects</a></li><li><a href="../index.html#research">All research</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../projects.html">← Back to projects</a>
+    <h1>Fire and drought trends in Wyoming, 1984 to 2024</h1>
+    <div class="subhero-meta"><span>Independent project · 2026</span><span>Wyoming statewide</span><span>Python · Jupyter · GeoPandas · SciPy</span></div>
+  </div>
+</section>
+
+<section style="padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Overview</p>
+    <p style="font-size:16.5px;max-width:760px;color:var(--text);">Is Wyoming burning more than it used to, and do the big fire years line up with hot, dry summers? This notebook puts 41 years of large wildfire perimeters from the national MTBS program next to NOAA's statewide summer temperature, rainfall and drought records, and tests both questions with methods that suit skewed, noisy data.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b>442</b><span>large wildfires mapped inside Wyoming, 1984 to 2024</span></div>
+      <div class="stat"><b>4.7M</b><span>acres inside their perimeters, 28% of it in 1988 alone</span></div>
+      <div class="stat"><b>+0.72 °F</b><span>summer warming per decade (p = 0.001)</span></div>
+      <div class="stat"><b>-0.84</b><span>rank correlation between summer rain and area burned</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Results</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:1800/863;border-style:solid;"><img src="images/fire-drought-trends/annual-area-burned.webp" alt="Bar chart of acres burned by large wildfires in Wyoming each year from 1984 to 2024, bars shaded by summer drought index"></div>
+    </div>
+    <p class="fig-cap">Area inside large fire perimeters each year. Brown bars are drought summers and green bars are wet summers (Palmer Drought Severity Index, June to September). The four biggest years, 1988, 2024, 2012 and 2000, all had dry summers.</p>
+
+    <h3 class="sub-h">1. Is Wyoming burning more?</h3>
+    <p class="prose">Partly. The Mann-Kendall test finds a clear upward trend in area burned (Kendall's tau 0.28, p = 0.010) and in the number of large fires (about two more per decade, p = 0.007). The typical year has changed most: the median year burned about 3,500 acres in 1984 to 1993, compared with 34,000 to 80,000 acres in each later decade. The average per decade is roughly flat, though, because 1988, the year of the Yellowstone area fires, burned 1.34 million acres on its own. One extreme season can outweigh decades of change, which is why the trend is tested on ranks rather than on raw acres.</p>
+    <table class="data-table">
+      <thead><tr><th>Period</th><th>Years</th><th>Mean acres per year</th><th>Median acres per year</th><th>Large fires</th></tr></thead>
+      <tbody>
+        <tr><td>1984 to 1993</td><td>10</td><td>138,428</td><td>3,542</td><td>46</td></tr>
+        <tr><td>1994 to 2003</td><td>10</td><td>93,728</td><td>51,735</td><td>129</td></tr>
+        <tr><td>2004 to 2013</td><td>10</td><td>109,426</td><td>79,766</td><td>144</td></tr>
+        <tr><td>2014 to 2024</td><td>11</td><td>118,838</td><td>34,043</td><td>123</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-h">2. Is the climate changing?</h3>
+    <p class="prose">Summers are getting warmer: June to September temperature rose about 0.72 °F per decade, a clear trend (p = 0.001). Summer rainfall and the drought index both lean drier, but neither trend is statistically clear (p = 0.15 and 0.61).</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:1800/1385;border-style:solid;"><img src="images/fire-drought-trends/summer-climate-trends.webp" alt="Three line charts of Wyoming summer temperature, precipitation and drought index from 1984 to 2024 with trend lines"></div>
+    </div>
+    <p class="fig-cap">Wyoming statewide summer climate with Theil-Sen trend lines. Data: NOAA NCEI nClimDiv.</p>
+
+    <h3 class="sub-h">3. Do big fire years match hot, dry summers?</h3>
+    <p class="prose">Yes, strongly. Summer rainfall is the clearest signal: years with less June to September rain burned far more (Spearman rho -0.84). Warmer summers (rho 0.59) and drought (rho -0.39) also line up with bigger fire years. The ten biggest fire years averaged 62.5 °F and 3.7 inches of summer rain, compared with 61.0 °F and 5.7 inches in the other 31 years. To check that these links are not just two things trending together, I repeated each correlation on year-to-year changes. All three held (rain -0.84, temperature 0.46, drought -0.42).</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:1800/664;border-style:solid;"><img src="images/fire-drought-trends/fire-vs-climate.webp" alt="Three scatter plots of yearly acres burned against summer temperature, precipitation and drought index"></div>
+    </div>
+    <p class="fig-cap">Each dot is one year. Acres are on a log scale so quiet and extreme years both show.</p>
+
+    <h3 class="sub-h">Where the fires were</h3>
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:1800/1249;border-style:solid;max-width:820px;margin:0 auto;"><img src="images/fire-drought-trends/fire-perimeters-by-period.webp" alt="Map of Wyoming showing large wildfire perimeters from 1984 to 2024 colored by decade"></div>
+    </div>
+    <p class="fig-cap" style="text-align:center;">Large wildfire perimeters by decade. The 1988 fires fill the northwest corner, while fires in later decades are spread across the north, center and southeast of the state.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Data used</p>
+    <div class="timeline">
+      <div class="tl-item" style="grid-template-columns:190px 1fr;">
+        <div class="tl-date">MTBS perimeters</div>
+        <div><p class="tl-org" style="margin:0;">Monitoring Trends in Burn Severity, USGS and USDA Forest Service. Every fire over 1,000 acres in the West since 1984, mapped from Landsat. Prescribed fires removed. 2025 and 2026 are not fully mapped yet and are left out.</p></div>
+      </div>
+      <div class="tl-item" style="grid-template-columns:190px 1fr;">
+        <div class="tl-date">NOAA nClimDiv</div>
+        <div><p class="tl-org" style="margin:0;">NOAA NCEI statewide monthly temperature, precipitation and Palmer Drought Severity Index for Wyoming, December 2026 release.</p></div>
+      </div>
+      <div class="tl-item" style="grid-template-columns:190px 1fr;border-bottom:none;">
+        <div class="tl-date">State boundary</div>
+        <div><p class="tl-org" style="margin:0;">U.S. Census Bureau 2023 cartographic boundary, used to clip fires to Wyoming.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <p class="eyebrow-label">Method</p>
+    <ul class="method-list">
+      <li><span class="method-num">01</span><span><b>Area burned per year.</b> Perimeters are clipped to Wyoming and merged within each year so overlapping fires count once. Areas are measured in an equal-area projection (CONUS Albers).</span></li>
+      <li><span class="method-num">02</span><span><b>Summer climate.</b> June to September mean temperature, total rainfall and mean drought index, read from NOAA's fixed-width statewide files.</span></li>
+      <li><span class="method-num">03</span><span><b>Trends.</b> Mann-Kendall test with the Theil-Sen slope, which do not assume normal data or a straight line and are not pulled around by a single extreme year.</span></li>
+      <li><span class="method-num">04</span><span><b>Fire and climate.</b> Spearman rank correlation, repeated on year-to-year changes to rule out a link that only comes from shared long-term trends.</span></li>
+    </ul>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">Limits</div>
+      <p style="margin:0 0 10px;">MTBS leaves out fires under 1,000 acres, and its perimeters include unburned patches, so acres are an upper bound. Statewide averages hide large differences between the mountains, basins and plains.</p>
+      <p style="margin:0;">Forty-one years is a short record for a series dominated by a few extreme seasons, and the trend test does not adjust for autocorrelation. Correlation is not cause: fuels, ignitions, invasive grasses and fire management also shape how much burns.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:44px;">Code</p>
+    <p class="prose" style="margin:0;">The notebook downloads all data and reruns from scratch. The executed version can be read in the browser.</p>
+    <div class="code-links">
+      <a href="../projects/wyoming-fire-drought-trends/notebook.html">Read the notebook</a>
+      <a href="https://github.com/Sandy9687/wyoming-fire-drought-trends/blob/main/fire_drought_trends.ipynb">fire_drought_trends.ipynb</a>
+      <a href="https://github.com/Sandy9687/wyoming-fire-drought-trends">GitHub repository</a>
+      <a href="../projects/wyoming-fire-drought-trends/outputs/wyoming_fire_climate_annual.csv">Yearly data (CSV)</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+</body>
+</html>

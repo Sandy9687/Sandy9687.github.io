@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wyoming snowpack and streamflow, live | Sandip Pantha</title>
+<meta name="description" content="Live web map of Wyoming snowpack (NRCS SNOTEL) and streamflow (USGS) compared with normal for today's date, loaded straight from public APIs.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Wyoming snowpack and streamflow, live</h1>
+    <div class="subhero-meta"><span>Live web map</span><span>Leaflet · NRCS AWDB API · USGS Water Data API</span><span>Updates every time the page opens</span></div>
+  </div>
+</section>
+
+<section style="padding-top:48px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:780px;color:var(--text);margin:0 0 24px;">Snow in the mountains is most of Wyoming's water supply. This map loads today's readings from every Wyoming SNOTEL snow station and every USGS stream gauge reporting in the last three days, and compares them with what is normal for this date. Click a station or gauge for its chart.</p>
+
+    <div id="status" class="ex-status" role="status">Loading live data from NRCS and USGS…</div>
+
+    <div class="stat-row" id="stats" hidden>
+      <div class="stat"><b id="s-snow-med">–</b><span>median snow water across SNOTEL stations, as a share of normal for today</span></div>
+      <div class="stat"><b id="s-snow-n">–</b><span>SNOTEL stations reporting this week</span></div>
+      <div class="stat"><b id="s-flow-n">–</b><span>stream gauges with a flow reading in the last 3 days</span></div>
+      <div class="stat"><b id="s-ice-n">–</b><span>gauges reporting ice, with no flow value</span></div>
+    </div>
+
+    <div class="ex-wrap">
+      <div>
+        <div class="layer-toggle" role="group" aria-label="Map layers">
+          <label><input type="checkbox" id="t-snow" checked> Snowpack (SNOTEL)</label>
+          <label><input type="checkbox" id="t-flow" checked> Streamflow (USGS)</label>
+        </div>
+        <div id="map" role="application" aria-label="Map of Wyoming snow stations and stream gauges"></div>
+      </div>
+      <div class="ex-panel">
+        <p class="panel-label">Snow water, % of median for today</p>
+        <div class="legend" id="legend"></div>
+        <p class="panel-label" style="margin-top:18px;">Stream gauges</p>
+        <div class="legend-row"><span class="sq" style="background:#152531"></span>Flow reading available</div>
+        <div class="legend-row"><span class="sq hollow"></span>Ice affected, no flow value</div>
+        <div id="detail" class="detail">
+          <h3>Select a station</h3>
+          <p>Click a snow station or a stream gauge to see this season's chart compared with normal.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-h" style="margin-top:48px;">SNOTEL stations, lowest snowpack first</h3>
+    <p class="prose" style="margin:0 0 6px;">The same data as the map, as a table.</p>
+    <div class="table-scroll">
+      <table class="data-table" id="snow-table">
+        <thead><tr><th>Station</th><th>County</th><th>Elevation (ft)</th><th>Snow water (in)</th><th>Median (in)</th><th>% of median</th><th>Snow depth (in)</th><th>Date</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0 0 10px;">Nothing on this page is stored on my server. When the page opens, the browser calls two public APIs. The USDA NRCS Air and Water Database (AWDB) REST API returns daily snow water equivalent and snow depth for every Wyoming SNOTEL station, with the NRCS long-term median for each day. The USGS Water Data OGC API returns the latest streamflow at every gauge in and around Wyoming. When you click a gauge, the page also asks for its last 30 days of daily flow and the long-term percentiles for those dates.</p>
+      <p style="margin:0;">Snow water equivalent is the depth of water you would get if you melted the snowpack. A station is not given a percentage when its normal snow water for the date is under 0.1 inch, because small numbers make the percentage swing wildly. In winter many Wyoming rivers freeze over and USGS marks their readings as ice affected, so fewer gauges show flow from December to March.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="app.js">app.js</a>
+      <a href="https://github.com/Sandy9687/wyoming-snow-streamflow">GitHub repository</a>
+      <a href="https://wcc.sc.egov.usda.gov/awdbRestApi/swagger-ui/index.html">NRCS AWDB API</a>
+      <a href="https://api.waterdata.usgs.gov/">USGS Water Data APIs</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

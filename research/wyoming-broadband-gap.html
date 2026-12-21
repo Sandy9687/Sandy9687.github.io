@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wyoming broadband gap: hot spot and cluster analysis | Sandip Pantha</title>
+<meta name="description" content="Where Wyoming households go without broadband, and whether those places cluster, using Census ACS tract data, margins of error, Moran's I, LISA and Getis-Ord Gi* in Python.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../projects.html">Projects</a></li><li><a href="../index.html#research">All research</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../projects.html">← Back to projects</a>
+    <h1>Wyoming's broadband gap: where it is and whether it clusters</h1>
+    <div class="subhero-meta"><span>Independent project · 2026</span><span>Wyoming, 159 census tracts</span><span>Python · PySAL · Census ACS</span></div>
+  </div>
+</section>
+
+<section style="padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Overview</p>
+    <p style="font-size:16.5px;max-width:760px;color:var(--text);">Broadband programs have to decide where to build. This project maps the share of households in each Wyoming census tract that have no broadband subscription of any kind, checks how reliable each estimate is, and uses spatial statistics to test whether high-gap places sit next to each other. If they do, one regional project could reach several of them at once.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b>10.9%</b><span>of Wyoming households have no broadband subscription, about 26,000 homes</span></div>
+      <div class="stat"><b>19 to 22%</b><span>in Platte, Goshen, Converse and Niobrara counties, the highest in the state</span></div>
+      <div class="stat"><b>0.11</b><span>Moran's I: weak but real clustering (p = 0.016, 9,999 permutations)</span></div>
+      <div class="stat"><b>107 of 159</b><span>tract estimates have a coefficient of variation over 30%, so they are flagged as not reliable</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-faint);margin:0;">Census American Community Survey 5-year estimates, 2019 to 2023. "Broadband of any type" includes cable, fiber, DSL, satellite and cellular data plans.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Interactive map</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0 0 18px;">Hover over a tract to see its estimate, margin of error, reliability, income and cluster result. Use the layer box to switch to the LISA clusters.</p>
+    <iframe class="map-frame" src="../maps/wyoming-broadband-gap.html" title="Interactive map of households without broadband and LISA clusters by Wyoming census tract" loading="lazy"></iframe>
+    <p style="font-size:13px;color:var(--text-faint);margin:8px 0 0;"><a href="../maps/wyoming-broadband-gap.html" style="color:var(--teal);">Open the map in its own tab →</a></p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Results</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:2000/958;border-style:solid;"><img src="images/wyoming-broadband-gap/gap-and-clusters.webp" alt="Two maps of Wyoming census tracts: the share of households without broadband in five classes with unreliable estimates hatched, and LISA clusters showing a High-High cluster in the southeast"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Left: share of households without broadband, in quintiles, with unreliable estimates hatched. Right: significant local clusters (LISA, p &lt; 0.05).</p>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:0 0 12px;">The eastern plains stand out</h3>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Six tracts form significant High-High clusters, meaning a high gap surrounded by high gaps. Five of them sit together along Wyoming's eastern edge: tracts in Platte (28% without broadband), Converse (22%), Niobrara (19%) and Goshen (16% and 14%) counties. All five have reliable estimates, and all five are also hot spots under a second method, Getis-Ord Gi*. The sixth is a single tract in Laramie. The same four eastern counties have the highest county-wide gaps, from 18.6% to 21.9%. Campbell (7.6%) and Teton (8.3%) counties have the lowest.</p>
+
+    <table class="data-table">
+      <thead><tr><th>County</th><th>Households</th><th>Without broadband</th><th>Gap</th><th>High-High tracts</th></tr></thead>
+      <tbody>
+        <tr><td>Platte</td><td>3,877</td><td>848</td><td>21.9%</td><td>1</td></tr>
+        <tr><td>Goshen</td><td>5,053</td><td>974</td><td>19.3%</td><td>2</td></tr>
+        <tr><td>Converse</td><td>5,707</td><td>1,059</td><td>18.6%</td><td>1</td></tr>
+        <tr><td>Niobrara</td><td>1,141</td><td>212</td><td>18.6%</td><td>1</td></tr>
+        <tr><td>Weston</td><td>2,754</td><td>477</td><td>17.3%</td><td>0</td></tr>
+        <tr><td>Wyoming</td><td>238,176</td><td>26,001</td><td>10.9%</td><td>6</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:36px 0 12px;">Income matters more than density</h3>
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:1900/687;border-style:solid;"><img src="images/wyoming-broadband-gap/gap-vs-income-density.webp" alt="Two scatter plots of tract broadband gap against median household income and population density"></div>
+    </div>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin-top:16px;">Tracts with lower median income have higher gaps (Spearman ρ = −0.46). The link with population density is much weaker (ρ = −0.19), so the gap is not only a question of rural distance. The strongest relationship is with households that have no computer (ρ = 0.55), which suggests that cost and digital skills matter alongside network coverage. These are correlations, not causes.</p>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:36px 0 12px;">Why the reliability check matters</h3>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">ACS numbers come from a sample. For a typical tract, the share without broadband is about 11% with a margin of error of about ±6 points, so two tracts that look different on a map are often not different at all. I computed the margin of error for every tract with the Census Bureau's formulas, and I add up the published "no broadband" groups instead of subtracting broadband homes from all homes, which would greatly overstate the error. About two thirds of the tracts still have a coefficient of variation above 30%. The maps flag them, and the clusters reported above rest only on reliable tracts.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <p class="eyebrow-label">Method</p>
+    <ul class="method-list">
+      <li><span class="method-num">01</span><span><b>Get the data.</b> Pull ACS 5-year estimates and margins of error for all 160 Wyoming tracts from the Census API (tables B28002, B28003, B19013, B01003), and join them to the Census cartographic tract boundaries. One tract with fewer than 50 households is left out.</span></li>
+      <li><span class="method-num">02</span><span><b>Measure the gap and its error.</b> Households without broadband are the sum of dial-up only, access without a subscription and no internet access. The margin of error of the share uses the Census formulas for sums and proportions, and a CV above 30% marks an estimate as not reliable.</span></li>
+      <li><span class="method-num">03</span><span><b>Define neighbors.</b> Queen contiguity: tracts that share an edge or a corner are neighbors. Weights are row-standardized, so each tract is compared with the average of its neighbors.</span></li>
+      <li><span class="method-num">04</span><span><b>Test for clustering.</b> Global Moran's I for the whole state, then Local Moran's I (LISA) and Getis-Ord Gi* for each tract. Significance comes from 9,999 random permutations, with a fixed seed so the results repeat exactly.</span></li>
+      <li><span class="method-num">05</span><span><b>Look for related factors.</b> Spearman rank correlations with median income, population density and the share of homes without a computer.</span></li>
+    </ul>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">Limits</div>
+      <p style="margin:0 0 10px;">The ACS measures whether a household <em>subscribes</em> to broadband, not whether service is available at the address. A household can go without because of cost or choice even where networks exist. The FCC National Broadband Map answers the availability question.</p>
+      <p style="margin:0;">With about 160 local tests at p &lt; 0.05, a few significant tracts are expected by chance alone, so the single-tract results (the Laramie tract and the High-Low outliers) are weak evidence. The five-tract eastern cluster is the stronger finding. Tract shapes in rural Wyoming are very large, which also affects which tracts count as neighbors.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:44px;">Code</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0;">One Jupyter notebook, split into short sections that each explain what they do and why, downloads the data and produces every number, figure and map on this page.</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/wyoming-broadband-gap/blob/main/broadband_gap.ipynb">broadband_gap.ipynb</a>
+      <a href="https://github.com/Sandy9687/wyoming-broadband-gap">GitHub repository</a>
+      <a href="../projects/wyoming-broadband-gap/outputs/tract_results.csv">Tract results (CSV)</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+</body>
+</html>

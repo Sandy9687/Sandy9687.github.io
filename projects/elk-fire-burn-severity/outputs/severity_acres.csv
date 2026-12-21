@@ -1,0 +1,7 @@
+class,dnbr_from,dnbr_to,pixels,acres,share_pct
+Enhanced regrowth,-inf,-0.1,27889,2757,2.8
+Unburned or very low,-0.1,0.1,392217,38768,39.3
+Low,0.1,0.27,193631,19139,19.4
+Moderate-low,0.27,0.44,102945,10175,10.3
+Moderate-high,0.44,0.66,98708,9757,9.9
+High,0.66,inf,183497,18137,18.4

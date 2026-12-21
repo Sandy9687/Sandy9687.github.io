@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oil and gas wells and health dashboard | Sandip Pantha</title>
+<meta name="description" content="Dashboard of oil and gas wells, people living near active wells, and CDC PLACES health estimates in the ten states that produce the most oil and gas, by state, county, census tract and census block.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Oil and gas wells and community health</h1>
+    <div class="subhero-meta"><span>Dashboard</span><span>Python · spatial regression · Leaflet</span><span>NETL, EIA, Census, CDC PLACES</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">Where are oil and gas wells in the ten states that produce the most oil and gas, how many people live within 1 km of an active well, and do health estimates differ in those places? Pick a state to see its counties and census tracts. Zoom in on a county to see census blocks near active wells.</p>
+
+    <div class="dash-controls">
+      <label for="state">State</label>
+      <select id="state"><option value="all">All ten states</option></select>
+      <label for="measure">Map shows</label>
+      <select id="measure"></select>
+      <span id="status" class="dash-status" role="status">Loading…</span>
+    </div>
+
+    <div class="stat-row" id="kpis">
+      <div class="stat"><b id="k-active">–</b><span>active wells</span></div>
+      <div class="stat"><b id="k-all">–</b><span>wells ever recorded (any status)</span></div>
+      <div class="stat"><b id="k-near">–</b><span>people living within 1 km of an active well</span></div>
+      <div class="stat"><b id="k-share">–</b><span>of all residents</span></div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-card">
+        <p class="panel-label" id="map-label">Map</p>
+        <div id="map" role="application" aria-label="Map of oil and gas wells and population near wells"></div>
+        <div id="legend" class="og-legend"></div>
+        <p class="og-note" id="block-note">Zoom in to county level and click a county or tract to load its census blocks and active wells.</p>
+      </div>
+      <div class="dash-card">
+        <p class="panel-label" id="bars-label">Ranking</p>
+        <div id="bars" class="bars" role="list"></div>
+      </div>
+    </div>
+
+    <div class="dash-card" style="margin-top:20px;" id="detail">
+      <p class="panel-label">Selected area</p>
+      <h3 id="d-name" class="og-dname">Click a state, county or tract</h3>
+      <div id="d-body" class="og-dbody"></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:20px;">
+      <p class="panel-label">Health link, census tracts in all ten states</p>
+      <p class="prose" style="margin:0 0 10px;font-size:14.5px;">Change in the share of adults with each condition for a tract with 10 more percent of its residents within 1 km of an active well. Bars show 95% confidence intervals. "Adjusted" compares tracts with similar smoking, poverty, income, age, insurance and urban share in the same state.</p>
+      <div id="assoc" class="chart"></div>
+      <div class="chart-key"><span class="k-unadj">Unadjusted</span><span class="k-adj">Adjusted</span></div>
+    </div>
+
+    <h3 class="sub-h" id="tbl-title">Counties</h3>
+    <div class="table-scroll">
+      <table class="data-table" id="tbl">
+        <thead><tr><th>Name</th><th>State</th><th>Active wells</th><th>All wells</th><th>Active wells per sq mi</th><th>Population</th><th>People within 1 km</th><th>Share within 1 km</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">How to read this</div>
+      <p style="margin:0 0 10px;">Health estimates come from CDC PLACES and exist only down to census tracts. Blocks show people and wells, not health. PLACES numbers are model estimates built from a national survey and each area's age, sex, race and poverty mix, so they are smooth and can miss local health effects. The health results are associations across places, not proof that wells cause or do not cause illness.</p>
+      <p style="margin:0;">Wells come from the DOE National Energy Technology Laboratory's Integrated Public Wells data, compiled from state records. An active well is one the state lists as active. People are placed at the center point of their 2020 census block. The full method and results are on the <a href="../../research/oil-gas-health.html" style="color:var(--teal);">project page</a>.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/oil-gas-health/blob/main/oil_gas_health.ipynb">oil_gas_health.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="https://github.com/Sandy9687/oil-gas-health">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

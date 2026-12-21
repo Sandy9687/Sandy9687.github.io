@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oil and gas wells and community health in the top 10 producing states | Sandip Pantha</title>
+<meta name="description" content="How many people live within 1 km of an active oil or gas well in the ten states that produce the most oil and gas, and whether CDC PLACES tract health estimates differ there once smoking, poverty, income, age, insurance and urban setting are accounted for.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../projects.html">Projects</a></li><li><a href="../index.html#research">All research</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../projects.html">← Back to projects</a>
+    <h1>Oil and gas wells and community health in the ten top producing states</h1>
+    <div class="subhero-meta"><span>Independent project · 2026</span><span>TX, NM, PA, WV, ND, OK, LA, CO, OH, WY</span><span>Python · Spatial regression · Web dashboard</span></div>
+  </div>
+</section>
+
+<section style="padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Overview</p>
+    <p style="font-size:16.5px;max-width:760px;color:var(--text);">Ten states produced 94% of the oil and gas energy in the United States in 2024. This project maps their wells by state, county, census tract and census block, counts the people who live within 1 km of an active well, and asks whether CDC's tract-level health estimates are higher in places where more people live near wells, once smoking, poverty, income, age, health insurance and urban or rural setting are taken into account.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b>917,341</b><span>active wells, according to each state's own well records</span></div>
+      <div class="stat"><b>11.2 million</b><span>people live within 1 km of an active well, 15.2% of the ten states' residents</span></div>
+      <div class="stat"><b>3.65 million</b><span>of them in Ohio, the ninth-largest producer, more than in Texas (3.21 million)</span></div>
+      <div class="stat"><b>No clear link</b><span>for asthma, COPD or heart disease once tracts are compared with similar tracts</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-faint);margin:0;">Wells: DOE NETL Integrated Public Wells (CC BY 4.0). Production: EIA State Energy Data System. People: 2020 Census blocks. Health: CDC PLACES 2025 release. Controls: ACS 2019 to 2023.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Dashboard</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0 0 18px;">The dashboard shows every county in the ten states, the census tracts of any state you pick, and, for any county you click, each populated census block within 1 km of an active well and the wells themselves. You can map well density, the share of residents near wells, or any of the health estimates.</p>
+    <p style="margin:0;"><a class="btn-link" href="../projects/oil-gas-health/index.html" style="color:var(--teal);font-weight:600;">Open the dashboard →</a></p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Part 1: Where the wells and people meet</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:2400/1440;border-style:solid;"><img src="images/oil-gas-health/county-map.webp" alt="Map of the lower 48 states with the counties of the ten top producing states shaded by active wells per square mile. The densest counties are in the Permian Basin of west Texas, central Oklahoma, eastern Ohio, western Pennsylvania and West Virginia"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Active wells per square mile of land, by county.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">I ranked states by crude oil plus marketed natural gas in 2024, both converted to energy (Btu) by EIA so oil and gas can be added. The top ten are Texas, New Mexico, Pennsylvania, West Virginia, North Dakota, Oklahoma, Louisiana, Colorado, Ohio and Wyoming. Alaska is eleventh. NETL's national well table holds 5.0 million well records for these states, active or not.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:2600/880;border-style:solid;"><img src="images/oil-gas-health/by-state.webp" alt="Three bar charts by state. Texas leads in production, active wells and people near wells. Ohio, ninth in production, has the most people within 1 km of an active well, 3.65 million. Wyoming and North Dakota have few people near wells"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Production, active wells and residents within 1 km of an active well, by state, ordered by production.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Production and nearby residents tell different stories. Western fields such as North Dakota's Bakken and Wyoming's basins are far from towns: about 5% of North Dakotans and 3.5% of Wyoming residents live within 1 km of an active well. In the Appalachian and Mid-Continent fields, wells sit among homes. About a third of residents in West Virginia (35%), Oklahoma (32%) and Ohio (31%) live within 1 km of one. In Ohio's Stark County, the share is 95%, and Summit and Cuyahoga counties around Akron and Cleveland together have almost a million residents near active wells.</p>
+
+    <table class="data-table">
+      <thead><tr><th>State</th><th>Active wells</th><th>Active wells per sq mi</th><th>Residents within 1 km</th><th>Share of residents</th></tr></thead>
+      <tbody>
+        <tr><td>Texas</td><td>351,775</td><td>1.35</td><td>3,208,796</td><td>11.0%</td></tr>
+        <tr><td>New Mexico</td><td>54,731</td><td>0.45</td><td>148,179</td><td>7.0%</td></tr>
+        <tr><td>Pennsylvania</td><td>104,458</td><td>2.34</td><td>1,675,550</td><td>12.9%</td></tr>
+        <tr><td>West Virginia</td><td>53,664</td><td>2.23</td><td>634,092</td><td>35.4%</td></tr>
+        <tr><td>North Dakota</td><td>20,340</td><td>0.29</td><td>39,240</td><td>5.0%</td></tr>
+        <tr><td>Oklahoma</td><td>132,719</td><td>1.94</td><td>1,281,719</td><td>32.4%</td></tr>
+        <tr><td>Louisiana</td><td>28,365</td><td>0.66</td><td>322,685</td><td>6.9%</td></tr>
+        <tr><td>Colorado</td><td>36,727</td><td>0.35</td><td>236,645</td><td>4.1%</td></tr>
+        <tr><td>Ohio</td><td>97,019</td><td>2.37</td><td>3,654,901</td><td>31.0%</td></tr>
+        <tr><td>Wyoming</td><td>37,543</td><td>0.39</td><td>19,921</td><td>3.5%</td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>What counts as active.</b> NETL merges state databases with older national compilations, and those compilations often carry an "active" status that is years out of date. Counting them would have given Texas 897,000 active wells, two and a half times the 352,000 in the Texas records themselves, and Colorado three times its own count. So a well counts as active only when the state's own record says so. Active wells include the injection and disposal wells that serve oil fields, since those are part of field operations too.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Part 2: Is there a health link?</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">CDC PLACES estimates the share of adults with a condition in every census tract. I compared 15,418 populated tracts in the ten states, 5,562 of them with at least some residents within 1 km of an active well. The exposure is the share of a tract's residents living that close, measured from census blocks.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:860px;">
+      <div class="map-slot" style="aspect-ratio:1900/840;border-style:solid;"><img src="images/oil-gas-health/health-link.webp" alt="Dot and interval chart for five conditions. Unadjusted estimates are all positive, from 0.05 to 0.21 percentage points per 10 percent more residents near wells. Adjusted estimates sit near zero for asthma, COPD and heart disease, slightly below zero for stroke and slightly above zero for cancer"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Change in the share of adults with each condition for a tract with 10 more percent of its residents within 1 km of an active well, with 95% confidence intervals.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Without any controls, every condition is more common in tracts with more residents near wells. That pattern mostly reflects who lives there. Tracts where more than half of residents live near wells are more rural (63% urban population against 87%), slightly older (17.5% aged 65+ against 15.5%), lower-income (median household income about $70,000 against $79,000) and smoke more (16.8% against 14.0%) than tracts with no one near a well, and all of those traits go with more of these conditions. After controlling for smoking, poverty, income, age, health insurance, urban share and state, the links for asthma, COPD and coronary heart disease disappear. Stroke turns slightly negative. Cancer stays slightly positive, at 0.02 percentage points of adults for each 10 percent more residents near wells, against an average rate of 7.3%.</p>
+
+    <table class="data-table">
+      <thead><tr><th>Condition (average share of adults)</th><th>Unadjusted</th><th>Adjusted</th><th>Adjusted, spatial error model</th><th>Matched: tracts with half or more of residents near wells vs. none</th></tr></thead>
+      <tbody>
+        <tr><td>Current asthma (10.6%)</td><td>+0.083 (0.054 to 0.112)</td><td>−0.008 (−0.019 to 0.004)</td><td>−0.001 (−0.005 to 0.003)</td><td>−0.03 (−0.07 to 0.01)</td></tr>
+        <tr><td>COPD (7.3%)</td><td>+0.206 (0.146 to 0.265)</td><td>+0.003 (−0.005 to 0.012)</td><td>+0.003 (−0.003 to 0.009)</td><td>+0.07 (−0.02 to 0.14)</td></tr>
+        <tr><td>Coronary heart disease (6.7%)</td><td>+0.133 (0.088 to 0.177)</td><td>0.000 (−0.009 to 0.009)</td><td>+0.001 (−0.006 to 0.008)</td><td>+0.02 (−0.05 to 0.08)</td></tr>
+        <tr><td>Stroke (3.7%)</td><td>+0.047 (0.025 to 0.069)</td><td>−0.010 (−0.016 to −0.003)</td><td>−0.003 (−0.008 to 0.001)</td><td>−0.05 (−0.09 to −0.02)</td></tr>
+        <tr><td>Cancer, not skin (7.3%)</td><td>+0.133 (0.084 to 0.182)</td><td>+0.023 (0.008 to 0.038)</td><td>+0.011 (0.003 to 0.019)</td><td>+0.19 (0.12 to 0.27)</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px;color:var(--text-faint);margin:0 0 20px;">Model columns: change in percentage points of adults per 10 percent more residents near active wells (95% interval). Matched column: difference in percentage points between matched groups.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Two checks test these results. First, the model's errors cluster in space (Moran's I between 0.19 and 0.56), so I refit it as a spatial error model; the estimates shrink further and only cancer stays above zero. Second, a matched comparison sets 2,207 tracts where at least half of residents live near wells against tracts with none, within the same state, urban or rural group and fifth of smoking, poverty and age. It gives the same picture: no clear difference for asthma, COPD or heart disease, slightly less stroke and slightly more cancer (0.19 percentage points).</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">The cancer result is small and should be read with care. PLACES cancer estimates rise steeply with age, and my age control (share of residents 65 and over) is coarse, so some age difference can remain. This screen does not show that wells cause cancer, and it does not show that they are safe. It shows that the public, modeled health estimates do not carry a strong signal at the tract level.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <p class="eyebrow-label">Method</p>
+    <ul class="method-list">
+      <li><span class="method-num">01</span><span><b>States.</b> Rank states by crude oil plus marketed natural gas production in billion Btu from the EIA State Energy Data System, 2024.</span></li>
+      <li><span class="method-num">02</span><span><b>Wells.</b> Download 5.0 million well records for the ten states from NETL's Integrated Public Wells service, 2,000 at a time. Place each well in its tract and county with a spatial join. A well counts as active only when the state's own record lists it as active.</span></li>
+      <li><span class="method-num">03</span><span><b>People.</b> Download population, urban or rural flag and an interior point for all 2,063,651 census blocks from Census TIGERweb, one county at a time. Block totals match the official 2020 count in every state.</span></li>
+      <li><span class="method-num">04</span><span><b>Exposure.</b> Count active wells within 1 km of each block's interior point with a k-d tree, then add up residents by tract, county and state.</span></li>
+      <li><span class="method-num">05</span><span><b>Health models.</b> Regress each PLACES outcome on the share of residents near wells, with smoking, poverty, log income, share 65+, share uninsured, urban share and state fixed effects, and standard errors clustered by county. Check with a spatial error model (8 nearest tracts) and coarsened exact matching.</span></li>
+      <li><span class="method-num">06</span><span><b>Dashboard.</b> Write simplified county and tract shapes and one small file per county with its nearby blocks and active wells, loaded by a Leaflet page only when asked for.</span></li>
+    </ul>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">Limits</div>
+      <p style="margin:0 0 10px;">PLACES health estimates exist only down to census tracts, so blocks show people and wells but not health. PLACES numbers are model estimates built from a national survey and each area's age, sex, race and poverty mix. They are not patient counts, so they smooth over local differences and can hide a real effect. This is an ecological comparison of places, not of people, and it cannot show cause and effect.</p>
+      <p style="margin:0;">Well status depends on each state's records, and states define "active" differently. Wells are counted, not weighted by production, emissions or age. Everyone in a block is placed at one interior point, which is rough for large rural blocks. Distance to wells is only one part of exposure; flaring, truck traffic, compressor stations and water are not included.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:44px;">Code</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0;">One Jupyter notebook, split into short sections that each explain what they do and why, produces every number, figure and dashboard file on this page. It needs a free Census API key, read from a private file that is not part of the repository.</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/oil-gas-health/blob/main/oil_gas_health.ipynb">oil_gas_health.ipynb</a>
+      <a href="https://github.com/Sandy9687/oil-gas-health">GitHub repository</a>
+      <a href="../projects/oil-gas-health/outputs/county_summary.csv">County results (CSV)</a>
+      <a href="../projects/oil-gas-health/outputs/tract_analysis.csv">Tract results (CSV)</a>
+      <a href="../projects/oil-gas-health/outputs/health_associations.csv">Health models (CSV)</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+</body>
+</html>

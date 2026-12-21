@@ -1,0 +1,61 @@
+ru_sea,next_country_name,trips,tankers
+Arctic,Belgium,3,3
+Arctic,China,25,20
+Arctic,France,1,1
+Arctic,India,8,8
+Arctic,Saudi Arabia,2,2
+Arctic,South Korea,1,1
+Arctic,Spain,6,3
+Arctic,Turkey,5,5
+Baltic,Algeria,1,1
+Baltic,Brazil,23,18
+Baltic,China,25,21
+Baltic,Cuba,1,1
+Baltic,Denmark,1,1
+Baltic,ESH,1,1
+Baltic,Egypt,7,7
+Baltic,France,1,1
+Baltic,GIB,2,2
+Baltic,Gambia,1,1
+Baltic,Germany,1,1
+Baltic,Guinea,2,1
+Baltic,India,208,127
+Baltic,Indonesia,3,3
+Baltic,Malaysia,6,6
+Baltic,Malta,3,3
+Baltic,Morocco,10,9
+Baltic,Panama,1,1
+Baltic,Saudi Arabia,3,3
+Baltic,Singapore,1,1
+Baltic,South Korea,2,2
+Baltic,Sri Lanka,1,1
+Baltic,Sudan,8,8
+Baltic,Togo,1,1
+Baltic,Turkey,28,27
+Baltic,United Arab Emirates,1,1
+Baltic,United Kingdom,1,1
+Black Sea and Azov,Benin,1,1
+Black Sea and Azov,Djibouti,1,1
+Black Sea and Azov,Egypt,6,5
+Black Sea and Azov,Georgia,6,2
+Black Sea and Azov,India,7,6
+Black Sea and Azov,Iran,4,4
+Black Sea and Azov,Lebanon,1,1
+Black Sea and Azov,Malaysia,1,1
+Black Sea and Azov,Tunisia,3,3
+Black Sea and Azov,Turkey,115,66
+Black Sea and Azov,Ukraine,4,4
+Caspian,Azerbaijan,4,4
+Caspian,Iran,31,13
+Caspian,Turkmenistan,1,1
+Caspian,Ukraine,1,1
+Other,Azerbaijan,1,1
+Other,Iran,6,5
+Other,Turkey,1,1
+Pacific,China,284,92
+Pacific,India,32,24
+Pacific,Japan,1,1
+Pacific,Malaysia,4,4
+Pacific,Saudi Arabia,1,1
+Pacific,South Korea,82,39
+Pacific,Taiwan,1,1

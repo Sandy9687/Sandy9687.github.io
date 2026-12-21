@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanctioned tankers in the Danish straits: shadow fleet indicators from AIS | Sandip Pantha</title>
+<meta name="description" content="A year of sampled Danish AIS data joined to public sanctions lists and Global Fishing Watch port visits: how many tankers under Russia-related sanctions leave the Baltic, whether they go dark, and where they call next.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../projects.html">Projects</a></li><li><a href="../index.html#research">All research</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../projects.html">← Back to projects</a>
+    <h1>Sanctioned tankers in the Danish straits: shadow fleet indicators from AIS</h1>
+    <div class="subhero-meta"><span>Independent project · 2026</span><span>Danish straits and worldwide</span><span>Python · AIS · Global Fishing Watch API</span></div>
+  </div>
+</section>
+
+<section style="padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Overview</p>
+    <p style="font-size:16.5px;max-width:760px;color:var(--text);">Since 2022, Western governments have sanctioned hundreds of tankers that carry Russian oil, often older ships with unclear owners, sometimes called the "shadow fleet". Every tanker leaving Russia's Baltic oil ports passes through the Danish straits, and Denmark publishes every AIS position report its receivers hear. I joined a sample of that data, the first week of every month of 2026, to public sanctions lists, then followed the same ships worldwide with Global Fishing Watch port visits. The project asks how many listed tankers still make the trip, whether they behave differently from other tankers in the straits, and where they call next.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b>315</b><span>tankers under Russia-related sanctions seen in the Danish sample</span></div>
+      <div class="stat"><b>97%</b><span>of their 176 transits out of the Baltic were loaded</span></div>
+      <div class="stat"><b>23%</b><span>of all loaded tanker transits out of the Baltic were by these ships</span></div>
+      <div class="stat"><b>61%</b><span>of their trips from Russian Baltic ports next called in India</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-faint);margin:0;">Data: Danish Maritime Authority historical AIS (84 sample days in 2026), OpenSanctions sanctions collection, Global Fishing Watch port visits (1 January to 18 December 2026). This covers tankers only, from data that is days old. No naval or other military vessels are tracked. The results are indicators for a closer look, not proof that any ship broke a rule.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Map 1: the straits</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0 0 18px;">The gate lines where transits are counted, the inner box where dark gaps are measured, and the possible ship-to-ship transfers. Only ships on a sanctions list are named. Turn on the layer of transfer candidates with no listed ship to see where tankers routinely lie side by side.</p>
+    <iframe class="map-frame" src="../maps/shadow-fleet-straits.html" title="Map of the Danish straits with gate lines, possible ship-to-ship transfers and AIS gaps" loading="lazy"></iframe>
+    <p style="font-size:13px;color:var(--text-faint);margin:8px 0 0;"><a href="../maps/shadow-fleet-straits.html" style="color:var(--teal);">Open the map in its own tab →</a></p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Results</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;">
+      <div class="map-slot" style="aspect-ratio:1800/840;border-style:solid;"><img src="images/shadow-fleet/outbound.webp" alt="Bar chart of transits out of the Baltic by tankers under Russia-related sanctions in the first week of each month of 2026, between 9 in July and 22 in November, almost all loaded"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Transits out of the Baltic through the Great Belt and the Øresund by tankers under Russia-related sanctions, first 7 days of each month.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Who passes.</b> In 84 sample days, 315 tankers under Russia-related sanctions crossed the Danish data area. 154 of them left the Baltic through the Great Belt or the Øresund, in 176 transits, and 171 of those transits (97%) were loaded, judged by draught. Listed tankers made 14% of all tanker transits out of the Baltic but 23% of the loaded ones, because other tankers often sail out empty. They kept coming all year, between 9 and 22 transits in each sample week. Listed tankers used the Great Belt for 284 of their 350 crossings and the Øresund for only 66, while other tankers split 1,235 and 1,038.</p>
+
+    <table class="data-table">
+      <thead><tr><th>Through the Great Belt and Øresund</th><th>Transits out</th><th>Loaded</th><th>Transits in</th><th>Loaded</th></tr></thead>
+      <tbody>
+        <tr><td>Tankers under Russia-related sanctions</td><td>176</td><td>171 (97%)</td><td>174</td><td>86 (49%)</td></tr>
+        <tr><td>Tankers not on a sanctions list</td><td>1,127</td><td>565 (50%)</td><td>1,146</td><td>760 (66%)</td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Where they say they are going.</b> On the way out, 43% of transits by listed tankers named Port Said or Suez as their destination, 16% Singapore, and 22% used "for orders" or "to order", which leaves the buyer unstated. On the way in, 70% named only "Gulf of Finland", "Baltic" or "for orders" rather than a port, and 23% named a Russian port outright.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;margin-top:32px;">
+      <div class="map-slot" style="aspect-ratio:1800/560;border-style:solid;"><img src="images/shadow-fleet/dark-gaps.webp" alt="Bar chart of AIS gaps of one hour or more per 100 ship-days inside the inner Danish straits: 0.8 for tankers under Russia-related sanctions, 5.0 for tankers not on a sanctions list"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">AIS gaps of an hour or more while moving inside the inner Danish straits, per 100 ship-days spent there.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Going dark: no sign of it in the straits.</b> Inside the inner straits, where Danish receivers hear ships almost everywhere, listed tankers had 2 gaps in 236 ship-days, against 163 in 3,284 ship-days for other tankers. 97 of the gaps by other tankers sit in the northern Kattegat, between Skagen and Gothenburg, where many tankers wait at anchor. Whatever these ships do elsewhere, they keep AIS on while passing Denmark.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Ship-to-ship transfers: one candidate.</b> The screen found 182 cases of two tankers lying within 500 m of each other, nearly stopped and away from land, for 2 hours or more. Almost all of them are at the anchorages off Skagen and off Gothenburg, where refueling and legal cargo transfers are routine. Only one involved a listed tanker: a 2-hour event off the south coast of Sweden.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>A lesson from the first run.</b> The first version of the inner box reached down to 54.6 °N. With that box, listed tankers seemed to go dark 2.5 times as often as other tankers. Mapping the gaps showed that about 90% of them, and 99% of those by listed tankers, lay in one narrow band along the Fehmarn Belt at the edge of Danish receiver coverage, and listed tankers pass that band more often because they prefer the Great Belt route. The difference came from the receivers, not the ships. Moving the edge to 54.9 °N removed it. A dark-gap screen has to look at where its gaps fall before it compares anyone.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Map 2: the next port</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0 0 18px;">Global Fishing Watch detects port visits from AIS worldwide. For every listed tanker, each departure from a Russian port is joined to its next call at a port outside Russia. Lines are drawn straight between the ports, not along the route sailed, and grow wider with the number of trips.</p>
+    <iframe class="map-frame" src="../maps/shadow-fleet-trips.html" title="World map of trips by sanctioned tankers from Russian ports to the next foreign port" loading="lazy"></iframe>
+    <p style="font-size:13px;color:var(--text-faint);margin:8px 0 28px;"><a href="../maps/shadow-fleet-trips.html" style="color:var(--teal);">Open the map in its own tab →</a></p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;">
+      <div class="map-slot" style="aspect-ratio:1800/920;border-style:solid;"><img src="images/shadow-fleet/next-call.webp" alt="Bar chart of the next country called at after a Russian Baltic port: India 208 trips, Turkey 28, China 25, Brazil 23, Morocco 10, then smaller counts"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Next port outside Russia after a Russian Baltic port, 343 trips by 215 tankers under Russia-related sanctions.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Where they go.</b> Global Fishing Watch has AIS identities for 991 of the 1,014 vessels under Russia-related sanctions, 771 of them tankers. Their 12,446 port visits in 2026 hold 993 trips from a Russian port to a foreign one. From the Baltic, 208 of 343 trips (61%) next called in India, and 72% of Baltic trips passed the Suez Canal on the way. From Russia's Pacific ports the next call was mostly China (284 trips) or South Korea (82), and from the Black Sea mostly Turkey (115).</p>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <p class="eyebrow-label">Method</p>
+    <ul class="method-list">
+      <li><span class="method-num">01</span><span><b>Sanctions.</b> Take every vessel in the OpenSanctions collection, pull out its IMO number and record which governments list it. A ship counts as under Russia-related sanctions when an EU, UK, US, Swiss or Australian Russia program lists it.</span></li>
+      <li><span class="method-num">02</span><span><b>AIS.</b> For 84 days (days 1 to 7 of each month), download the Danish Maritime Authority's file of about 17 million reports, keep tankers and sanctioned ships, and thin to one position per ship per 5 minutes. Keep only ships that report their type as tanker.</span></li>
+      <li><span class="method-num">03</span><span><b>Transits.</b> Count crossings of gate lines across the Great Belt, the Øresund and off Skagen with a segment intersection test, and call a tanker loaded when its draught is at least 85% of the deepest it reported.</span></li>
+      <li><span class="method-num">04</span><span><b>Dark gaps.</b> Inside the inner straits, find gaps of an hour or more in which the ship moved more than 5 km. Drop any gap that overlaps a receiver outage, found as 5-minute steps when the whole network suddenly heard fewer than half the usual number of tankers.</span></li>
+      <li><span class="method-num">05</span><span><b>Ship-to-ship.</b> In each 5-minute step, find pairs of tankers within 500 m, both under 1 knot, at least 2 km from land and not moored, using a k-d tree. Chain the steps into events and keep those of 2 hours or more.</span></li>
+      <li><span class="method-num">06</span><span><b>Next port.</b> Look up each sanctioned IMO number in the Global Fishing Watch vessel API, download its 2026 port visits at the highest confidence level, skip waiting areas of the Suez Canal, the Bosporus and the Dardanelles, and join each last Russian call to the next foreign one. Ports in occupied Crimea, which GFW lists under Ukraine, are treated as Russian-controlled.</span></li>
+    </ul>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">Limits</div>
+      <p style="margin:0 0 10px;">This is a sample of 84 days, not the whole year, so counts are per sample week. Draught, destination and ship type in AIS are typed in by the crew and can be wrong or stale. A sanctions list records a government decision, not a finding about any single voyage, and ship-to-ship transfers and vague destinations are legal and common.</p>
+      <p style="margin:0;">Port visits from Global Fishing Watch depend on AIS too: a ship that switches AIS off near a port, or unloads into another ship at sea, shows no visit, so the trip counts are a lower bound. The next foreign call is where the ship went next, not proof of where its cargo was sold.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:44px;">Code</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0;">One Jupyter notebook, split into short sections that each explain what they do and why, produces every number, both maps and the charts. The Danish AIS data and the sanctions list need no account. The port-visit step needs a free Global Fishing Watch API token, which is read from a private file and never stored in the project.</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/shadow-fleet/blob/main/shadow_fleet.ipynb">shadow_fleet.ipynb</a>
+      <a href="https://github.com/Sandy9687/shadow-fleet">GitHub repository</a>
+      <a href="../projects/shadow-fleet/outputs/transits.csv">Strait transits (CSV)</a>
+      <a href="../projects/shadow-fleet/outputs/gfw_next_foreign_call.csv">Next foreign call (CSV)</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+</body>
+</html>

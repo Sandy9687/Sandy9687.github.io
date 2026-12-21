@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parcel data quality audit: Sheridan County, Wyoming | Sandip Pantha</title>
+<meta name="description" content="A parcel QA workflow for county GIS: geometry, topology, PIN, acreage, attribute and address checks on the Sheridan County, Wyoming parcel layer in Python, with an error log and a review map.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../projects.html">Projects</a></li><li><a href="../index.html#research">All research</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../projects.html">← Back to projects</a>
+    <h1>Parcel data quality audit for a county parcel map</h1>
+    <div class="subhero-meta"><span>Independent project · 2026</span><span>Sheridan County, Wyoming, 19,195 parcels</span><span>Python · GeoPandas · Shapely</span></div>
+  </div>
+</section>
+
+<section style="padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Overview</p>
+    <p style="font-size:16.5px;max-width:760px;color:var(--text);">The parcel map is one of the most used datasets in any county. The assessor, planners, the road department and 911 all rely on it, and it has to stay in step with the tax roll. This project runs the checks a parcel editor would run before a map update on Sheridan County's public parcel layer. It covers broken shapes, overlaps and gaps between parcels, duplicate parcel numbers, mapped acres that disagree with assessed acres, missing attributes, and site addresses whose street is not on the road network. The result is an error log an editor can work through, plus a map for reviewing each problem.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b>80.8%</b><span>of the 19,195 parcel features pass every check</span></div>
+      <div class="stat"><b>310</b><span>pairs of parcels overlap, 227 of them by 100 m² or more</span></div>
+      <div class="stat"><b>89.2%</b><span>of private parcels have mapped acres within 5% of the assessor's acres</span></div>
+      <div class="stat"><b>84.0%</b><span>of site addresses use a street name found on the Census road network</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-faint);margin:0;">Sheridan County parcel layer as downloaded on 21 December 2026. The layer also holds owner names and mailing addresses. The code drops them right after download, and nothing on this page or in the outputs contains them.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Review map</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0 0 18px;">Overlaps are red and sliver gaps orange, drawn as their real shapes. Zoom in around Sheridan to see them. Hover over a feature to see the parcel number and the problem. Use the layer box to turn on acreage mismatches and duplicate parcel numbers.</p>
+    <iframe class="map-frame" src="../maps/sheridan-parcel-qa.html" title="Interactive map of parcel quality issues in Sheridan County, Wyoming" loading="lazy"></iframe>
+    <p style="font-size:13px;color:var(--text-faint);margin:8px 0 0;"><a href="../maps/sheridan-parcel-qa.html" style="color:var(--teal);">Open the map in its own tab →</a></p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Results</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:760px;">
+      <div class="map-slot" style="aspect-ratio:1348/1152;border-style:solid;"><img src="images/sheridan-parcel-qa/issue-counts.webp" alt="Bar chart of parcels affected by each issue. Street name not on road network is the largest at 2,473, followed by taxable parcel with zero value at 619 and missing tax year at 607"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Parcels affected by each check. One parcel can have more than one issue.</p>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:0 0 12px;">Shapes and topology</h3>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Fifty features have invalid shapes: 30 are multipart shapes with one part drawn inside another (nested shells), and 20 have rings that cross themselves. Invalid shapes give wrong areas and make overlay tools fail, so the code repairs a copy of them for the later checks and leaves the original data alone. One record has no shape at all, so it cannot appear on the map.</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Parcels should tile the county without overlaps or gaps. I found 310 overlapping pairs, together about 39 hectares. Most gaps between parcels are roads, rivers and unmapped land, so the code only calls a gap a sliver when it is small (1 to 400 m²) and thin. There are 27 slivers, the kind of gap left when two neighbors are digitized separately.</p>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:36px 0 12px;">Parcel numbers and acreage</h3>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Eighty-five parcel numbers appear on more than one feature. In 84 of them, every feature carries the same tax account, so they are one parcel drawn as separate pieces, which is better stored as a single multipart feature. Only one parcel number is shared by different accounts, and that one needs a closer look.</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:620px;">
+      <div class="map-slot" style="aspect-ratio:1070/1004;border-style:solid;"><img src="images/sheridan-parcel-qa/acreage-check.webp" alt="Log-scale scatter plot of GIS acres against assessor gross acres. Most points sit on the line of perfect agreement, and 268 flagged parcels sit off it"></div>
+    </div>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin-top:16px;">For 18,155 private parcels, I compared the area of the mapped shape (in State Plane, which keeps area distortion low) with the gross acres on the assessor's record. Most agree closely: the median difference is 0.7%. A parcel is flagged only when the two differ by more than 10% <em>and</em> more than half an acre, so tiny lots with rounding differences do not flood the log. That leaves 268 parcels. The points far below the line are mapped much smaller than their assessed acres, which can mean that part of the parcel is drawn as a separate feature, or is missing from the map.</p>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:36px 0 12px;">Attributes and addresses</h3>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Simple rules catch records that do not make sense together. For example, 619 taxable parcels have a total value of zero, 231 parcels with buildings have no site address, and 6 parcels typed as vacant land carry improvement value. For addressing, the street part of each site address is matched against road names from the Census TIGER file after standardizing suffixes and directions (so "N Main St" matches "Main St"). Eighty-four percent match. The misses are of two kinds. Most of the largest groups are subdivision streets such as Stillwater Loop (139 parcels) and Edelman Loop (60), which may be missing from TIGER or named differently there. Others are formatting differences, such as "Hwy 14 16 E" for the shared US 14 and 16 route, or "Skyview W Dr" with the direction in the middle. Both kinds are worth fixing, because 911 address matching depends on the parcel, address and road layers using the same names.</p>
+
+    <table class="data-table">
+      <thead><tr><th>Check</th><th>Parcels flagged</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Street name not on road network</td><td>2,473</td><td>Address points and 911 routing</td></tr>
+        <tr><td>Taxable parcel with zero value</td><td>619</td><td>Tax roll completeness</td></tr>
+        <tr><td>Missing tax year</td><td>607</td><td>Link to the current roll</td></tr>
+        <tr><td>Acreage mismatch</td><td>254</td><td>Assessment and map disagree</td></tr>
+        <tr><td>Overlaps another parcel</td><td>240</td><td>Land counted twice</td></tr>
+        <tr><td>Duplicate PIN</td><td>85</td><td>Joins to the tax roll break</td></tr>
+        <tr><td>Invalid geometry</td><td>50</td><td>Wrong areas, failed overlays</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <p class="eyebrow-label">Method</p>
+    <ul class="method-list">
+      <li><span class="method-num">01</span><span><b>Get the data.</b> Download all 19,195 features from the county's public feature service in pages of 2,000, then drop the owner fields. Public land (BLM, state, Forest Service), marked in the layer, is kept on the map but excluded from checks that only apply to taxable parcels.</span></li>
+      <li><span class="method-num">02</span><span><b>Check geometry.</b> Find null and invalid shapes and record the reason for each. Repair a copy with make_valid, and project to Wyoming State Plane East Central (EPSG:32156) so areas are in true units.</span></li>
+      <li><span class="method-num">03</span><span><b>Check topology.</b> Use a spatial index (STRtree) to find every pair of parcels that overlap by more than 1 m². Find gaps as holes in the union of all parcels, and keep only small, thin ones as slivers.</span></li>
+      <li><span class="method-num">04</span><span><b>Check records.</b> Missing and duplicate PINs, mapped acres against assessed acres, and attribute rules such as zero value on a taxable parcel.</span></li>
+      <li><span class="method-num">05</span><span><b>Check addressing.</b> Standardize street names (suffixes, leading and trailing directions) and match them against TIGER/Line 2023 roads.</span></li>
+      <li><span class="method-num">06</span><span><b>Report.</b> Write one row per issue to an error log with the PIN, account and detail, plus a summary table, two figures and the review map.</span></li>
+    </ul>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">Limits</div>
+      <p style="margin:0 0 10px;">A flag means "look at this", not "this is wrong". A parcel may legitimately be assessed on more acres than one mapped piece shows, and TIGER may lag behind new streets. The tolerances (1 m² for overlaps, 400 m² for slivers, 10% and half an acre for acreage) are choices, and the notebook sets them in one place so an editor can change them.</p>
+      <p style="margin:0;">The street check compares names only, not house-number ranges. The results describe the layer on the download date, and the county updates it often.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:44px;">Code</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0;">One Jupyter notebook, split into short sections that each explain what they do and why, downloads the data and produces every number, figure and map on this page. It needs no login or key.</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/sheridan-parcel-qa/blob/main/parcel_qa.ipynb">parcel_qa.ipynb</a>
+      <a href="https://github.com/Sandy9687/sheridan-parcel-qa">GitHub repository</a>
+      <a href="../projects/sheridan-parcel-qa/outputs/qa_summary.csv">QA summary (CSV)</a>
+      <a href="../projects/sheridan-parcel-qa/outputs/error_log.csv">Error log (CSV)</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+</body>
+</html>

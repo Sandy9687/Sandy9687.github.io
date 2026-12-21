@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laramie walking access to parks and bus stops | Sandip Pantha</title>
+<meta name="description" content="How far Laramie residents walk to the nearest park and bus stop, measured on the OpenStreetMap street and path network with Python and osmnx.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../projects.html">Projects</a></li><li><a href="../index.html#research">All research</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../projects.html">← Back to projects</a>
+    <h1>Laramie walking access to parks and bus stops</h1>
+    <div class="subhero-meta"><span>Independent project · 2026</span><span>Laramie, Wyoming</span><span>Python · osmnx · NetworkX · Folium</span></div>
+  </div>
+</section>
+
+<section style="padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Overview</p>
+    <p style="font-size:16.5px;max-width:760px;color:var(--text);">How long does it take a Laramie resident to walk to the nearest park, or to the nearest bus stop? Straight-line buffers make every place look closer than it is, because people walk on streets and paths, around rail yards and rivers. This project measures the real walking route from every city block to the nearest park and bus stop on the OpenStreetMap street and path network, then counts how many residents fall within 5, 10, 15 and 20 minutes.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b>79%</b><span>of residents live within a 10 minute walk of a named park</span></div>
+      <div class="stat"><b>6.7 min</b><span>median walk to the nearest named park</span></div>
+      <div class="stat"><b>39%</b><span>live within a 10 minute walk of a mapped bus stop</span></div>
+      <div class="stat"><b>34%</b><span>are more than 20 minutes from a mapped bus stop</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-faint);margin:0;">Out of 31,387 residents counted in the 2020 Census inside Laramie city limits. Walking speed 80 meters per minute (4.8 km/h).</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Interactive map</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0 0 18px;">Each Census block with residents is shaded by walking time. Use the layer box to switch between parks and bus stops. Hover over a block to see the walk time, the nearest destination, and how many people live there. Dashed light green areas are park areas with no name in OpenStreetMap, which are left out of the main result.</p>
+    <iframe class="map-frame" src="../maps/laramie-walk-access.html" title="Interactive map of walking time to the nearest park and bus stop in Laramie" loading="lazy"></iframe>
+    <p style="font-size:13px;color:var(--text-faint);margin:8px 0 0;"><a href="../maps/laramie-walk-access.html" style="color:var(--teal);">Open the map in its own tab →</a></p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Results</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:1792/605;border-style:solid;"><img src="images/laramie-walk-access/walk-time-shares.webp" alt="Stacked bars showing the share of Laramie residents by walking time to the nearest named park and the nearest bus stop"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Share of Laramie residents by walking time to the nearest named park (top) and the nearest bus stop mapped in OpenStreetMap (bottom).</p>
+
+    <table class="data-table">
+      <thead><tr><th>Destination</th><th>Within 5 min</th><th>Within 10 min</th><th>Within 15 min</th><th>Within 20 min</th><th>Median walk</th></tr></thead>
+      <tbody>
+        <tr><td>Named park (24 areas)</td><td>37.0%</td><td>79.2%</td><td>92.7%</td><td>96.5%</td><td>6.7 min</td></tr>
+        <tr><td>Any mapped park area (53 areas)</td><td>53.3%</td><td>86.7%</td><td>95.5%</td><td>98.7%</td><td>4.4 min</td></tr>
+        <tr><td>Bus stop (20 stops)</td><td>15.0%</td><td>39.4%</td><td>54.6%</td><td>65.7%</td><td>13.6 min</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:36px 0 12px;">What the numbers say</h3>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Park access is strong. Most residents can reach a named park in under ten minutes on foot, and only about 2,300 people (7%) live more than fifteen minutes away. The parks that are closest for the most people are LaPrele, Kiwanis, Scout, O'Dell Mini Park and LaBonte. Counting the unnamed park areas raises the ten minute share from 79% to 87%, so the result depends somewhat on what counts as a park.</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Bus access is much weaker, but this mostly reflects the data. The only bus stops in OpenStreetMap for Laramie are the 20 stops of the University of Wyoming Roundup shuttle (Link and Express routes), and no public schedule file (GTFS) for Laramie local transit is listed in the Mobility Database. Residents near campus and downtown are well served by these stops. Residents elsewhere may be closer to stops that are simply not mapped. The bus result should be read as access to mapped stops, not to all transit in Laramie.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Data used</p>
+    <div class="timeline">
+      <div class="tl-item" style="grid-template-columns:190px 1fr;">
+        <div class="tl-date">Walk network</div>
+        <div><p class="tl-org" style="margin:0;">OpenStreetMap through osmnx: 7,305 intersections and 10,976 street and path segments covering the city plus 1.5 km around it. Downloaded December 2026.</p></div>
+      </div>
+      <div class="tl-item" style="grid-template-columns:190px 1fr;">
+        <div class="tl-date">Parks</div>
+        <div><p class="tl-org" style="margin:0;">OpenStreetMap areas tagged as parks, dog parks or nature reserves: 53 areas, of which 24 are named.</p></div>
+      </div>
+      <div class="tl-item" style="grid-template-columns:190px 1fr;">
+        <div class="tl-date">Bus stops</div>
+        <div><p class="tl-org" style="margin:0;">OpenStreetMap bus stops and platforms: 20 stops, all on the UW Roundup shuttle.</p></div>
+      </div>
+      <div class="tl-item" style="grid-template-columns:190px 1fr;">
+        <div class="tl-date">Residents</div>
+        <div><p class="tl-org" style="margin:0;">U.S. Census Bureau 2020 TIGER/Line blocks with 2020 population counts (738 populated blocks in Laramie).</p></div>
+      </div>
+      <div class="tl-item" style="grid-template-columns:190px 1fr;border-bottom:none;">
+        <div class="tl-date">City limits</div>
+        <div><p class="tl-org" style="margin:0;">U.S. Census Bureau 2023 cartographic boundary for Laramie city.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <p class="eyebrow-label">Method</p>
+    <ul class="method-list">
+      <li><span class="method-num">01</span><span><b>Build the walking network.</b> Download every street, sidewalk and path that people can walk on, project it to UTM zone 13N so distances are in meters, and treat every segment as two-way.</span></li>
+      <li><span class="method-num">02</span><span><b>Find park entrances.</b> People can enter most parks from any side, so points are placed every 25 meters along each park's edge and linked to the nearest path. Bus stops are linked to the nearest path the same way.</span></li>
+      <li><span class="method-num">03</span><span><b>Measure walking distance.</b> A multi-source shortest path search (Dijkstra) from all park entrances at once gives the walking distance from every intersection to its nearest park, and which park that is. The same is done for bus stops.</span></li>
+      <li><span class="method-num">04</span><span><b>Attach residents.</b> Each populated Census block is linked to its nearest intersection, and the walk from the block's center to that intersection is added. Distance is turned into minutes at 80 meters per minute.</span></li>
+      <li><span class="method-num">05</span><span><b>Summarize and map.</b> Residents are counted in each walking time band, and the blocks are mapped in an interactive Folium map.</span></li>
+    </ul>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">Limits</div>
+      <p style="margin:0 0 10px;">Results depend on how complete OpenStreetMap is. Missing sidewalks, paths or bus stops make walks look longer than they are. Some unnamed park areas may be public and some may be private, which is why both versions are reported.</p>
+      <p style="margin:0;">Each block is treated as if everyone lives at its center, which matters most for large blocks at the edge of the city. Walking time ignores hills, winter conditions, crossings and personal mobility, and 80 meters per minute is faster than many older adults and children walk.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:44px;">Code</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0;">One Jupyter notebook downloads all the data, runs the analysis and writes the map, figure and tables. It is split into short sections that each explain what they do and why, so the whole project can be rerun and followed step by step.</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/laramie-walk-access/blob/main/laramie_walk_access.ipynb">laramie_walk_access.ipynb</a>
+      <a href="https://github.com/Sandy9687/laramie-walk-access">GitHub repository</a>
+      <a href="../projects/laramie-walk-access/outputs/access_summary.csv">Results table (CSV)</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+</body>
+</html>

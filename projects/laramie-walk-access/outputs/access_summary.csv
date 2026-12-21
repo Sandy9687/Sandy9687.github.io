@@ -1,0 +1,16 @@
+destination,within_minutes,residents,share_pct
+Named park,5,11619.0,37.0
+Named park,10,24852.0,79.2
+Named park,15,29085.0,92.7
+Named park,20,30299.0,96.5
+Named park,median walk (min),,6.7
+Any mapped park area,5,16743.0,53.3
+Any mapped park area,10,27199.0,86.7
+Any mapped park area,15,29982.0,95.5
+Any mapped park area,20,30965.0,98.7
+Any mapped park area,median walk (min),,4.4
+Bus stop,5,4697.0,15.0
+Bus stop,10,12377.0,39.4
+Bus stop,15,17126.0,54.6
+Bus stop,20,20636.0,65.7
+Bus stop,median walk (min),,13.6

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar farm suitability: Albany County, Wyoming | Sandip Pantha</title>
+<meta name="description" content="A weighted overlay site suitability analysis for utility-scale solar in Albany County, Wyoming, using a USGS DEM, 10 m land cover, HIFLD transmission lines, TIGER roads and PAD-US in Python.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../projects.html">Projects</a></li><li><a href="../index.html#research">All research</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../projects.html">← Back to projects</a>
+    <h1>Where could a solar farm go in Albany County?</h1>
+    <div class="subhero-meta"><span>Independent project · 2026</span><span>Albany County, Wyoming, 30 m grid</span><span>Python · rasterio · Weighted overlay</span></div>
+  </div>
+</section>
+
+<section style="padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Overview</p>
+    <p style="font-size:16.5px;max-width:760px;color:var(--text);">Developers, utilities and county planners all ask the same first question about a solar project: where could it physically go? This project answers it for Albany County with a weighted overlay, one of the most common GIS methods in energy and planning work. First it removes land that cannot be used. Then it scores the rest on distance to the power grid, slope, which way the ground faces, road access and land cover, and combines the scores. Finally it finds large connected blocks of the best land.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b>66%</b><span>of the county, 1.83 million acres, passes every exclusion</span></div>
+      <div class="stat"><b>182,900</b><span>acres score in the top 10%, 6.6% of the county</span></div>
+      <div class="stat"><b>42</b><span>candidate sites of 250 acres or more, 151,000 acres in all</span></div>
+      <div class="stat"><b>91%</b><span>of the top land stays on top when all five factors are weighted equally</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-faint);margin:0;">All data are public and need no account: USGS 3DEP elevation, Esri and Impact Observatory 2023 land cover, HIFLD transmission lines, Census TIGER roads and USGS PAD-US protected areas.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Interactive map</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0 0 18px;">The suitability classes over a USGS basemap, with transmission lines and the candidate sites. Hover over a site to see its size, average slope, distance to a line and main land cover. Hover over a line to see its voltage.</p>
+    <iframe class="map-frame" src="../maps/albany-solar-suitability.html" title="Interactive map of solar farm suitability and candidate sites in Albany County, Wyoming" loading="lazy"></iframe>
+    <p style="font-size:13px;color:var(--text-faint);margin:8px 0 0;"><a href="../maps/albany-solar-suitability.html" style="color:var(--teal);">Open the map in its own tab →</a></p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Results</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:760px;">
+      <div class="map-slot" style="aspect-ratio:1179/1149;border-style:solid;"><img src="images/albany-solar-suitability/suitability-map.webp" alt="Map of Albany County in five suitability classes. The very high class forms a band along the transmission line running northwest to southeast through the Laramie Basin, with numbered candidate sites"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Suitability classes, transmission lines and the ten largest candidate sites, numbered by size.</p>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:0 0 12px;">The best land follows the power line</h3>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">The very-high class forms a band along the transmission line that crosses the Laramie Basin from northwest to southeast, with a second group along the lines near the southern edge of the county. The basin floor is flat open rangeland, and the line is close by, so both of the heaviest factors score well there. Across the county the median distance to a line is 19.5 km, beyond the 16 km where that score reaches zero. So for most of the county the grid score is zero, and distance to a line does most of the sorting.</p>
+
+    <table class="data-table">
+      <thead><tr><th>Site</th><th>Acres</th><th>Average slope</th><th>Distance to a line</th><th>Distance to a road</th></tr></thead>
+      <tbody>
+        <tr><td>Site 1</td><td>63,693</td><td>0.9%</td><td>2.8 km</td><td>0.4 km</td></tr>
+        <tr><td>Site 2</td><td>27,158</td><td>1.0%</td><td>2.8 km</td><td>0.6 km</td></tr>
+        <tr><td>Site 3</td><td>17,334</td><td>0.9%</td><td>3.2 km</td><td>0.4 km</td></tr>
+        <tr><td>Site 4</td><td>4,587</td><td>1.1%</td><td>3.0 km</td><td>0.4 km</td></tr>
+        <tr><td>Site 5</td><td>4,085</td><td>1.3%</td><td>2.2 km</td><td>0.3 km</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">All 42 sites are mainly rangeland. Even the largest one is far bigger than any one project needs, so it is better read as a zone where a developer would look for willing landowners.</p>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:36px 0 12px;">Five factors, each scored from 0 to 1</h3>
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:2000/726;border-style:solid;"><img src="images/albany-solar-suitability/criteria.webp" alt="Five small maps of Albany County showing the score for distance to a transmission line, slope, south-facing aspect, distance to a road and land cover"></div>
+    </div>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin-top:16px;">Each factor becomes a score from 0 (worst) to 1 (best) so that meters, percent and degrees can be added together. Straight-line ramps keep the rules easy to explain. A site within 1.6 km of a line scores 1 and one 16 km away scores 0. Flat ground scores 1 and a 10% slope scores 0. South-facing or flat ground scores 1 and north-facing ground scores 0. Land within 500 m of a road scores 1 and land 8 km away scores 0. Rangeland and bare ground score 1, and cropland scores 0.5 because it is usable but takes farmland.</p>
+
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:36px 0 12px;">Testing the weights</h3>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">The weights (35% grid, 25% slope, 15% aspect, 15% roads, 10% land cover) are a judgment call, so I reran the overlay with all five factors weighted equally. 90.9% of the land in the top 10% stayed in the top 10%. The main pattern does not depend on the exact weights.</p>
+
+    <table class="data-table">
+      <thead><tr><th>Exclusion</th><th>Acres removed by this rule</th><th>Acres removed by this rule first</th></tr></thead>
+      <tbody>
+        <tr><td>Slope over 10%</td><td>822,262</td><td>693,760</td></tr>
+        <tr><td>Water, trees, wetland, built-up or snow</td><td>129,152</td><td>129,152</td></tr>
+        <tr><td>Protected land (PAD-US GAP 1 or 2)</td><td>106,432</td><td>103,545</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <p class="eyebrow-label">Method</p>
+    <ul class="method-list">
+      <li><span class="method-num">01</span><span><b>One grid.</b> Every layer is loaded or rasterized onto the same 30 m grid in UTM zone 13N, so the overlay always compares the same place.</span></li>
+      <li><span class="method-num">02</span><span><b>Terrain and land cover.</b> Read the USGS 3DEP DEM and the 10 m land cover from Microsoft Planetary Computer, reproject them to the grid, and compute slope and aspect.</span></li>
+      <li><span class="method-num">03</span><span><b>Distances.</b> Query HIFLD transmission lines and TIGER roads, rasterize them, and compute the distance from every cell with a Euclidean distance transform.</span></li>
+      <li><span class="method-num">04</span><span><b>Exclude, score, combine.</b> Remove excluded land, score the five factors, and sum the weighted scores. Classes are the 50th, 75th and 90th percentiles of the score.</span></li>
+      <li><span class="method-num">05</span><span><b>Find sites.</b> Group touching very-high cells into regions (connected components), keep those of 250 acres or more, and summarize each one.</span></li>
+    </ul>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">Limits</div>
+      <p style="margin:0 0 10px;">This is a first screen, not a feasibility study. It leaves out land ownership and lease cost, how much spare capacity each line has, wildlife habitat such as greater sage-grouse core areas, and views from homes and roads. Sunshine is not a factor because it changes little within one county.</p>
+      <p style="margin:0;">The classes rank land within Albany County and are not an absolute standard. The HIFLD line data date from 2014 to 2019, so newer lines may be missing.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:44px;">Code</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0;">One Jupyter notebook, split into short sections that each explain what they do and why, downloads the data and produces every number, figure and map on this page. It needs no login or key.</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/albany-solar-suitability/blob/main/solar_suitability.ipynb">solar_suitability.ipynb</a>
+      <a href="https://github.com/Sandy9687/albany-solar-suitability">GitHub repository</a>
+      <a href="../projects/albany-solar-suitability/outputs/candidate_sites.csv">Candidate sites (CSV)</a>
+      <a href="../projects/albany-solar-suitability/outputs/candidate_sites.geojson">Candidate sites (GeoJSON)</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+</body>
+</html>

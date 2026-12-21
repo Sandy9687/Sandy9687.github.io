@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data centers near Cheyenne: sites and clean power | Sandip Pantha</title>
+<meta name="description" content="Screening Laramie County parcels for data center campuses with zoning, FEMA flood zones, slope and distance to high-voltage lines, and an hourly model of how much of a 24/7 load nearby wind, solar and batteries can cover.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../projects.html">Projects</a></li><li><a href="../index.html#research">All research</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../projects.html">← Back to projects</a>
+    <h1>Data centers near Cheyenne: where they could go, and can wind and sun keep them running?</h1>
+    <div class="subhero-meta"><span>Independent project · 2026</span><span>Laramie County, Wyoming</span><span>Python · Parcel screening · Hourly energy model</span></div>
+  </div>
+</section>
+
+<section style="padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Overview</p>
+    <p style="font-size:16.5px;max-width:760px;color:var(--text);">Cheyenne already hosts data centers, and much larger ones are planned. The Project Jade AI campus in Laramie County was announced in 2025 at 1.8 GW, with plans to make its own power from natural gas (<a href="https://www.wyomingpublicmedia.org/politics-government/2025-08-08/cheyenne-mayor-welcomes-1-8-gigawatt-data-center-as-cities-race-to-fuel-ai" style="color:var(--teal);">Wyoming Public Media</a>, <a href="https://cowboystatedaily.com/2025/07/29/cheyenne-to-get-massive-ai-data-center-powered-by-gas-and-carbon-capture" style="color:var(--teal);">Cowboy State Daily</a>). This project asks two questions. First, a county planning question: which parcels fit a large campus? Second, an energy question: if a campus bought power from nearby wind and solar farms, how much of its round-the-clock use could they cover in the same hour?</p>
+
+    <div class="stat-row">
+      <div class="stat"><b>2,654</b><span>county parcels pass the screen: 40+ acres outside the FEMA flood zone, with workable zoning</span></div>
+      <div class="stat"><b>4</b><span>of them are zoned industrial. Nearly every large site would need a county permit review</span></div>
+      <div class="stat"><b>64%</b><span>of a 24/7 load covered hour by hour by wind alone, even when it makes a full year's energy</span></div>
+      <div class="stat"><b>90%</b><span>covered with wind and solar built 1.5 times larger plus a 4-hour battery</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-faint);margin:0;">Parcels: Laramie County GIS (owner fields never downloaded). Flood zones: FEMA. Lines: HIFLD. Hourly weather: NASA POWER, 2022 to 2024.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Interactive map</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0 0 18px;">Screened parcels colored by score. Hover over a parcel to see its rank, parcel number, acres, zoning, slope and distances. The wind zone and solar site used in the power model are also shown.</p>
+    <iframe class="map-frame" src="../maps/cheyenne-datacenter-power.html" title="Interactive map of candidate data center parcels in Laramie County, Wyoming" loading="lazy"></iframe>
+    <p style="font-size:13px;color:var(--text-faint);margin:8px 0 0;"><a href="../maps/cheyenne-datacenter-power.html" style="color:var(--teal);">Open the map in its own tab →</a></p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Part 1: Where a campus could go</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:1469/1071;border-style:solid;"><img src="images/cheyenne-datacenter-power/site-candidates.webp" alt="Map of unincorporated Laramie County with screened parcels colored by site score, 230 and 345 kV lines and interstates. The ten top parcels cluster along I-80 around Cheyenne"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Screened parcels by score, with 230 kV and larger lines and the interstates. The top ten are numbered.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">I started from all 16,682 parcels in unincorporated Laramie County and kept those of at least 40 acres, zoned Light Industrial, Heavy Industrial or LU (the county's general district, where large projects go through a permit review). Each one also needed at least 40 acres outside the FEMA 100-year flood zone. The county's own parcel table tags a whole parcel when any part of it touches a flood zone, which would rule out many large ranches crossed by one creek, so I measured the flooded share of each parcel from FEMA's flood map instead.</p>
+
+    <table class="data-table">
+      <thead><tr><th>Screening step</th><th>Parcels left</th><th>Acres left</th></tr></thead>
+      <tbody>
+        <tr><td>All parcels</td><td>16,682</td><td>1,675,778</td></tr>
+        <tr><td>40 acres or more</td><td>3,020</td><td>1,578,795</td></tr>
+        <tr><td>Zoned LI, HI or LU</td><td>2,991</td><td>1,556,651</td></tr>
+        <tr><td>40+ acres outside the FEMA 100-year flood zone</td><td>2,654</td><td>1,542,651</td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">The survivors are then ranked by distance to a 230 kV or larger line (40% of the score), planning fit (25%: industrial zoning, or LU land that the county's future land use plan marks for industry or employment), distance to I-80 or I-25 (15%), mean slope (10%) and usable acres (10%). The top parcels line up along I-80 on both sides of Cheyenne, where the interstate and several 230 and 345 kV lines run together. Nine of the top ten are within 2 km of a high-voltage line. When all five weights are set equal, 13 of the top 20 parcels stay in the top 20.</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">The clearest planning finding is how few parcels are already zoned for this use: only 4 of the 2,654 are zoned industrial. Almost every large campus near Cheyenne would go through the county's permit review on LU land, so a campus would usually depend on that review rather than on existing zoning.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Part 2: Can wind and sun keep it running?</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">A data center draws about the same power every hour. Buying enough clean energy over a whole year is easy to claim, but at night or on calm days the campus would still run on whatever the grid supplies. So I modeled supply hour by hour for 2022 to 2024 (26,304 hours). Wind comes from Zone 1 of the <a href="wyoming-wind-suitability.html" style="color:var(--teal);">Wyoming wind project</a>, 19 km from Cheyenne along the grid, and solar comes from the largest site in the <a href="albany-solar-suitability.html" style="color:var(--teal);">Albany County solar project</a>. The load is a flat 100 MW. Every result scales in proportion, so the shares hold for a 1.8 GW campus too.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:1746/948;border-style:solid;"><img src="images/cheyenne-datacenter-power/hourly-weeks.webp" alt="Two stacked area charts of hourly wind and solar output against a flat 100 MW load. In a January week wind often exceeds the load but drops to near zero for a day at a time. In a July week wind is weak and solar covers the daytime only"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Hourly output in Scenario 3 for one winter and one summer week, against the flat load (hours in UTC).</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Wind and sun take turns over the year. Across the three years, NASA POWER wind speed at 50 m at the zone averages 10.6 m/s in December but only 5.8 m/s in July, while sunlight is strongest in June and July. That is why mixing them helps: replacing 30% of the wind energy with solar raises the hourly match from 64% to 73% without producing any more energy in total.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:760px;">
+      <div class="map-slot" style="aspect-ratio:1350/526;border-style:solid;"><img src="images/cheyenne-datacenter-power/hourly-match.webp" alt="Bar chart of the share of a 24/7 load covered by clean power in the same hour: wind only 64%, wind and solar 73%, built 1.5 times larger 81%, plus a 4-hour battery 90%"></div>
+    </div>
+
+    <table class="data-table">
+      <thead><tr><th>Scenario (per 100 MW of load)</th><th>Wind</th><th>Solar</th><th>Battery</th><th>Clean energy vs. use</th><th>Load covered in the same hour</th><th>Hours fully covered</th></tr></thead>
+      <tbody>
+        <tr><td>1. Wind only</td><td>241 MW</td><td>0</td><td>none</td><td>100%</td><td>64%</td><td>46%</td></tr>
+        <tr><td>2. Wind and solar, best mix</td><td>169 MW</td><td>192 MW</td><td>none</td><td>100%</td><td>73%</td><td>51%</td></tr>
+        <tr><td>3. Scenario 2 built 1.5 times larger</td><td>253 MW</td><td>288 MW</td><td>none</td><td>150%</td><td>81%</td><td>65%</td></tr>
+        <tr><td>4. Scenario 3 plus a battery</td><td>253 MW</td><td>288 MW</td><td>100 MW / 400 MWh</td><td>150%</td><td>90%</td><td>83%</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Getting from 64% to 90% takes more than twice the generating capacity of the wind-only case, plus storage. The remaining shortfalls come in calm spells, like the January days in the chart when wind falls close to zero for most of a day. Those hours would still need the grid, longer storage or another firm source. For a 1.8 GW campus, Scenario 4 means about 4,550 MW of wind, 5,180 MW of solar and a 1.8 GW / 7.2 GWh battery. The wind project found room for about 13,200 MW in Zone 1 alone, so land is not the limit. The harder limits are transmission and cost, which this model does not include.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <p class="eyebrow-label">Method</p>
+    <ul class="method-list">
+      <li><span class="method-num">01</span><span><b>Parcels.</b> Download the county's public parcel layer in pages of 1,000, requesting only the parcel number, account, zoning, future land use, flood tag, acres and site address. Owner names and mailing addresses are never downloaded.</span></li>
+      <li><span class="method-num">02</span><span><b>Flood zones.</b> Download FEMA's 1% annual chance flood zones for the county, merge them and intersect them with each parcel to get usable acres.</span></li>
+      <li><span class="method-num">03</span><span><b>Distances and slope.</b> Nearest 230 kV+ line and interstate with a spatial nearest join; mean slope of each parcel from the 30 m DEM, computed parcel by parcel so overlapping parcels do not hide each other.</span></li>
+      <li><span class="method-num">04</span><span><b>Hourly supply.</b> NASA POWER hourly wind speed, rescaled so its long-term mean equals the Global Wind Atlas value for the zone, run through a generic turbine power curve with 15% losses. Solar output is sunlight on flat ground times an 80% performance ratio.</span></li>
+      <li><span class="method-num">05</span><span><b>Load matching.</b> For each hour, clean power serves the load first, any surplus charges the battery (85% round trip), and the battery covers shortfalls. The best wind and solar mix is found by testing solar shares from 0 to 60%.</span></li>
+    </ul>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">Limits</div>
+      <p style="margin:0 0 10px;">The parcel layer covers unincorporated Laramie County only, so land inside Cheyenne city limits is not screened. The screen leaves out water supply, fiber routes, substation capacity and whether land is for sale, which all matter for a real campus. The weights are my choices, and the notebook keeps them in one place.</p>
+      <p style="margin:0;">NASA POWER wind comes from a coarse (about 50 km) model. Rescaling it to the Global Wind Atlas keeps its hourly pattern but not local detail. The solar model assumes flat panels, so tracking panels would do better. The battery model is simple: no grid charging, no prices and no wear. The power model also ignores transmission limits between the farms and the campus.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:44px;">Code</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0;">One Jupyter notebook, split into short sections that each explain what they do and why, produces every number, figure and map on this page. It needs no login or key. It reads the wind zones and solar sites from the two related projects, so run those first.</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/cheyenne-datacenter-power/blob/main/datacenter_power.ipynb">datacenter_power.ipynb</a>
+      <a href="https://github.com/Sandy9687/cheyenne-datacenter-power">GitHub repository</a>
+      <a href="../projects/cheyenne-datacenter-power/outputs/site_candidates.csv">Candidate parcels (CSV)</a>
+      <a href="../projects/cheyenne-datacenter-power/outputs/power_scenarios.csv">Power scenarios (CSV)</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+</body>
+</html>

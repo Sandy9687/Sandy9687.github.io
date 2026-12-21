@@ -1,0 +1,24 @@
+zone,counties,km2,mean_wind_ms,mean_cf,mean_km_to_line,potential_mw,potential_gwh_per_year,existing_turbines,nearest_city_on_grid,grid_km_to_nearest_city,grid_km_to_cheyenne
+Zone 1,"Albany, Goshen, Laramie, Platte",4061.0,9.23,0.492,3.7,13197,56932,173,Cheyenne,19.0,19.0
+Zone 2,"Albany, Carbon",2036.2,9.46,0.499,5.7,6617,28909,520,Casper,167.0,356.0
+Zone 3,Converse,1629.0,9.16,0.507,4.8,5294,23518,438,Casper,116.0,313.0
+Zone 4,Campbell,1032.2,8.74,0.479,3.5,3354,14085,0,Casper,196.0,394.0
+Zone 5,"Carbon, Sweetwater",663.6,9.36,0.509,5.3,2157,9607,0,Casper,149.0,295.0
+Zone 6,Converse,587.2,9.34,0.497,4.8,1908,8301,24,Casper,45.0,242.0
+Zone 7,Carbon,207.2,9.82,0.532,9.7,673,3135,0,Casper,220.0,375.0
+Zone 8,Sweetwater,165.6,8.76,0.478,2.8,538,2256,0,Rock Springs,82.0,391.0
+Zone 9,Albany,162.6,9.95,0.555,5.5,528,2566,0,Laramie,13.0,70.0
+Zone 10,Converse,127.2,8.76,0.477,5.2,414,1728,0,Casper,138.0,336.0
+Zone 11,"Goshen, Platte",116.1,8.78,0.474,2.3,377,1565,0,Cheyenne,146.0,146.0
+Zone 12,"Converse, Platte",98.3,9.12,0.492,4.7,319,1378,0,Casper,99.0,225.0
+Zone 13,Natrona,65.3,8.66,0.467,2.7,212,868,0,Casper,83.0,360.0
+Zone 14,"Carbon, Fremont, Sweetwater",60.8,9.13,0.499,4.6,197,863,0,Rock Springs,199.0,359.0
+Zone 15,Weston,58.5,8.74,0.491,3.4,190,818,0,Casper,260.0,443.0
+Zone 16,Albany,54.3,9.05,0.477,2.0,177,738,0,Cheyenne,167.0,167.0
+Zone 17,Albany,53.1,9.34,0.501,6.2,173,758,0,Cheyenne,119.0,119.0
+Zone 18,"Goshen, Laramie",33.9,8.74,0.484,5.8,110,467,0,Cheyenne,70.0,70.0
+Zone 19,Campbell,33.1,8.78,0.488,5.8,107,460,0,Casper,165.0,362.0
+Zone 20,"Goshen, Platte",33.0,9.02,0.497,4.8,107,467,0,Casper,146.0,201.0
+Zone 21,Campbell,32.2,8.59,0.466,2.1,105,428,0,Casper,169.0,367.0
+Zone 22,Campbell,24.3,9.08,0.512,10.6,79,355,0,,,
+Zone 23,"Goshen, Niobrara, Platte",20.2,9.12,0.518,11.4,66,298,0,Casper,142.0,218.0
