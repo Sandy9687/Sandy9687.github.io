@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wyoming lidar coverage tracker | Sandip Pantha</title>
+<meta name="description" content="Searchable map of every USGS 3DEP lidar work unit in Wyoming: where it is, when it was flown, its quality level and where to download it.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Wyoming lidar coverage tracker</h1>
+    <div class="subhero-meta"><span>Web map · Data inventory</span><span>Python · geopandas · Leaflet</span><span>USGS 3DEP WESM</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:800px;color:var(--text);margin:0 0 22px;">Is there lidar here, how good is it, how old is it, and where do I download it? This map answers those questions for every place in Wyoming. It shows each lidar "work unit" in the U.S. Geological Survey's 3D Elevation Program, colored by the year or quality of the newest lidar flown there. Click the map to list every work unit that covers that spot, with links to the point cloud files.</p>
+
+    <div class="stat-row" id="kpis">
+      <div class="stat"><b id="k-ql2">–</b><span>of Wyoming covered by lidar of quality level 2 or better</span></div>
+      <div class="stat"><b id="k-ql1">–</b><span>covered by the denser quality level 1</span></div>
+      <div class="stat"><b id="k-old">–</b><span>of the state's newest lidar was flown from 2015 to 2019</span></div>
+      <div class="stat"><b id="k-wu">–</b><span>work units with land in Wyoming</span></div>
+    </div>
+
+    <div class="dash-controls no-print">
+      <label for="colorby">Color by</label>
+      <select id="colorby"><option value="year">Year of newest lidar</option><option value="ql">Quality level</option></select>
+      <label for="county">County</label>
+      <select id="county"><option value="">All of Wyoming</option></select>
+      <label for="q">Search</label>
+      <input id="q" type="search" placeholder="Work unit or project, e.g. Teton">
+      <button id="print" type="button" class="btn-plain">Print or save as PDF</button>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-card"><p class="panel-label" id="map-label">Newest lidar at each place, by year collected</p><div id="map" role="application" aria-label="Map of lidar coverage in Wyoming"></div><div id="legend" class="legend"></div></div>
+      <div class="dash-card"><p class="panel-label">At the selected point</p><div id="here" class="prose" style="font-size:14px;">Click anywhere on the map to list the lidar work units that cover it, newest first.</div></div>
+    </div>
+
+    <h3 class="sub-h">Work units <span id="wu-count" class="count"></span></h3>
+    <div class="table-scroll">
+      <table class="data-table" id="wu-tbl">
+        <thead><tr><th data-k="workunit">Work unit</th><th data-k="start">Collected from</th><th data-k="end">to</th><th data-k="ql">Quality level</th><th data-k="km2">Area in Wyoming (km²)</th><th data-k="onemeter">1 m DEM spec</th><th>Data</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-h">Counties</h3>
+    <div class="table-scroll">
+      <table class="data-table" id="cty-tbl">
+        <thead><tr><th>County</th><th>QL2 or better</th><th>QL1</th><th>Newest year</th><th>Typical year of newest lidar</th><th>Work units</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:1800/880;border-style:solid;"><img src="outputs/fig_area_by_year.webp" alt="Bar chart of lidar area collected in Wyoming each year, peaking from 2019 to 2021 with mostly quality level 2 lidar, and quality level 1 collections in 2020 and from 2023 to 2025"></div>
+      <div class="map-slot" style="aspect-ratio:1800/1320;border-style:solid;"><img src="outputs/fig_county_age.webp" alt="Stacked bar chart of each county's land by the year of its newest lidar. Goshen is almost all 2023 or later; Hot Springs, Fremont, Sublette, Johnson, Niobrara, Platte and Weston are mostly 2015 to 2019"></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p id="findings" style="margin:0 0 10px;"></p>
+      <p style="margin:0;"><b>Terms.</b> Quality level (QL) is the USGS lidar standard. QL1 and QL2 both have about 10 cm vertical accuracy; QL1 has at least 8 points per square meter and QL2 at least 2. QL2 is the national target of the 3D Elevation Program. "1 m DEM spec" says whether USGS judged the work unit good enough to make its seamless 1 meter elevation model. Work unit names come from USGS and do not always match the place: one block of the WY_North_Converse_2020 project, for example, lies around Jackson in Teton County.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0;">A Jupyter notebook (<a href="https://github.com/Sandy9687/wyoming-lidar-tracker/blob/main/lidar_tracker.ipynb" style="color:var(--teal);">lidar_tracker.ipynb</a>), split into explained sections, downloads the USGS Work Unit Extent Spatial Metadata (WESM) for Wyoming, clips it to the state, measures coverage on the union of footprints so areas flown twice are not counted twice, and builds a "newest lidar" layer by laying newer work units over older ones. It saves everything this page needs in one small data file, so the map works even if the USGS service is down. Footprints are simplified to about 150 m, so check the work unit's own metadata before ordering data for a small site.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/wyoming-lidar-tracker/blob/main/lidar_tracker.ipynb">lidar_tracker.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/county_lidar_summary.csv">County summary (CSV)</a>
+      <a href="https://github.com/Sandy9687/wyoming-lidar-tracker">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
