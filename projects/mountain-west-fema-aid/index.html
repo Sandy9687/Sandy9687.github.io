@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mountain West disaster aid explorer | Sandip Pantha</title>
+<meta name="description" content="County explorer of federal disaster declarations and FEMA aid in Arizona, Colorado, Idaho, Montana, Nevada, New Mexico, Utah and Wyoming since 2000, by hazard and year, with CSV export.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Mountain West disaster aid explorer</h1>
+    <div class="subhero-meta"><span>Dashboard · Data explorer</span><span>Python · pandas · Leaflet</span><span>OpenFEMA API · Census ACS</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">How often has each county in the interior West been part of a federal disaster declaration, and how much FEMA aid followed? This explorer covers all 281 counties of Arizona, Colorado, Idaho, Montana, Nevada, New Mexico, Utah and Wyoming from 2000 to 2026. Pick a measure, a hazard and a range of years, click a county for its history, and download any view as a CSV file.</p>
+
+    <div class="dash-controls no-print">
+      <label for="measure">Measure</label>
+      <select id="measure">
+        <option value="decl">Declarations including the county</option>
+        <option value="pa_pp">Public Assistance per person</option>
+        <option value="pa">Public Assistance, total</option>
+        <option value="ihp_pp">Household aid per person</option>
+        <option value="ihp">Household aid, total</option>
+      </select>
+      <label for="hazard">Hazard</label>
+      <select id="hazard"></select>
+      <label for="y0">Years</label>
+      <select id="y0"></select><span style="color:var(--text-faint);">to</span><select id="y1"></select>
+      <label for="state">State</label>
+      <select id="state"><option value="">All 8 states</option></select>
+    </div>
+
+    <div class="stat-row" id="kpis" style="margin-top:18px;">
+      <div class="stat"><b id="k-decl">–</b><span>declarations in this view</span></div>
+      <div class="stat"><b id="k-pa">–</b><span>Public Assistance to counties (federal share)</span></div>
+      <div class="stat"><b id="k-ihp">–</b><span>approved for households (Individuals and Households Program)</span></div>
+      <div class="stat"><b id="k-top">–</b><span id="k-top-lab">county with the highest value</span></div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-card"><p class="panel-label" id="map-label">Map</p><div id="map" role="application" aria-label="Map of counties colored by the selected measure"></div><div id="legend" class="legend"></div></div>
+      <div class="dash-card">
+        <p class="panel-label" id="chart-label">By year</p>
+        <div id="chart" class="chart"></div>
+        <p class="note" id="chart-note">Click a county to see its own history. Click it again to go back.</p>
+      </div>
+    </div>
+
+    <h3 class="sub-h">Counties <span id="cty-count" class="count"></span> <button id="csv" type="button" class="btn-plain" style="margin-left:12px;font-size:12.5px;padding:5px 10px;">Download CSV</button></h3>
+    <div class="table-scroll">
+      <table class="data-table" id="tbl">
+        <thead><tr><th>County</th><th>State</th><th>Population</th><th>Declarations</th><th>Public Assistance</th><th>PA per person</th><th>Household aid</th><th>Household aid per person</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-h">Declarations in this view</h3>
+    <div id="decl-list" class="dash-card"></div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:1800/880;border-style:solid;"><img src="outputs/fig_declarations_by_year.webp" alt="Stacked bar chart of federal declarations in the eight Mountain West states each year since 2000 by hazard, dominated by fire management declarations"></div>
+      <div class="map-slot" style="aspect-ratio:1800/880;border-style:solid;"><img src="outputs/fig_pa_by_state.webp" alt="Horizontal stacked bar chart of FEMA Public Assistance by state since 2000 by hazard, led by New Mexico and Colorado"></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p id="findings" style="margin:0;"></p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works and its limits</div>
+      <p style="margin:0 0 10px;">A Jupyter notebook (<a href="https://github.com/Sandy9687/mountain-west-fema-aid/blob/main/fema_aid.ipynb" style="color:var(--teal);">fema_aid.ipynb</a>), split into explained sections, downloads every declaration, Public Assistance project and household assistance record for the eight states from the OpenFEMA API, matches each to a county, and adds 2019 to 2023 population from the Census Bureau. It saves one county by year by hazard table that this page filters and sums in the browser.</p>
+      <p style="margin:0;"><b>Declarations</b> count separate disasters that designated the county: major disasters, emergencies, and fire management declarations, which pay for fighting fires that threaten homes and are by far the most common in the West. <b>Dollars</b> are nominal federal shares obligated so far, not adjusted for inflation, and open disasters can still grow. Public Assistance marked "Statewide" (most of it for COVID-19 and state agencies) and household aid on tribal lands cannot be placed in a county and are left out of county totals. COVID-19 designated every county in 2020, so it is left out unless chosen.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/mountain-west-fema-aid/blob/main/fema_aid.ipynb">fema_aid.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/county_year_hazard.csv">County by year by hazard (CSV)</a>
+      <a href="https://github.com/Sandy9687/mountain-west-fema-aid">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
