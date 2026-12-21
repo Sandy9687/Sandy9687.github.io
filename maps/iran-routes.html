@@ -1,0 +1,2444 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_32c48ba003316b1fa3998f9c52180063 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_32c48ba003316b1fa3998f9c52180063" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_32c48ba003316b1fa3998f9c52180063 = L.map(
+                "map_32c48ba003316b1fa3998f9c52180063",
+                {
+                    center: [30.0, 55.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 4,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_32c48ba003316b1fa3998f9c52180063);
+
+            
+
+        
+    
+            var tile_layer_177827256393133e7dfa900279859bc2 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 13,
+  "maxNativeZoom": 13,
+  "noWrap": false,
+  "attribution": "Esri, GEBCO, NOAA, Garmin, HERE",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_177827256393133e7dfa900279859bc2.addTo(map_32c48ba003316b1fa3998f9c52180063);
+        
+    
+            var tile_layer_839701a9a321af61ea1c55801555d104 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 17,
+  "maxNativeZoom": 17,
+  "noWrap": false,
+  "attribution": "Esri, Maxar, Earthstar Geographics",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var feature_group_6554452e6d887d87fa311fb3b074684e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_4348542f93f3a3ceff6104dc93dedda9 = L.polyline(
+                [[37.12424107649201, 51.658520916401486], [40.26587050849014, 49.97327379564953]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2.420399994454786}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_4348542f93f3a3ceff6104dc93dedda9.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Caspian ports to Azerbaijan, 749 stays (21%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_ab23438b69cfcac7c6e7398112bdd06a = L.polyline(
+                [[37.069705832276135, 51.89702962166192], [43.52991981137165, 51.19378348300524]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2.0470488826992774}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_ab23438b69cfcac7c6e7398112bdd06a.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Caspian ports to Kazakhstan, 407 stays (11%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_75bd0c71db3b0323e00c04e77ff1d5c0 = L.polyline(
+                [[37.132248317838844, 51.37019126478597], [45.28264421685676, 47.70435343035088]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3.3772370760320882}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_75bd0c71db3b0323e00c04e77ff1d5c0.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Caspian ports to Russia, 2,098 stays (59%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_aa3af63df61f51dfd8c5d2adb42d5684 = L.polyline(
+                [[37.0854389022917, 51.68586591450176], [39.71547064831871, 53.14509060122755]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.9385202106540742}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_aa3af63df61f51dfd8c5d2adb42d5684.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Caspian ports to Turkmenistan, 327 stays (9%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_43363bfabda43adcf1987d9b0192734c = L.polyline(
+                [[27.828950559432684, 53.28036399145863], [26.20893828562431, 50.74978251993613]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.4813034544103234}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_43363bfabda43adcf1987d9b0192734c.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to Bahrain, 86 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_868636baed3749c51c99ba71aff8b85b = L.polyline(
+                [[29.686216388361057, 49.93250338994938], [-24.020804583102073, -46.91571022427965]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.3199348512649531}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_868636baed3749c51c99ba71aff8b85b.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to Brazil, 38 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_977b60c7f6c32489e52abbe13a3efe0f = L.polyline(
+                [[27.56498302969778, 54.66690401946453], [30.71975410594887, 119.49078900187031]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2.30784602193277}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_977b60c7f6c32489e52abbe13a3efe0f.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to China, 635 stays (2%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_db57b10bbdda8e1e38b383e3d026f834 = L.polyline(
+                [[28.07786571717024, 53.45652279841125], [29.82790039344773, 32.55542299076578]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.717276226416005}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_db57b10bbdda8e1e38b383e3d026f834.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to Egypt, 191 stays (1%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_caf9bec88efe33cf74f2c19c25287eec = L.polyline(
+                [[27.62203780403047, 54.571966889116545], [20.443669461778036, 72.18951045133339]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2.620585918471104}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_caf9bec88efe33cf74f2c19c25287eec.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to India, 975 stays (4%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_fc6fcbfba866e0d717bacafb43c4ab43 = L.polyline(
+                [[27.771327730381078, 54.08877950987241], [-0.7218824497186852, 105.45704186319979]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.4434362400300849}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_fc6fcbfba866e0d717bacafb43c4ab43.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to Indonesia, 73 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c364fa031c6bd09de56e48a47237ce48 = L.polyline(
+                [[29.116515604801684, 50.56836675199497], [30.2007074180947, 48.217648556260556]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2.8806246147980725}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_c364fa031c6bd09de56e48a47237ce48.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to Iraq, 1,313 stays (5%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_354b9d9d72e5c61453c271adbac4b692 = L.polyline(
+                [[27.075490281173728, 56.163781725629654], [-4.076768491576289, 39.66138105916147]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.2595014312072994}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_354b9d9d72e5c61453c271adbac4b692.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to Kenya, 25 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_211d3e1bc8c5f292b35a152c478263f0 = L.polyline(
+                [[28.647286134284336, 51.24710697472888], [29.17500744676421, 48.21850515821261]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2.6272208936841963}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_211d3e1bc8c5f292b35a152c478263f0.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to Kuwait, 983 stays (4%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_8d7d4460cea2301765ad678520fa7d26 = L.polyline(
+                [[27.287854951009006, 55.52069516613172], [2.567229355297016, 101.80334259993576]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2.2723511570628707}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_8d7d4460cea2301765ad678520fa7d26.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to Malaysia, 601 stays (2%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c72e5e212763c00e91c27f7bda1d7c47 = L.polyline(
+                [[27.475072755095805, 54.94243231845629], [24.30685542135833, 56.97788951098397]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2.1937065835535767}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_c72e5e212763c00e91c27f7bda1d7c47.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to Oman, 529 stays (2%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_b5a3696bf447567e669f65ebed9d05c1 = L.polyline(
+                [[27.14798500963814, 55.85481217645589], [24.750974403404534, 66.90745881490449]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.7001731411401577}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_b5a3696bf447567e669f65ebed9d05c1.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to Pakistan, 182 stays (1%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_2213d3c9e0d44f770ccd8c81b79e7479 = L.polyline(
+                [[29.018476284922773, 50.72124563782572], [7.46037468037227, 125.47962990736427]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.2794915949477168}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_2213d3c9e0d44f770ccd8c81b79e7479.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to Philippines, 29 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_e70df5f5e20521b72e7ef19f517080c2 = L.polyline(
+                [[27.906642958016644, 52.55458451524924], [25.80915437870425, 51.380804950612614]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2.921011818122234}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_e70df5f5e20521b72e7ef19f517080c2.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to Qatar, 1,370 stays (5%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_4e80ea4df16ea84827f75ae14ab45e62 = L.polyline(
+                [[27.78431391223218, 53.448434449590266], [26.493690408758276, 49.72250459804061]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2.128756653911819}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_4e80ea4df16ea84827f75ae14ab45e62.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to Saudi Arabia, 473 stays (2%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_1866844cf7c0fcb0f1b558df2bc6ecbd = L.polyline(
+                [[27.73167141002403, 54.44819033031919], [1.2341888562374255, 103.89148005846634]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3.159949995043762}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_1866844cf7c0fcb0f1b558df2bc6ecbd.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to Singapore, 1,732 stays (6%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d1103be2b1fe57297dfc06c9c605bd1b = L.polyline(
+                [[28.92963130509795, 51.221763999628514], [-30.530706645287864, 27.736825916655345]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.2321051361752027}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_d1103be2b1fe57297dfc06c9c605bd1b.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to South Africa, 20 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_8ea02a99537aa9eddd3a25ad7bbed941 = L.polyline(
+                [[27.940359265701474, 52.48414864035596], [36.26209467882101, 127.35839922729656]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.3363522973040465}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_8ea02a99537aa9eddd3a25ad7bbed941.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to South Korea, 42 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c5dbae9d007fb426a8d788f8d401d2d7 = L.polyline(
+                [[27.049224438822996, 56.10712081071911], [6.989687779336565, 79.79119633604952]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.4642102723504054}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_c5dbae9d007fb426a8d788f8d401d2d7.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to Sri Lanka, 80 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_03ff3114de3cccebbda80421bcb09235 = L.polyline(
+                [[27.55380811464938, 54.65630692033141], [22.74562442986137, 120.25870910940465]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.2794915949477168}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_03ff3114de3cccebbda80421bcb09235.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to Taiwan, 29 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_4910a4660d8ff55a9cb606b5255c51cc = L.polyline(
+                [[27.2368677919472, 55.65823923705697], [-6.744570394172195, 39.34451951637165]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.2321051361752027}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_4910a4660d8ff55a9cb606b5255c51cc.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to Tanzania, 20 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_aec6af27509c64bda44393026eebe8d7 = L.polyline(
+                [[27.586689541585223, 54.8292209446407], [11.956190528650664, 100.33532060514598]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.415202289931679}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_aec6af27509c64bda44393026eebe8d7.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to Thailand, 64 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_5f3575e7765b41c04db4a060d910c9bd = L.polyline(
+                [[27.619254148834898, 53.866890344138234], [25.34113887792685, 55.43820648655581]],
+                {"bubblingMouseEvents": true, "color": "#9c9c9c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9c9c9c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 8.0}
+            ).addTo(feature_group_6554452e6d887d87fa311fb3b074684e);
+        
+    
+            poly_line_5f3575e7765b41c04db4a060d910c9bd.bindTooltip(
+                `<div>
+                     2012 to 2018: from Iran's Gulf ports to United Arab Emirates, 18,191 stays (65%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_1f74e7d437201f4e6666f0eca5e749bd = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_ac71ba05eeec9e920a2b475c8b173ada = L.polyline(
+                [[37.06189155481561, 51.848057732075006], [40.24803605320418, 49.95733789072297]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.8366773743683773}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_ac71ba05eeec9e920a2b475c8b173ada.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Caspian ports to Azerbaijan, 689 stays (16%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_9b692cce3bd38bfce17060174deb6b7b = L.polyline(
+                [[37.01791672813061, 52.16324197490186], [43.51714797671305, 51.20318526183321]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.728952547976633}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_9b692cce3bd38bfce17060174deb6b7b.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Caspian ports to Kazakhstan, 523 stays (12%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d6ac2c471f3e79f346336815d4784dbd = L.polyline(
+                [[37.03806010987807, 51.85637871532664], [45.24610500799792, 47.733788792342054]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2.579334644152967}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_d6ac2c471f3e79f346336815d4784dbd.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Caspian ports to Russia, 2,455 stays (56%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_fb445becf49e484b51eff724224c9d10 = L.polyline(
+                [[36.99561912604266, 52.24294384915128], [40.00340662325452, 53.028197550865904]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.8552924967743882}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_fb445becf49e484b51eff724224c9d10.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Caspian ports to Turkmenistan, 720 stays (16%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_fb787618aef35a12dd067bd4148919ca = L.polyline(
+                [[28.74193667842741, 51.94878933895944], [-23.166293356357727, -47.43725210268386]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.1716514248740033}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_fb787618aef35a12dd067bd4148919ca.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Gulf ports to Brazil, 29 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_f06530c49d578eabe765f49bdff66ff1 = L.polyline(
+                [[27.214717070604355, 55.72109743089664], [27.59748428213684, 116.19840231034503]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.8439319382295813}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_f06530c49d578eabe765f49bdff66ff1.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Gulf ports to China, 701 stays (1%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d2779faf81ec2bc0db196e9f4932ce25 = L.polyline(
+                [[28.100437925306096, 53.717443822961684], [29.734328311619866, 32.581586115649245]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.3968389236113625}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_d2779faf81ec2bc0db196e9f4932ce25.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Gulf ports to Egypt, 155 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_b55353725967e0bdf89dfc8f9f2ef0a2 = L.polyline(
+                [[27.117678287159364, 55.98490219881284], [20.627935203273942, 72.14501522297333]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.766323834046797}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_b55353725967e0bdf89dfc8f9f2ef0a2.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Gulf ports to India, 578 stays (1%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_ee24aaf0f8ff69fa0965f2f92cdd7ed8 = L.polyline(
+                [[28.98135419971052, 50.81410745716298], [30.22023072847206, 48.265237224804785]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2.199444177487715}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_ee24aaf0f8ff69fa0965f2f92cdd7ed8.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Gulf ports to Iraq, 1,416 stays (2%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_92eb64289cbc78d8ce1b757934249ac5 = L.polyline(
+                [[27.024752698538965, 56.30726130030044], [-4.078677944692105, 39.66345335416946]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.2406499865445384}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_92eb64289cbc78d8ce1b757934249ac5.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Gulf ports to Kenya, 57 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_8f2c8f34d7dc0fdde0dc6b39e5c7eacf = L.polyline(
+                [[29.44967609512945, 49.8668872900722], [29.181688573439683, 48.189999881468964]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2.7770061013541323}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_8f2c8f34d7dc0fdde0dc6b39e5c7eacf.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Gulf ports to Kuwait, 3,108 stays (5%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_f39362bdefd5bdf057e5caebdbdca4a6 = L.polyline(
+                [[27.358300560038767, 55.392752557977765], [3.0061257356473674, 101.870032601019]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.4530270128041645}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_f39362bdefd5bdf057e5caebdbdca4a6.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Gulf ports to Malaysia, 202 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_24c8e73dd829445b56b035fa2c2c6d20 = L.polyline(
+                [[26.15260980687619, 56.9049855385408], [23.947358593982706, 57.45095914161902]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3.2644621516732446}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_24c8e73dd829445b56b035fa2c2c6d20.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Gulf ports to Oman, 5,047 stays (8%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_ffeb6391b3ce14913dd8222e1990d40a = L.polyline(
+                [[25.864644429705397, 58.92966920363732], [24.77480497646033, 66.94755711578456]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.3234945930961777}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_ffeb6391b3ce14913dd8222e1990d40a.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Gulf ports to Pakistan, 103 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_dbd7213642d8b43475e75a7c1b4fdaf5 = L.polyline(
+                [[28.025332868606654, 51.882134664139635], [26.079892259529487, 51.238248672049735]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3.4692225090677273}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_dbd7213642d8b43475e75a7c1b4fdaf5.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Gulf ports to Qatar, 6,001 stays (9%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_09c7d8fa47d4b46816f318f5f7eadfad = L.polyline(
+                [[28.168785470329013, 51.98753715837695], [27.129746002621715, 49.68817851566405]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.1990584955432004}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_09c7d8fa47d4b46816f318f5f7eadfad.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Gulf ports to Saudi Arabia, 39 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_302878c8016956d568514caaaaffdde5 = L.polyline(
+                [[28.523061928883134, 52.19073445176506], [1.2284135024902678, 103.88356622928622]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.3281718660373794}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_302878c8016956d568514caaaaffdde5.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Gulf ports to Singapore, 106 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_020e997cc4c8012cbe8d5d215d0aace0 = L.polyline(
+                [[27.032772703868492, 56.05038326475047], [9.768657503363217, 47.65486748007325]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.2253893629549402}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_020e997cc4c8012cbe8d5d215d0aace0.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Gulf ports to Somalia, 50 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_2a9312c7f4c06e2660dec2958799d777 = L.polyline(
+                [[27.206068356319044, 55.8300738123034], [7.215208793682164, 79.9133087286417]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.242751773057482}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_2a9312c7f4c06e2660dec2958799d777.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Gulf ports to Sri Lanka, 58 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_f62b1ddf6d397cb4d1e43bb22d7b5b7e = L.polyline(
+                [[27.21071945271993, 55.892567052967], [-6.769681713222146, 39.35074905582953]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.142548749462398}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_f62b1ddf6d397cb4d1e43bb22d7b5b7e.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Gulf ports to Tanzania, 20 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c0b4f8215ed3be5450e85fecae596f20 = L.polyline(
+                [[26.93872627735973, 54.96652791173909], [25.44751367078893, 55.279538789153065]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 8.0}
+            ).addTo(feature_group_1f74e7d437201f4e6666f0eca5e749bd);
+        
+    
+            poly_line_c0b4f8215ed3be5450e85fecae596f20.bindTooltip(
+                `<div>
+                     2019 to Feb 2026: from Iran's Gulf ports to United Arab Emirates, 48,228 stays (73%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_1f74e7d437201f4e6666f0eca5e749bd.addTo(map_32c48ba003316b1fa3998f9c52180063);
+        
+    
+            var feature_group_cf3c6f99b908de3735a85a231738da20 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_b3af34296a451d817d24216190d7724c = L.polyline(
+                [[37.07752692604084, 51.81810862739292], [40.26633218354484, 49.91479299932437]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.8073937705142322}
+            ).addTo(feature_group_cf3c6f99b908de3735a85a231738da20);
+        
+    
+            poly_line_b3af34296a451d817d24216190d7724c.bindTooltip(
+                `<div>
+                     since Mar 2026: from Iran's Caspian ports to Azerbaijan, 30 stays (5%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_b09c3452191b677dd6fe0748321d7afe = L.polyline(
+                [[36.88993949639075, 52.93839261742586], [43.5146736598291, 51.20415128516326]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.6592342530872155}
+            ).addTo(feature_group_cf3c6f99b908de3735a85a231738da20);
+        
+    
+            poly_line_b09c3452191b677dd6fe0748321d7afe.bindTooltip(
+                `<div>
+                     since Mar 2026: from Iran's Caspian ports to Kazakhstan, 20 stays (3%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c32d1df0c3e532628ba41ced6934b9e8 = L.polyline(
+                [[37.02692891500587, 51.88504589917511], [46.19748720406801, 47.41698618276271]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 4.259711738918423}
+            ).addTo(feature_group_cf3c6f99b908de3735a85a231738da20);
+        
+    
+            poly_line_c32d1df0c3e532628ba41ced6934b9e8.bindTooltip(
+                `<div>
+                     since Mar 2026: from Iran's Caspian ports to Russia, 489 stays (79%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3f7ab770eeeffc96bd0794bbc3eb2673 = L.polyline(
+                [[37.011333921104075, 52.135159897591365], [39.88748585128447, 53.04927796672311]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2.310202164458471}
+            ).addTo(feature_group_cf3c6f99b908de3735a85a231738da20);
+        
+    
+            poly_line_3f7ab770eeeffc96bd0794bbc3eb2673.bindTooltip(
+                `<div>
+                     since Mar 2026: from Iran's Caspian ports to Turkmenistan, 79 stays (13%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d42f82ebb51f3751bf0a53f5a754a1d4 = L.polyline(
+                [[28.421282584539192, 53.020311229374144], [-23.759766599363104, -46.538458467497186]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.4422277808997945}
+            ).addTo(feature_group_cf3c6f99b908de3735a85a231738da20);
+        
+    
+            poly_line_d42f82ebb51f3751bf0a53f5a754a1d4.bindTooltip(
+                `<div>
+                     since Mar 2026: from Iran's Gulf ports to Brazil, 9 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_cff660dc125657e67926cbf89ec7591f = L.polyline(
+                [[27.553342769257103, 54.797743863527195], [28.828315133949037, 116.3804764201965]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.5515549476801214}
+            ).addTo(feature_group_cf3c6f99b908de3735a85a231738da20);
+        
+    
+            poly_line_cff660dc125657e67926cbf89ec7591f.bindTooltip(
+                `<div>
+                     since Mar 2026: from Iran's Gulf ports to China, 14 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_1fb418dceda7f4cac5bbb22c204a7fea = L.polyline(
+                [[27.131127370457655, 56.15027339965155], [21.176688921583633, 70.95193655500836]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.6592342530872155}
+            ).addTo(feature_group_cf3c6f99b908de3735a85a231738da20);
+        
+    
+            poly_line_1fb418dceda7f4cac5bbb22c204a7fea.bindTooltip(
+                `<div>
+                     since Mar 2026: from Iran's Gulf ports to India, 20 stays (1%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_6932b598c070b8dc9448933e2e01ae30 = L.polyline(
+                [[28.780758223031622, 50.97743960901949], [30.07462831003368, 48.33892857850437]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2.4291858039052365}
+            ).addTo(feature_group_cf3c6f99b908de3735a85a231738da20);
+        
+    
+            poly_line_6932b598c070b8dc9448933e2e01ae30.bindTooltip(
+                `<div>
+                     since Mar 2026: from Iran's Gulf ports to Iraq, 94 stays (3%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_f1b498c7539c9d0b8d22485ad4c0c714 = L.polyline(
+                [[28.306855844215406, 51.25655089478809], [29.11674873541324, 48.2770862124006]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.3610774710959377}
+            ).addTo(feature_group_cf3c6f99b908de3735a85a231738da20);
+        
+    
+            poly_line_f1b498c7539c9d0b8d22485ad4c0c714.bindTooltip(
+                `<div>
+                     since Mar 2026: from Iran's Gulf ports to Kuwait, 6 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_0a3b8623429e2a069f25186b6e7b2dff = L.polyline(
+                [[27.622808914644406, 55.01517847425493], [3.159269402373129, 101.98293981494173]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.3610774710959377}
+            ).addTo(feature_group_cf3c6f99b908de3735a85a231738da20);
+        
+    
+            poly_line_0a3b8623429e2a069f25186b6e7b2dff.bindTooltip(
+                `<div>
+                     since Mar 2026: from Iran's Gulf ports to Malaysia, 6 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_ec476119f0fd83073198e44ae009ae53 = L.polyline(
+                [[26.191411491467967, 56.780198585328414], [24.28151153527363, 57.23113997588149]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 5.483277625857}
+            ).addTo(feature_group_cf3c6f99b908de3735a85a231738da20);
+        
+    
+            poly_line_ec476119f0fd83073198e44ae009ae53.bindTooltip(
+                `<div>
+                     since Mar 2026: from Iran's Gulf ports to Oman, 925 stays (26%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_09b6a388cafaf55ba5d80d42f355dfbd = L.polyline(
+                [[25.980710705881744, 58.54900036931399], [24.789296111103116, 66.96850843548879]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.8073937705142322}
+            ).addTo(feature_group_cf3c6f99b908de3735a85a231738da20);
+        
+    
+            poly_line_09b6a388cafaf55ba5d80d42f355dfbd.bindTooltip(
+                `<div>
+                     since Mar 2026: from Iran's Gulf ports to Pakistan, 30 stays (1%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_49a1248f0f607aa99c41d1ecd3a8650a = L.polyline(
+                [[28.077336877599926, 51.95316626910798], [26.05791322803863, 51.25987789919274]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3.176471645768376}
+            ).addTo(feature_group_cf3c6f99b908de3735a85a231738da20);
+        
+    
+            poly_line_49a1248f0f607aa99c41d1ecd3a8650a.bindTooltip(
+                `<div>
+                     since Mar 2026: from Iran's Gulf ports to Qatar, 218 stays (6%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d4ef37ae2b9395409eceb6d7bd104253 = L.polyline(
+                [[27.746802149645834, 52.20970215101197], [26.75989709256344, 50.05644662649135]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.4661490107484187}
+            ).addTo(feature_group_cf3c6f99b908de3735a85a231738da20);
+        
+    
+            poly_line_d4ef37ae2b9395409eceb6d7bd104253.bindTooltip(
+                `<div>
+                     since Mar 2026: from Iran's Gulf ports to Saudi Arabia, 10 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_7884803326d5c9b6a0bfaf0874ac2efd = L.polyline(
+                [[26.934757280516333, 56.50914403231207], [7.794807956087048, 80.45035229917953]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.3610774710959377}
+            ).addTo(feature_group_cf3c6f99b908de3735a85a231738da20);
+        
+    
+            poly_line_7884803326d5c9b6a0bfaf0874ac2efd.bindTooltip(
+                `<div>
+                     since Mar 2026: from Iran's Gulf ports to Sri Lanka, 6 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c5119405208d19bbba50e792ce39abb2 = L.polyline(
+                [[26.843808937044223, 54.78910858522412], [25.416102121396314, 55.28554038739251]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 8.0}
+            ).addTo(feature_group_cf3c6f99b908de3735a85a231738da20);
+        
+    
+            poly_line_c5119405208d19bbba50e792ce39abb2.bindTooltip(
+                `<div>
+                     since Mar 2026: from Iran's Gulf ports to United Arab Emirates, 2,255 stays (62%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_2fdf761fbf5e2d2163fa933d9f713351 = L.polyline(
+                [[30.225652226654326, 49.07957038209699], [-35.12681344049974, -55.30807471335173]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 1.3296171265436079}
+            ).addTo(feature_group_cf3c6f99b908de3735a85a231738da20);
+        
+    
+            poly_line_2fdf761fbf5e2d2163fa933d9f713351.bindTooltip(
+                `<div>
+                     since Mar 2026: from Iran's Gulf ports to Uruguay, 5 stays (0%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_cf3c6f99b908de3735a85a231738da20.addTo(map_32c48ba003316b1fa3998f9c52180063);
+        
+    
+            var feature_group_4cd9d6cf8a67efcd1130c31507e95e74 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_129e84ff1bd86320ffd71ea6c8bc6a3f = L.circleMarker(
+                [26.54781731518143, 54.908660637061494],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.768114574786861, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_129e84ff1bd86320ffd71ea6c8bc6a3f.bindTooltip(
+                `<div>
+                     Aals: 118 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_350fadaf0063c955af3521edd15c8f1a = L.circleMarker(
+                [30.330028699157932, 48.28112814633546],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.9183326093250876, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_350fadaf0063c955af3521edd15c8f1a.bindTooltip(
+                `<div>
+                     Abadan: 736 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e3a60db16432476bc2d6ebdb5cf08104 = L.circleMarker(
+                [36.89754387234155, 53.361072043294236],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.613566949768909, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_e3a60db16432476bc2d6ebdb5cf08104.bindTooltip(
+                `<div>
+                     Amirabad: 4,257 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_23bf23cb0a14d23fac3c08b2fbaacdf4 = L.circleMarker(
+                [37.52258996483533, 49.47096930274668],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.73965239026303, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_23bf23cb0a14d23fac3c08b2fbaacdf4.bindTooltip(
+                `<div>
+                     Anzali: 2,797 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f5e48040481b91099f790dc6c94ac1a6 = L.circleMarker(
+                [27.550997574550713, 52.497457823471926],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.337908816025965, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_f5e48040481b91099f790dc6c94ac1a6.bindTooltip(
+                `<div>
+                     Asalouyeh: 358 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_002cbafdcff2ebf3c2359c8e9b3b7368 = L.circleMarker(
+                [27.52772590223671, 52.55618809728854],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.8336666000266533, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_002cbafdcff2ebf3c2359c8e9b3b7368.bindTooltip(
+                `<div>
+                     Asaluyeh: 139 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7c697605936f70ba95c7930938d3fd7e = L.circleMarker(
+                [27.756864775970033, 52.13388901257914],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.8276472678623423, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_7c697605936f70ba95c7930938d3fd7e.bindTooltip(
+                `<div>
+                     Asaluyeh Iran: 137 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_770a2ff550eb8ece8e14422a15c764ca = L.circleMarker(
+                [27.524506567197847, 52.51174457540075],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.669269563007828, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_770a2ff550eb8ece8e14422a15c764ca.bindTooltip(
+                `<div>
+                     Assaluyeh: 1,425 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0aff3a522d2fbb6f242677a36471c87b = L.circleMarker(
+                [38.406529534277325, 48.87851532476854],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.6442049363362563, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_0aff3a522d2fbb6f242677a36471c87b.bindTooltip(
+                `<div>
+                     Astara: 83 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9d532f1d954118c0cab3a65f9c8f4312 = L.circleMarker(
+                [27.095676114368224, 56.2260876850217],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.374941860150675, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_9d532f1d954118c0cab3a65f9c8f4312.bindTooltip(
+                `<div>
+                     B Abbas: 5,778 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_15d65971aa7e4011467f810a8f407fff = L.circleMarker(
+                [29.900213488287246, 49.18793514538944],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.842614977317636, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_15d65971aa7e4011467f810a8f407fff.bindTooltip(
+                `<div>
+                     B I K: 142 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b506de92ec3fc7b15c347803000a32b7 = L.circleMarker(
+                [30.13685170737114, 48.99127450325882],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.3765899897936205, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_b506de92ec3fc7b15c347803000a32b7.bindTooltip(
+                `<div>
+                     B I K Iran: 379 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1618a1d4ededd49e04286ad8b05e7ebe = L.circleMarker(
+                [26.535571679621107, 54.88236254652739],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.653783540854123, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_1618a1d4ededd49e04286ad8b05e7ebe.bindTooltip(
+                `<div>
+                     B Lengeh: 547 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a910c6533ea4700c6875116b9f6c6af2 = L.circleMarker(
+                [25.954456037267956, 54.623465104999184],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.8860022573334674, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_a910c6533ea4700c6875116b9f6c6af2.bindTooltip(
+                `<div>
+                     Bahrain: 157 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_608310fd8ce03f79b723ec7e46898bf3 = L.circleMarker(
+                [27.059732394801955, 56.23679670617643],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.400265953684501, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_608310fd8ce03f79b723ec7e46898bf3.bindTooltip(
+                `<div>
+                     Bandar Abbas: 17,673 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_277ffed5f950852fa395f3d60763ffe9 = L.circleMarker(
+                [27.696218227650238, 52.15160050779399],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.636396103067893, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_277ffed5f950852fa395f3d60763ffe9.bindTooltip(
+                `<div>
+                     Basrh Iran: 81 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8c41a2ab4daeee1673f481d0aa30de3e = L.circleMarker(
+                [30.2877914780513, 49.073175000360884],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.319638534539566, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_8c41a2ab4daeee1673f481d0aa30de3e.bindTooltip(
+                `<div>
+                     Bik: 2,204 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9b565cca20dda8d89b4c29177327b03d = L.circleMarker(
+                [29.827089960005498, 49.29835815912382],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.92364626336269, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_9b565cca20dda8d89b4c29177327b03d.bindTooltip(
+                `<div>
+                     Bik Iran: 3,079 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_618c28a4786be22c15f29fe8743beb14 = L.circleMarker(
+                [30.448755564518198, 48.12030457964562],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.648074069840786, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_618c28a4786be22c15f29fe8743beb14.bindTooltip(
+                `<div>
+                     Bndar Abbas: 84 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6778cf0cce74375fc6adbb2cb9a12b46 = L.circleMarker(
+                [29.013767268080493, 50.80233439067613],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.457563558951925, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_6778cf0cce74375fc6adbb2cb9a12b46.bindTooltip(
+                `<div>
+                     Bushehr: 5,957 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_75e81331b67015fbdbc88124ef87be4e = L.circleMarker(
+                [25.30303219158835, 60.60621947260256],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.225982928955206, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_75e81331b67015fbdbc88124ef87be4e.bindTooltip(
+                `<div>
+                     Chabahar: 991 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a2bce0c8f5cdcceee51a3b905d1d4589 = L.circleMarker(
+                [27.7609595930488, 52.167629376787254],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.012461179749811, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_a2bce0c8f5cdcceee51a3b905d1d4589.bindTooltip(
+                `<div>
+                     Dayyer: 810 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d1d352657b571686e6a44d672850ad44 = L.circleMarker(
+                [27.814017932329246, 51.92876042650544],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.537069538810266, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_d1d352657b571686e6a44d672850ad44.bindTooltip(
+                `<div>
+                     Deyyer: 4,117 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e1d4e22f408eee525ec8d8df619657aa = L.circleMarker(
+                [36.696987858965834, 52.556176151014235],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.8336666000266533, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_e1d4e22f408eee525ec8d8df619657aa.bindTooltip(
+                `<div>
+                     Fereydoonkenar: 139 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1759ccedf25240e49bf0c1a155f08ed3 = L.circleMarker(
+                [29.55777513538768, 50.50731485774305],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.3527749258468686, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_1759ccedf25240e49bf0c1a155f08ed3.bindTooltip(
+                `<div>
+                     Genaue Dubai: 366 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_777f8e4dcd60f895e433426f4eaae025 = L.circleMarker(
+                [29.558375331082278, 50.513227183657285],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.3095800853708797, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_777f8e4dcd60f895e433426f4eaae025.bindTooltip(
+                `<div>
+                     Genaveh Iran: 343 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_16b183e9eefc7153e95db56bf5f1c7f6 = L.circleMarker(
+                [26.40694587160936, 55.9666846191759],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.2469963913339925, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_16b183e9eefc7153e95db56bf5f1c7f6.bindTooltip(
+                `<div>
+                     Hengam Fild: 311 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1cf906b7cf4f42ee802a63d1bcb9f4a4 = L.circleMarker(
+                [25.649344884194274, 57.76545774416429],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.372070447739834, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_1cf906b7cf4f42ee802a63d1bcb9f4a4.bindTooltip(
+                `<div>
+                     Hydrography: 3,823 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_60409b75be00f3d428fe54f7fd5f1aa3 = L.circleMarker(
+                [29.79818611028721, 49.306125944697314],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.524404424085076, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_60409b75be00f3d428fe54f7fd5f1aa3.bindTooltip(
+                `<div>
+                     Ir Bkm: 55 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_db693aec823f9ad5faab3f85bae22fe1 = L.circleMarker(
+                [25.908932389232433, 54.5732091487604],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.561248608016091, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_db693aec823f9ad5faab3f85bae22fe1.bindTooltip(
+                `<div>
+                     Iran: 63 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_810e0f6679ac2ccd00aca530ad4f6e9b = L.circleMarker(
+                [29.838139470727302, 48.79666230576192],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.7035623639735142, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_810e0f6679ac2ccd00aca530ad4f6e9b.bindTooltip(
+                `<div>
+                     Kh Shahr: 99 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6dff25a553ec3ef93ad56b6e84e5021b = L.circleMarker(
+                [29.08635425602184, 50.55500163773401],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.764852927038918, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_6dff25a553ec3ef93ad56b6e84e5021b.bindTooltip(
+                `<div>
+                     Khark: 117 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4a632e858f745b90c633c6c86aa775d6 = L.circleMarker(
+                [29.229307248976532, 50.341274325443365],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.1, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_4a632e858f745b90c633c6c86aa775d6.bindTooltip(
+                `<div>
+                     Khark Isl: 242 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bbdb4adc32aa87e34ab0abcb71160e49 = L.circleMarker(
+                [29.20569595110866, 50.29982516967583],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.977241014284603, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_bbdb4adc32aa87e34ab0abcb71160e49.bindTooltip(
+                `<div>
+                     Khark Island: 191 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a9bf7a7091ca21398ab338c2d5a88770 = L.circleMarker(
+                [30.40188901285964, 48.16804851366746],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.0148891565092217, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_a9bf7a7091ca21398ab338c2d5a88770.bindTooltip(
+                `<div>
+                     Kho: 206 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e9a21f3cd224c97706414ec385432aa2 = L.circleMarker(
+                [30.436999042315115, 48.1495286364678],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.2884098726725126, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_e9a21f3cd224c97706414ec385432aa2.bindTooltip(
+                `<div>
+                     Khoramshahr: 332 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6822597419ca780c648819b3250f5e4b = L.circleMarker(
+                [30.444454669303415, 48.136028415015225],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.5099019513592786, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_6822597419ca780c648819b3250f5e4b.bindTooltip(
+                `<div>
+                     Khormshr: 52 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_54cea11c3e03f8248c39068e7ef73037 = L.circleMarker(
+                [30.370976900880702, 48.18568683170798],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.7713624310270757, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_54cea11c3e03f8248c39068e7ef73037.bindTooltip(
+                `<div>
+                     Khorramsaher: 119 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fa1b4a7884e222d432e2566427ac4916 = L.circleMarker(
+                [29.89871665634426, 48.72906089511691],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.003123780249619, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_fa1b4a7884e222d432e2566427ac4916.bindTooltip(
+                `<div>
+                     Khorramshahr: 3,205 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_22f0151d22528ad3826745119db9dae4 = L.circleMarker(
+                [26.588030382923595, 53.819301783871026],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5534290669607405, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_22f0151d22528ad3826745119db9dae4.bindTooltip(
+                `<div>
+                     Kish: 1,304 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_08a6546b6f0ba8c10d242b4eb67be077 = L.circleMarker(
+                [26.72406925838156, 54.28270460750474],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.8330302779823358, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_08a6546b6f0ba8c10d242b4eb67be077.bindTooltip(
+                `<div>
+                     Kish Charak: 672 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7977f95b7cc17a18e5f074005b614e3b = L.circleMarker(
+                [26.574092687694836, 53.94092942716364],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.938083151964686, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_7977f95b7cc17a18e5f074005b614e3b.bindTooltip(
+                `<div>
+                     Kish Island: 176 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_66d745d2eb448a3bfff36bb1b95aacaf = L.circleMarker(
+                [26.55112733722842, 54.05842999238236],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.670820393249937, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_66d745d2eb448a3bfff36bb1b95aacaf.bindTooltip(
+                `<div>
+                     Kish Island Iran: 90 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f19135475db2c2622338fb664fea515 = L.circleMarker(
+                [27.144447237270157, 56.20314687274038],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.648074069840786, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_0f19135475db2c2622338fb664fea515.bindTooltip(
+                `<div>
+                     Kuhmbark07O: 84 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c62165e3f41dcb38e830f0f6c2441594 = L.circleMarker(
+                [26.64571323243276, 53.34826710806299],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.360147050873544, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_c62165e3f41dcb38e830f0f6c2441594.bindTooltip(
+                `<div>
+                     Lavan: 370 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f6a58dc690e2fbeaeb8c89fd1e23c9e5 = L.circleMarker(
+                [26.771803879859753, 53.37722734358394],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.6204836822995428, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_f6a58dc690e2fbeaeb8c89fd1e23c9e5.bindTooltip(
+                `<div>
+                     Lavan Island: 77 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9650bbd7374880df1ea13f46d8dd5d66 = L.circleMarker(
+                [26.536713768379865, 54.891380354296835],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.033910420141908, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_9650bbd7374880df1ea13f46d8dd5d66.bindTooltip(
+                `<div>
+                     Lengeh: 28,963 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_88b665730a2d3045823a3c165f2d5873 = L.circleMarker(
+                [26.551807212765986, 54.89139054684684],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.588435821108957, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_88b665730a2d3045823a3c165f2d5873.bindTooltip(
+                `<div>
+                     Lengeh Dxb Lengeh: 1,340 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0b27a898c6abb524dfbf427ca6790ff5 = L.circleMarker(
+                [26.96750597487457, 56.27242958932787],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.496662954709577, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_0b27a898c6abb524dfbf427ca6790ff5.bindTooltip(
+                `<div>
+                     Minasaqr: 448 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_100a0a59b8e4929de8331eddd11b1f78 = L.circleMarker(
+                [36.654855383422884, 51.50748462868109],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.368543856465402, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_100a0a59b8e4929de8331eddd11b1f78.bindTooltip(
+                `<div>
+                     Nowshahr: 1,122 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eee68df7bfc8feff70ffe21ef8e0943e = L.circleMarker(
+                [36.6546878060116, 51.50343965794469],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.9460443964212253, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_eee68df7bfc8feff70ffe21ef8e0943e.bindTooltip(
+                `<div>
+                     Nowshahr Port: 179 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f73ee9a27f2c323f714300c647467371 = L.circleMarker(
+                [26.946634824804235, 56.27973316493323],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.573051041943916, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_f73ee9a27f2c323f714300c647467371.bindTooltip(
+                `<div>
+                     Qeshm: 8,641 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_192742de0cd3071f3742d4d469037ded = L.circleMarker(
+                [27.730280504838415, 52.15379943549884],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.787400787401181, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_192742de0cd3071f3742d4d469037ded.bindTooltip(
+                `<div>
+                     Sarooj: 124 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7a31adbfc40fa9d6ab9c4b6be7825e02 = L.circleMarker(
+                [26.96761899713957, 55.74893453552094],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.529150262212918, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_7a31adbfc40fa9d6ab9c4b6be7825e02.bindTooltip(
+                `<div>
+                     Sh: 56 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_176ce117df2c457cd89b90a76bae2aca = L.circleMarker(
+                [27.077782473256967, 52.677900318085435],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.1, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_176ce117df2c457cd89b90a76bae2aca.bindTooltip(
+                `<div>
+                     Sharjah: 242 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a1a9753708635a4889b6ee03b97f2db9 = L.circleMarker(
+                [27.149795627748272, 56.244980141500356],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.940744386111339, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_a1a9753708635a4889b6ee03b97f2db9.bindTooltip(
+                `<div>
+                     Sharjh B Abbas: 177 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7fba9ca188683a2a775f21728a66cadc = L.circleMarker(
+                [27.828401485171625, 51.91102254592889],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.565685424949238, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_7fba9ca188683a2a775f21728a66cadc.bindTooltip(
+                `<div>
+                     Shuwaikh Ruwase Qt: 64 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a434a0059474965c8b588e423a596adb = L.circleMarker(
+                [25.899003526429397, 54.554636003319054],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.7348469228349535, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_a434a0059474965c8b588e423a596adb.bindTooltip(
+                `<div>
+                     Sirri: 108 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cc47c040372f1a29da1a4fc6862dc8bc = L.circleMarker(
+                [25.886341786270386, 54.51583043684111],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.1726039399558577, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_cc47c040372f1a29da1a4fc6862dc8bc.bindTooltip(
+                `<div>
+                     Sirri Island: 275 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e054eea9fc7fa11c496b2e23aad5c3ad = L.circleMarker(
+                [25.91580833962093, 54.56218385796912],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.608276253029822, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_e054eea9fc7fa11c496b2e23aad5c3ad.bindTooltip(
+                `<div>
+                     Sirrioilfild: 74 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5cf3c88980a0654c20414b9fbbc5bce8 = L.circleMarker(
+                [26.94600694609499, 52.583092515788266],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.7421251390184347, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_5cf3c88980a0654c20414b9fbbc5bce8.bindTooltip(
+                `<div>
+                     South Pars: 607 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d047d5c0c0521748bfee2a6536740451 = L.circleMarker(
+                [27.706113892788235, 51.980674794040944],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.726267650163207, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_d047d5c0c0521748bfee2a6536740451.bindTooltip(
+                `<div>
+                     Southpars: 596 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6dc90636b376ffdbf53ab7012183a15c = L.circleMarker(
+                [36.697179890209384, 52.55798187360801],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_6dc90636b376ffdbf53ab7012183a15c.bindTooltip(
+                `<div>
+                     Tag Boat: 200 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_12a163334a4deba1ec6a886083a61fc5 = L.circleMarker(
+                [30.385555737852464, 48.18431686110096],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#191919", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.578791845139511, "stroke": true, "weight": 1}
+            ).addTo(feature_group_4cd9d6cf8a67efcd1130c31507e95e74);
+        
+    
+            circle_marker_12a163334a4deba1ec6a886083a61fc5.bindTooltip(
+                `<div>
+                     Umqasr: 67 stays
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_4cd9d6cf8a67efcd1130c31507e95e74.addTo(map_32c48ba003316b1fa3998f9c52180063);
+        
+    
+            var layer_control_1b9efb96dc18c14d2de5527d2ad91e80_layers = {
+                base_layers : {
+                    "Esri Ocean" : tile_layer_177827256393133e7dfa900279859bc2,
+                    "Esri Imagery" : tile_layer_839701a9a321af61ea1c55801555d104,
+                },
+                overlays :  {
+                    "\u003cspan style=\"color:#9c9c9c\"\u003e\u0026#9644;\u003c/span\u003e Next foreign call, 2012 to 2018" : feature_group_6554452e6d887d87fa311fb3b074684e,
+                    "\u003cspan style=\"color:#257de0\"\u003e\u0026#9644;\u003c/span\u003e Next foreign call, 2019 to Feb 2026" : feature_group_1f74e7d437201f4e6666f0eca5e749bd,
+                    "\u003cspan style=\"color:#f47230\"\u003e\u0026#9644;\u003c/span\u003e Next foreign call, since Mar 2026" : feature_group_cf3c6f99b908de3735a85a231738da20,
+                    "\u003cspan style=\u0027color:#191919\u0027\u003e\u0026#9679;\u003c/span\u003e Iran\u0027s ports, stays 2012 to 2026" : feature_group_4cd9d6cf8a67efcd1130c31507e95e74,
+                },
+            };
+            let layer_control_1b9efb96dc18c14d2de5527d2ad91e80 = L.control.layers(
+                layer_control_1b9efb96dc18c14d2de5527d2ad91e80_layers.base_layers,
+                layer_control_1b9efb96dc18c14d2de5527d2ad91e80_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_32c48ba003316b1fa3998f9c52180063);
+
+        
+</script>
+</html>
