@@ -1,10 +1,10 @@
 issue,rows,parcels
 Street name not on road network,2478,2473
-Taxable parcel with zero value,643,619
-Missing tax year,630,607
+Taxable parcel with zero value,642,618
+Missing tax year,629,606
 Overlaps another parcel,620,240
-Missing account type,298,275
-Acreage mismatch,268,254
+Missing account type,297,274
+Acreage mismatch,269,255
 Duplicate PIN,267,85
 Improved parcel without site address,232,231
 Borders a sliver gap,82,60
