@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landlocked public land and corner crossing in Wyoming | Sandip Pantha</title>
+<meta name="description" content="Network analysis of Wyoming's public land: which parcels touch a public road, which can be reached only by corner crossing through the railroad checkerboard, and which are landlocked, from BLM surface management data.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Landlocked public land and corner crossing in Wyoming</h1>
+    <div class="subhero-meta"><span>Network analysis · Land access</span><span>Python · Shapely · NetworkX · Leaflet</span><span>BLM surface management · MAPLand easements · TIGER roads</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">The railroad land grants of the 1860s left southern Wyoming a checkerboard: square-mile sections of public land alternating with private ones, touching only at their corners. For decades, stepping from one public section to the next across a corner was treated as trespass. In 2025 the Tenth Circuit Court of Appeals ruled, in <i>Iron Bar Holdings v. Cape</i>, that corner crossing on foot between federal sections is not trespass, and the Supreme Court declined to review the case. This map treats Wyoming's public land as a network, with parcels as nodes and shared corners as links, to find which land a road reaches, which only corner crossing reaches, and which nothing public reaches at all.</p>
+
+    <div class="dash-controls no-print">
+      <label>Show</label>
+      <div class="seg" id="mode"><button data-k="all">All public land</button><button data-k="corner">Corner-locked</button><button data-k="landlocked">Landlocked</button></div>
+      <label class="chk"><input type="checkbox" id="show-cn" style="min-width:0" checked> Corners</label>
+      <span id="cn-note" class="note" style="margin:0;">zoom in to see corners</span>
+    </div>
+
+    <div class="stat-row" style="margin-top:14px;">
+      <div class="stat"><b>33.3M</b><span>acres of public land open to recreation, 53% of Wyoming</span></div>
+      <div class="stat"><b>2.31M</b><span>acres reachable only by corner crossing; 1.22 million of them need just one crossing</span></div>
+      <div class="stat"><b>1.47M</b><span>acres with no public road and no chain of corners to one: truly landlocked</span></div>
+      <div class="stat"><b>8,768</b><span>property corners touch corner-locked or landlocked land</span></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label" id="layer-title"></p><div id="map"></div>
+      <div class="legend" id="legend"></div>
+      <p class="note">Public land here is land managed by BLM, the Forest Service, the National Park Service, the Fish and Wildlife Service, the Bureau of Reclamation and the State of Wyoming. Access counts highways and named local roads (TIGER 2023) and BLM's MAPLand access easements. Hover a locked patch for its acres, manager and the corner crossings needed.</p>
+    </div>
+
+    <div class="pair" style="margin-top:16px;">
+      <div class="dash-card"><p class="panel-label">By manager (click a column to sort)</p>
+        <div class="table-scroll"><table id="ag-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Thousands of acres. "Corner-locked": reachable only by crossing one or more corners from road-accessible public land. "Landlocked": no public road and no corner path.</p></div>
+      <div class="dash-card"><p class="panel-label">By county</p>
+        <div class="table-scroll" style="max-height:420px;"><table id="cty-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">"Locked %": corner-locked plus landlocked as a share of the county's public land.</p></div>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2000/920;border-style:solid;"><img src="outputs/fig_agency_access.webp" alt="Stacked bar chart of public acres by manager and access. BLM: 14.8 million acres with road access, 2.0 million corner-locked, 0.7 million landlocked. State of Wyoming: 2.9 million road access, 0.25 million corner-locked, 0.73 million landlocked. Forest Service and National Park Service land is almost all road-accessible."></div>
+      <div class="map-slot" style="aspect-ratio:2000/1040;border-style:solid;"><img src="outputs/fig_county_access.webp" alt="Stacked bar chart of the ten counties with the most corner-locked public land. Sweetwater has about 1.0 million corner-locked acres, Carbon 0.6 million and Uinta 0.2 million."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>Most public land is reachable; the locked part is concentrated.</b> Of Wyoming's 33.3 million acres of public land, 88.6% sits in patches that touch a highway, a named road or a federal access easement. The other 3.8 million acres do not: 2.31 million can be reached only by corner crossing and 1.47 million cannot be reached on public ground at all.</p>
+      <p style="margin:0 0 10px;"><b>The checkerboard is where corner crossing matters.</b> Sweetwater County alone has about 1 million corner-locked acres, Carbon County 612,000 and Uinta County 200,000, along the old Union Pacific land grant that follows Interstate 80. In Uinta County 38% of public land is locked. Most corner-locked land is close to a road in network terms: 1.22 million acres need a single corner crossing, 0.57 million two, and 0.52 million three or more.</p>
+      <p style="margin:0 0 10px;"><b>BLM holds most of the corner-locked land; the state holds the most landlocked.</b> BLM manages 2.0 million corner-locked acres (12% of its land). State trust land is the most isolated: 19% of it (730,000 acres) has no road and no corner path, because many state sections are single square miles granted for schools and surrounded by private land. The Tenth Circuit ruling concerned corners between federal sections; corners between state sections were not at issue.</p>
+      <p style="margin:0;"><b>The numbers agree with the best independent estimate.</b> In 2022 onX counted 2.44 million corner-locked acres in Wyoming behind 8,159 corners, and 4.19 million acres without public access in all. This analysis, built only from public data, finds 2.31 million acres, 8,768 corners and 3.78 million acres.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0 0 10px;">A Jupyter notebook (<a href="https://github.com/Sandy9687/wyoming-corner-crossing/blob/main/corner_crossing.ipynb" style="color:var(--teal);">corner_crossing.ipynb</a>), split into explained sections, downloads all 35,178 polygons of BLM Wyoming's surface management layer (the land status behind its Master Title Plats; only the manager field) and splits the public ones into 22,310 parts. A spatial index finds every pair of parts within 3 m of each other; pairs whose boundaries run together for more than 30 m share an edge and are merged into a patch, and shorter contacts are corners. That gives 13,748 patches joined by 10,034 corner links. Patches within 15 m of a public road or a MAPLand access easement have road access, and a multi-source breadth-first search over the corner network finds the fewest corner crossings to every other patch.</p>
+      <p style="margin:0;"><b>Why named roads.</b> TIGER maps many unnamed local roads in the checkerboard that are ranch two-tracks crossing private sections with no public right of way. Counting every TIGER road as access leaves only 0.67 million acres corner-locked and 0.51 million landlocked, far below onX's figures, so the main results count highways and named roads, and the every-road result is kept in the notebook as an upper bound on access. Some named roads are private, and some unnamed ones are public, so individual patches can be wrong either way. Walk-In Areas, Hunter Management Areas, rivers and trails are not modeled.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/wyoming-corner-crossing/blob/main/corner_crossing.ipynb">corner_crossing.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/access_by_agency.csv">By manager (CSV)</a>
+      <a href="outputs/access_by_county.csv">By county (CSV)</a>
+      <a href="outputs/locked_patches.csv">Locked patches (CSV)</a>
+      <a href="https://github.com/Sandy9687/wyoming-corner-crossing">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
