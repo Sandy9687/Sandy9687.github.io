@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fatal crash hot spots on Wyoming highways | Sandip Pantha</title>
+<meta name="description" content="Every fatal crash in Wyoming from 2010 to 2024, mapped and tested for hot spots along the state's highways with the Getis-Ord Gi* statistic.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Fatal crash hot spots on Wyoming highways, 2010 to 2024</h1>
+    <div class="subhero-meta"><span>Interactive map</span><span>Python · PySAL (Gi*) · Leaflet</span><span>NHTSA FARS · Census TIGER roads</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">From 2010 to 2024, 1,910 people died in 1,688 crashes on Wyoming roads, about 127 deaths a year in a state of fewer than 600,000 people. This map shows every one of those crashes from the federal Fatality Analysis Reporting System, and marks the stretches of highway where fatal crashes cluster more than chance would explain.</p>
+
+    <div class="stat-row" style="margin-top:6px;">
+      <div class="stat"><b id="k-n">–</b><span>fatal crashes shown</span></div>
+      <div class="stat"><b id="k-d">–</b><span>people killed</span></div>
+      <div class="stat"><b id="k-w">–</b><span>in snow, sleet or blowing snow</span></div>
+      <div class="stat"><b id="k-dk">–</b><span>in the dark</span></div>
+    </div>
+
+    <div class="dash-controls no-print">
+      <label for="from">From</label><select id="from"></select>
+      <label for="to">To</label><select id="to"></select>
+      <label for="road">Road</label><select id="road"><option value="">All roads</option></select>
+      <label for="event">Crash type</label><select id="event"><option value="">All types</option></select>
+      <label class="chk"><input type="checkbox" id="winter" style="min-width:0"> Winter weather</label>
+      <label class="chk"><input type="checkbox" id="dark" style="min-width:0"> Dark</label>
+      <label class="chk"><input type="checkbox" id="show-seg" checked style="min-width:0"> Road segments</label>
+      <button class="btn-plain" id="reset">Reset</button>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label">Fatal crashes and hot spot segments</p><div id="map"></div>
+      <div class="legend"><span><i class="dot" style="background:#257de0"></i>Interstate</span><span><i class="dot" style="background:#f47230"></i>U.S. highway</span><span><i class="dot" style="background:#00b894"></i>State highway</span><span><i class="dot" style="background:#6a4ce2"></i>Local or other</span><span><i style="background:#c2410c;height:5px;border:0;vertical-align:3px"></i>hot spot segment</span><span><i style="background:#8a929c;height:2px;border:0;vertical-align:4px"></i>segment with a fatal crash</span><span>Larger dots killed more than one person. Seven crashes with no recorded location are left off.</span></div>
+    </div>
+
+    <div class="pair">
+      <div class="dash-card"><p class="panel-label">Fatal crashes by month, current filter</p><div id="c-month" class="chart"></div><div class="chart"><div class="readout" id="month-read"></div></div></div>
+      <div class="dash-card"><p class="panel-label">Hot spot segments with the most crashes (click to zoom)</p>
+        <div class="table-scroll" style="max-height:330px;"><table id="tbl" class="data-table" style="width:100%"></table></div></div>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2000/960;border-style:solid;"><img src="outputs/fig_deaths_by_year.webp" alt="Bar chart of traffic deaths in Wyoming by year, 2010 to 2024, ranging from 87 in 2013 to 155 in 2010, with no clear trend."></div>
+      <div class="map-slot" style="aspect-ratio:2000/1060;border-style:solid;"><img src="outputs/fig_event_by_road.webp" alt="Stacked bar chart of fatal crashes by road type and first harmful event. Rollovers are the largest share on Interstates; crashes with another vehicle dominate U.S. highways."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>No sign of improvement.</b> Deaths ranged from 87 (2013) to 155 (2010) with no steady trend; 2023 had 144. Most fatal crashes happen on major roads: 29% on U.S. highways, 26% on Interstates and 23% on state highways. Where FARS records it (2015 on), 80% were in rural areas.</p>
+      <p style="margin:0 0 10px;"><b>Different roads, different crashes.</b> On Interstates the most common fatal crash is a rollover, 39% of them, usually a single vehicle leaving the road. On U.S. highways, which are mostly two lanes, the most common is a collision with another vehicle. Interstate fatal crashes happen in winter weather about twice as often as on other roads (14% against 7%).</p>
+      <p style="margin:0 0 10px;"><b>Summer, darkness, belts and speed.</b> August had 230 fatal crashes over the 15 years, January 90. 38% happened in the dark. From 2015 to 2024, 65% of the vehicle occupants killed whose belt use is known were not wearing one, and 35% of fatal crashes involved a speeding vehicle.</p>
+      <p style="margin:0;"><b>Where deaths cluster.</b> The statewide primary and secondary road network, cut into 8 km segments, holds 83% of the located crashes. 223 segments are statistical hot spots (Gi*, p below 0.01): 5.6% of the road length with 14% of those crashes. The largest group is U.S. 30 and Lincolnway in and around Cheyenne, with more on I-80 and I-25 near Cheyenne, U.S. 30 near Green River, and State Highway 59 near Douglas and Wright. The cutoff is a line drawn through a gradient: U.S. 287 between Laramie and the Colorado line has 20 fatal crashes in five segments, but only two of them pass the strict test, while the other three narrowly miss it (p between 0.01 and 0.04), including the two with the most crashes.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0;">A Jupyter notebook (<a href="https://github.com/Sandy9687/wyoming-crash-hotspots/blob/main/crash_hotspots.ipynb" style="color:var(--teal);">crash_hotspots.ipynb</a>), split into explained sections, downloads the national FARS files for each year from NHTSA and keeps Wyoming's crashes, people and vehicles. It cuts the 2023 Census TIGER primary and secondary roads into 8 km segments, snaps each crash within 300 m to its nearest segment, and runs the Getis-Ord Gi* statistic on crashes per kilometer with 12 km neighborhoods and 999 random permutations. There are no traffic counts in this analysis, so the hot spots show where deaths concentrate, not which trips are most dangerous; busy roads near Cheyenne stand out partly because they carry the most traffic. FARS only covers crashes in which someone died within 30 days.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/wyoming-crash-hotspots/blob/main/crash_hotspots.ipynb">crash_hotspots.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/segments.csv">Segment results (CSV)</a>
+      <a href="https://github.com/Sandy9687/wyoming-crash-hotspots">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
