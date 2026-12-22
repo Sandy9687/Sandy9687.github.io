@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How far is help? Fire and EMS drive times in Wyoming | Sandip Pantha</title>
+<meta name="description" content="Network analysis of drive times from Wyoming homes to the nearest fire or EMS station and on to an emergency department, measured against NFPA 1720 response targets, with a maximal covering model for new station sites.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>How far is help? Fire and EMS drive times in Wyoming</h1>
+    <div class="subhero-meta"><span>Network analysis · Location-allocation</span><span>Python · SciPy graphs · GeoPandas · Leaflet</span><span>USGS structures · TIGER roads · Census · USFA registry</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">Nearly nine in ten Wyoming fire departments in the national registry are volunteer or mostly volunteer. The national standard for volunteer departments, NFPA 1720, asks for a crew on scene within 9 minutes in urban areas, 10 in suburban areas and 14 in rural areas. This map models the drive from the nearest fire or EMS station to every populated census block in the state, then on to the nearest emergency department, and asks where a few new stations would reach the most people.</p>
+
+    <div class="dash-controls no-print">
+      <label>Show</label>
+      <div class="seg" id="mode"><button data-k="sta">From a station</button><button data-k="er">To an emergency dept</button><button data-k="beyond">Beyond target</button></div>
+      <label class="chk"><input type="checkbox" id="show-st" style="min-width:0" checked> Stations</label>
+      <label class="chk"><input type="checkbox" id="show-er" style="min-width:0" checked> Emergency depts</label>
+      <label class="chk"><input type="checkbox" id="show-pk" style="min-width:0" checked> Suggested sites</label>
+    </div>
+
+    <div class="stat-row" style="margin-top:14px;">
+      <div class="stat"><b>32,566</b><span>residents (5.6%) live beyond the NFPA 1720 drive target for their area, nearly all in rural areas</span></div>
+      <div class="stat"><b>6,457</b><span>live more than 30 minutes' drive from the nearest fire or EMS station</span></div>
+      <div class="stat"><b>16,290</b><span>face a full ambulance trip (station to home to emergency department) over an hour, before any time on scene</span></div>
+      <div class="stat"><b>2,785</b><span>more people within 14 minutes if five new stations were placed by the covering model</span></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label" id="layer-title"></p><div id="map"></div>
+      <div class="legend" id="legend"></div>
+      <p class="note">Each dot is a 2020 census block group, sized by population; its value is the population-weighted average of its blocks. Drive times only: dispatch and the time volunteers take to reach the station are not included. Hover for details.</p>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;"><p class="panel-label">Counties (click a column to sort)</p>
+      <div class="table-scroll" style="max-height:420px;"><table id="cty-tbl" class="data-table" style="width:100%"></table></div>
+      <p class="note">"Beyond target": share of residents whose modeled drive from the nearest station exceeds 9, 10 or 14 minutes for urban, suburban or rural block groups. "Full trip": station to home plus home to the nearest emergency department. Stations are those in the USGS layer.</p></div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2000/920;border-style:solid;"><img src="outputs/fig_reach_curve.webp" alt="Cumulative curves of the share of Wyoming residents within each number of minutes. About 94% are within 14 minutes of a fire or EMS station, and about 79% within 14 minutes of an emergency department."></div>
+      <div class="map-slot" style="aspect-ratio:1700/1120;border-style:solid;"><img src="outputs/fig_county_target.webp" alt="Bar chart of residents beyond the NFPA 1720 drive target by county: Crook 30% (2,135 people), Niobrara 24%, Sublette 15%, Hot Springs 15%, Johnson 14%, Weston 12%, down to Sheridan 5%."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>Most of Wyoming is close to a station; the rest is very far.</b> Half of residents live within about 2.4 minutes' drive of a fire or EMS station, because most people live in towns that have one. Urban and suburban areas meet their drive targets almost everywhere. In rural areas, 88.6% of residents do, which leaves 32,566 people (5.6% of the state) beyond the 14-minute rural target, 17,251 beyond 20 minutes and 6,457 beyond 30. About 2,200 Wyoming residents are closest to a station in a neighboring state.</p>
+      <p style="margin:0 0 10px;"><b>The northeast and the western valleys are the gaps.</b> Crook County has the largest share beyond the target (30%, 2,135 people), then Niobrara (24%), Sublette and Hot Springs (15% each) and Johnson (14%). Fremont (3,538), Laramie (3,359) and Campbell (3,242) counties have the most people beyond it, in ranch country and rural subdivisions outside the towns.</p>
+      <p style="margin:0 0 10px;"><b>The hospital is the longer leg.</b> Adding the drive from home to the nearest emergency department, 16,290 people face a full ambulance trip of more than an hour and 5,272 more than 90 minutes, before any time spent on scene. The median full trip is 36 minutes in Crook County and about 25 minutes in Sublette and Lincoln, against under 10 in most counties.</p>
+      <p style="margin:0;"><b>A few stations would close part of the gap.</b> A greedy maximal covering model picked five sites that together bring 2,785 more people within 14 minutes (9% of those now beyond it): near Ralston in Park County (758), Ethete on the Wind River Reservation (667), the rural subdivisions north of Cheyenne (526), outside Lander (486) and Lucerne near Thermopolis (348). Some of these may be places where a station exists but is missing from the USGS layer, so they are leads to check against local station lists, not recommendations.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0 0 10px;">A Jupyter notebook (<a href="https://github.com/Sandy9687/wyoming-ems-access/blob/main/ems_access.ipynb" style="color:var(--teal);">ems_access.ipynb</a>), split into explained sections, builds a routable graph from 201,002 TIGER road segments (every Wyoming road plus neighboring-state highways; 4.1 million vertices, speeds by road class). It runs multi-source Dijkstra searches from all 449 fire, EMS and ambulance stations within 60 km of the state and from 112 emergency departments, assigns every one of Wyoming's populated 2020 census blocks its drive time, and classes each block group as urban, suburban or rural by NFPA 1720 density. For new sites it solves a maximal covering location problem greedily over 213 candidate sites (towns without a station and population-weighted k-means centers of the uncovered areas), each tested with a 14-minute network search.</p>
+      <p style="margin:0;"><b>Checking the inputs.</b> The modeled drive between the Laramie and Cheyenne hospitals is 42 minutes for the 49 miles of I-80, and the emergency department results match this portfolio's health access project exactly. The USGS station layer is not a complete roster: 90 of Wyoming's 99 incorporated towns have a station within 3 km, and the 9 without (3,647 residents, led by Star Valley Ranch, Cowley and Byron) may be served from nearby towns or missing from the layer. County station counts agree with the U.S. Fire Administration registry in most counties, but not in Converse and Goshen, where the registry lists many more. Where stations are missing, drive times here are too long, so the gaps are an upper bound.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/wyoming-ems-access/blob/main/ems_access.ipynb">ems_access.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/county_response.csv">Counties (CSV)</a>
+      <a href="outputs/suggested_sites.csv">Suggested sites (CSV)</a>
+      <a href="https://github.com/Sandy9687/wyoming-ems-access">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
