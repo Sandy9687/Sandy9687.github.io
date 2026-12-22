@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rural access to hospitals and clinics in Wyoming | Sandip Pantha</title>
+<meta name="description" content="Modeled drive time from every populated census block in Wyoming to the nearest emergency department, hospital and primary care clinic, and hospital beds within reach using the two-step floating catchment method.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Rural access to hospitals and clinics in Wyoming</h1>
+    <div class="subhero-meta"><span>Interactive map</span><span>Python · network analysis · two-step floating catchment · Leaflet</span><span>CMS · HRSA · Census TIGER and 2020 census</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">Most of Wyoming's 29 hospitals are small critical access hospitals serving one town and a large ranching area around it. This map models the drive from every populated census block in the state to the nearest emergency department and primary care clinic on the road network, counting hospitals and clinics in the six neighboring states. It also estimates how many hospital beds each place can reach once those beds are shared among everyone who lives near them.</p>
+
+    <div class="dash-controls no-print">
+      <label>Map shows</label>
+      <div class="seg" id="mode"><button data-m="er">Emergency care</button><button data-m="pc">Primary care</button><button data-m="beds">Beds within reach</button></div>
+      <label class="chk"><input type="checkbox" id="show-clinics" style="min-width:0"> Clinics</label>
+    </div>
+
+    <div class="stat-row" style="margin-top:14px;">
+      <div class="stat"><b>7.8%</b><span>of Wyoming residents (45,049) live more than 30 minutes from an emergency department</span></div>
+      <div class="stat"><b>6,397</b><span>live more than an hour from any general hospital</span></div>
+      <div class="stat"><b>5.1%</b><span>live more than 30 minutes from a primary care site</span></div>
+      <div class="stat"><b>5,035</b><span>have their nearest hospital in another state</span></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label" id="map-title"></p><div id="map"></div>
+      <div class="legend" id="legend"></div>
+      <p class="note">Block groups are shaded by the population-weighted mean of their blocks. Hover a block group for all measures; hover a dot for the facility. Hospital dots are sized by beds. The large, pale-to-mid blue rural block groups cover most of the map but hold few people; the town block groups where most people live are small and pale.</p>
+    </div>
+
+    <div class="dash-card" style="margin-top:20px;">
+      <p class="panel-label">Counties (click a column to sort)</p>
+      <div class="table-scroll" style="max-height:460px;"><table id="cty-tbl" class="data-table" style="width:100%"></table></div>
+      <p class="note">Shares are of each county's 2020 population. "Beds within reach" is the population-weighted mean of the two-step floating catchment score.</p>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2000/800;border-style:solid;"><img src="outputs/fig_drive_time.webp" alt="Stacked bars of Wyoming residents by drive time. 80% live within 15 minutes of an emergency department and 7% are 30 to 60 minutes away; 86% live within 15 minutes of a primary care site."></div>
+      <div class="map-slot" style="aspect-ratio:1700/1400;border-style:solid;"><img src="outputs/fig_county_er.webp" alt="Bar chart of the share of each county more than 30 minutes from an emergency department. Crook is highest at 41%, then Uinta 33%, Sublette 32%, Weston 23% and Lincoln 23%. Natrona is lowest at 2%."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>Most people are close, because most people live in towns with a hospital.</b> Half of Wyoming lives within a 5-minute modeled drive of an emergency department. Every county seat but Green River has a hospital, critical access hospitals must offer 24-hour emergency care under federal rules, and all but one of the larger hospitals run an emergency department too. The outlier is the share of people who live far out: 7.8% are more than 30 minutes from an emergency department and 6,397 people, 1.1%, are more than an hour away.</p>
+      <p style="margin:0 0 10px;"><b>The long drives are in the valleys between hospital towns.</b> Crook County has the largest share more than 30 minutes from an ER (41%), because Hulett and the country around Moorcroft and Pine Haven are a long way from Sundance. Uinta (33%) is driven by the Bridger Valley towns of Lyman and Mountain View, which are about 40 minutes from Evanston. In Sublette (32%), the hospital in Pinedale only opened in August 2025, and Big Piney, Marbleton and La Barge are still about 40 minutes from it. In Lincoln (23%), it is Alpine at the north end of Star Valley and Cokeville in the south. The block groups with the longest mean drive are around Dubois in Fremont County, close to 90 minutes from Lander or Riverton, although Dubois has its own clinic.</p>
+      <p style="margin:0 0 10px;"><b>Clinics close part of the gap.</b> Rural health clinics and community health centers bring primary care within 30 minutes for all but 5.1% of residents, but in Sublette and Lincoln counties more than a fifth of people are still more than 30 minutes from any primary care site in the federal lists.</p>
+      <p style="margin:0;"><b>Capacity is thin where hospitals are small or busy.</b> Sharing beds among everyone within an hour gives Wyoming a population-weighted 2.2 hospital beds per 1,000 people within reach. Sweetwater (0.6) and Sublette (0.9) are lowest: one hospital of 25 listed beds serves all of Rock Springs and Green River, and Pinedale's new hospital has 8 inpatient rooms. Small counties with their own hospital and few neighbors to share it, like Niobrara and Hot Springs, score highest. About 5,000 Wyoming residents, mostly along the Nebraska, Idaho and Colorado lines, have their nearest hospital in another state.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0 0 10px;">A Jupyter notebook (<a href="https://github.com/Sandy9687/wyoming-health-access/blob/main/health_access.ipynb" style="color:var(--teal);">health_access.ipynb</a>), split into explained sections, builds the hospital list from the CMS Hospital General Information file (acute care and critical access hospitals; VA hospitals are left out because they serve veterans only), with bed counts from the CMS Provider of Services file, and the clinic list from HRSA health center sites and CMS rural health clinics. Addresses are geocoded with the Census geocoder, falling back to the town center for five Wyoming hospitals it could not match.</p>
+      <p style="margin:0 0 10px;">It builds a routable network of about 4 million road segments from Census TIGER: every road in Wyoming plus the main roads of the neighboring states, with assumed speeds by road class (Interstates 70 mph, local roads 30). As a check, the modeled drive between the Laramie and Cheyenne hospitals is 42 minutes. Each of 22,857 populated 2020 census blocks is snapped to the network, and a shortest-path search from all facilities at once gives every block its drive time to the nearest one. Bed access uses the enhanced two-step floating catchment method (Luo and Qi 2009) with 15, 30 and 60 minute zones, and people in neighboring counties compete for border hospitals.</p>
+      <p style="margin:0;"><b>Two corrections to the federal lists.</b> Sublette County Health's hospital in Pinedale opened on 4 August 2025, after the latest Provider of Services file, so it is given the 8 inpatient rooms reported at opening (<a href="https://newslj.com/100-years-making-sublette-county-opens-first-hospital-er" style="color:var(--teal);">Pinedale Roundup</a>, <a href="https://www.wyomingpublicmedia.org/health/2025-08-07/sublette-county-hospital-opens-amid-state-and-federal-budget-cuts" style="color:var(--teal);">Wyoming Public Media</a>). SageWest Health Care files with CMS as one hospital at its Riverton address but runs a second campus with an emergency room in Lander (<a href="https://doctors.sjrmc.org/location/sage-west-health-care-lander-campus-emergency-room/loc0000266386" style="color:var(--teal);">SageWest</a>), so a Lander campus is added and SageWest's beds are split evenly between the two, which is an assumption. Drive times assume good roads and no winter closures, so they are a best case.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/wyoming-health-access/blob/main/health_access.ipynb">health_access.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/block_group_access.csv">Block group results (CSV)</a>
+      <a href="https://github.com/Sandy9687/wyoming-health-access">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
