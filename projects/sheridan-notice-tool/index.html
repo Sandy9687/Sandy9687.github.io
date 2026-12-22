@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rezoning notice tool: parcels within 300 feet, City of Sheridan | Sandip Pantha</title>
+<meta name="description" content="Click any property in the City of Sheridan, Wyoming, to list every parcel within 300 feet of its boundary for a public hearing notice, and see how often the center-circle shortcut misses owners.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .search-wrap{position:relative;flex:1;min-width:240px;max-width:420px}
+  #search{width:100%;padding:8px 10px;border:1px solid #c8ccd1;border-radius:6px;font:inherit;font-size:14px;background:#fff}
+  #hits{position:absolute;z-index:1000;left:0;right:0;top:100%;background:#fff;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+  #hits button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 10px;font:inherit;font-size:13px;cursor:pointer}
+  #hits button:hover{background:#eef4fc}
+  #subject{font-size:14.5px;line-height:1.55;margin:0 0 10px}
+  #csv{padding:7px 12px;border:1px solid #1f2328;border-radius:6px;background:#1f2328;color:#fff;font:inherit;font-size:13px;cursor:pointer}
+  #csv:disabled{opacity:.4;cursor:default}
+  .list-scroll{max-height:360px;overflow:auto}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Rezoning notice tool: parcels within 300 feet, City of Sheridan</h1>
+    <div class="subhero-meta"><span>Proximity analysis · Planning tool</span><span>Python · Shapely · Leaflet</span><span>Sheridan County Assessor parcels</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">Before a hearing on a rezoning, variance or conditional use, a city mails notice to the owners of property within a set distance of the site, often 300 feet. Building that list is routine work in a planning or GIS office. If an owner is missed, the hearing can be challenged. This tool measures 300 feet from the property's boundary for every one of the 9,575 property footprints in the City of Sheridan. It also checks how many owners a common shortcut, a circle drawn around the property's center, would leave out.</p>
+
+    <div class="dash-controls no-print" style="flex-wrap:wrap;gap:10px;">
+      <div class="search-wrap"><input id="search" type="search" placeholder="Search by site address or parcel number" autocomplete="off"><div id="hits"></div></div>
+      <label>Distance</label>
+      <div class="seg" id="dist"><button data-k="100">100 ft</button><button data-k="200">200 ft</button><button data-k="300" class="on">300 ft</button></div>
+    </div>
+
+    <div class="stat-row" style="margin-top:14px;">
+      <div class="stat"><b>37</b><span>notices for a typical city property (median); 1 in 10 needs 53 or more</span></div>
+      <div class="stat"><b>2,199</b><span>city properties have neighbors within 300 ft that are outside the city limits</span></div>
+      <div class="stat"><b>27%</b><span>of all required notices would be missed by a 300 ft circle around each property's center</span></div>
+      <div class="stat"><b>89%</b><span>missed by that shortcut for a typical property of 5 acres or more</span></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label">Click a property in the city to build its notice list</p><div id="map"></div>
+      <div class="legend"><span><i class="dot" style="background:#257de0;border-radius:2px"></i>Subject property</span><span><i class="dot" style="background:#f47230;border-radius:2px"></i>Within the notice distance of its boundary</span><span><i class="dot" style="background:#fff;border-radius:2px;outline:1px solid #c8ccd1"></i>Other parcels</span></div>
+      <p class="note">Imagery and topography from the USGS National Map. Distances are edge to edge, measured with Shapely in UTM zone 13 north. Lists include parcels outside the city limits.</p>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label">Notice list</p>
+      <p id="subject"></p>
+      <button id="csv" disabled>Download list (CSV)</button>
+      <div class="list-scroll" style="margin-top:12px;"><table id="list-tbl" class="data-table" style="width:100%"></table></div>
+      <p class="note">One row per parcel; "Accounts" is the number of owners' accounts on it (condominium units share one footprint), which is the number of notices to send. The list holds parcel numbers and site addresses only. Owner names and mailing addresses come from the assessor's roll on the day of mailing; this project never downloads them.</p>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:1600/1600;border-style:solid;"><img src="outputs/map_example_notice.webp" alt="Example notice map for one commercial property. The 300-foot buffer around its boundary is a rounded rectangle, and 19 parcels fall inside it. A dashed 300-foot circle around the property's center reaches only 7 of them; the 12 missed parcels, shown in orange, lie across the road and at the ends of the lot."></div>
+      <div class="map-slot" style="aspect-ratio:2000/920;border-style:solid;align-self:center;"><img src="outputs/fig_notices_by_size.webp" alt="Bar chart of the median share of required notices missed by a center circle, by lot size: 21% for lots under a quarter acre, 31% for 0.25 to 0.5 acres, 41% for 0.5 to 1, 50% for 1 to 2, 65% for 2 to 5, and 89% for 5 acres or more."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>A typical list is short, but some are long.</b> A typical City of Sheridan property needs 37 notices within 300 feet. One in ten needs 53 or more, and the longest list has 299, for a 43-acre tax-exempt property with 299 parcels within 300 feet of its long boundary. Small lots in the older grid have the longest typical lists (39 notices); large lots on the edge of town have fewer neighbors but a wider spread.</p>
+      <p style="margin:0 0 10px;"><b>The city line is not the notice line.</b> 2,199 city properties have parcels within 300 feet that lie outside the city limits. Those owners must be notified too, so a list built only from city parcels would be incomplete.</p>
+      <p style="margin:0;"><b>Measure from the boundary, not the center.</b> Drawing a 300-foot circle around a geocoded address or the parcel's center is quicker, but it misses at least one owner for 99% of city properties and 27% of all required notices. The gap grows with lot size: a typical property under a quarter acre loses 21% of its list, and one of 5 acres or more loses 89%, because most of the lot's own edge lies outside the circle.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0;">A Jupyter notebook (<a href="https://github.com/Sandy9687/sheridan-notice-tool/blob/main/notice_tool.ipynb" style="color:var(--teal);">notice_tool.ipynb</a>), split into explained sections, downloads the county parcel layer, asking only for parcel number, account, property type, site address and district. It merges properties drawn in several pieces and groups condominium accounts that share one footprint, so the count of notices equals the count of owner accounts. A spatial index query with Shapely's <code>dwithin</code> predicate finds every pair of footprints within 91.44 meters (300 feet) edge to edge, for all city properties at once, including parcels up to 500 meters outside the city. The same query run from each property's interior point measures what the circle shortcut misses. The browser receives the precomputed lists with distances, so the 100, 200 and 300 foot options are exact. 300 feet is a typical notice distance, not a quote of the city code; check the current code before use.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/sheridan-notice-tool/blob/main/notice_tool.ipynb">notice_tool.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/notice_list_lengths.csv">List length for every property (CSV)</a>
+      <a href="outputs/circle_shortcut_misses.csv">Circle shortcut misses (CSV)</a>
+      <a href="https://github.com/Sandy9687/sheridan-notice-tool">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
