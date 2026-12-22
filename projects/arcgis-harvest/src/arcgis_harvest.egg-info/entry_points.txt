@@ -1,0 +1,2 @@
+[console_scripts]
+arcgis-harvest = arcgis_harvest.cli:main

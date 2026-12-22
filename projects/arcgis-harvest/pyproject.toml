@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arcgis-harvest"
+version = "0.1.0"
+description = "Complete, checked, privacy-aware downloads from ArcGIS REST feature and map services"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Sandip Pantha"}]
+dependencies = ["requests", "pandas", "geopandas", "shapely", "pyarrow"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+arcgis-harvest = "arcgis_harvest.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
