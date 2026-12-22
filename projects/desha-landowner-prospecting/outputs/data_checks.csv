@@ -1,0 +1,6 @@
+check,count
+invalid geometries,3
+duplicate parcel IDs,138
+parcels with no tax area,4362
+overlaps over 1 acre between parcels of 40+ ac,11
+parcels 40+ ac whose mapped area differs from tax area by over 20%,330

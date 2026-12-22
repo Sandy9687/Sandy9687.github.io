@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landowner prospecting for forest carbon: a parcel database for Desha County, Arkansas | Sandip Pantha</title>
+<meta name="description" content="A spatial SQL database of 9,663 Desha County parcels, joined to forest and reforestation suitability rasters, checked for data quality, and screened with SQL views into 483 improved forest management and reforestation candidates of 150 acres or more. No owner fields used.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Landowner prospecting for forest carbon: a parcel database">
+<meta property="og:description" content="9,663 parcels in a DuckDB spatial database with keys, checks and SQL views: 483 candidate properties for IFM and ARR carbon projects in Desha County, Arkansas.">
+<meta property="og:url" content="https://sandy9687.github.io/projects/desha-landowner-prospecting/">
+<meta property="og:image" content="https://sandy9687.github.io/projects/desha-landowner-prospecting/figures/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Landowner prospecting for forest carbon: a parcel database for Desha County, Arkansas</h1>
+    <div class="subhero-meta"><span>Forest carbon · Spatial database · Data quality · Site screening</span><span>DuckDB spatial SQL · Python · rasterio · Leaflet</span><span>Arkansas GIS Office parcels, USFWS boundaries</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 14px;">A forest carbon developer works through landowners, not pixels. Once the suitability maps exist, the next job is a list of properties worth a phone call. Each needs to be large enough to carry a project's fixed costs (150 acres here), holding either standing forest for an improved forest management (IFM) project or farmland suited to planting for a reforestation (ARR) project. This project loads every Desha County parcel into a spatial SQL database, joins it to the forest and suitability rasters from the <a href="../arr-reforestation-lmav/index.html" style="color:var(--teal);">reforestation project</a>, checks the data, and ranks parcels with SQL views.</p>
+    <p class="note" style="max-width:820px;margin:0 0 22px;">Privacy rule: the state parcel service also publishes owner names and mailing addresses. This project never requests those fields; the query names the allowed fields and the notebook stops if any other field comes back. Nothing published here carries a parcel ID.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b id="s-db"></b><span id="s-db-t"></span></div>
+      <div class="stat"><b id="s-ifm"></b><span id="s-ifm-t"></span></div>
+      <div class="stat"><b id="s-arr"></b><span id="s-arr-t"></span></div>
+      <div class="stat"><b id="s-nb"></b><span id="s-nb-t"></span></div>
+    </div>
+
+    <div class="dash-controls no-print" style="margin-top:14px;">
+      <label>Show</label>
+      <div class="seg" id="ksel"><button data-k="all" class="on">All candidates</button><button data-k="IFM (forest)">IFM</button><button data-k="ARR (planting)">ARR</button><button data-k="Both">Both</button></div>
+      <label>Base map</label>
+      <div class="seg" id="bsel"><button data-k="img" class="on">Aerial imagery</button><button data-k="topo">Topographic</button></div>
+    </div>
+    <div class="dash-grid" style="grid-template-columns:1fr;">
+      <div class="dash-card"><p class="panel-label">Candidate parcels of 150 acres or more</p><div id="map"></div>
+        <div class="legend"><span><i style="background:#1a8a5a"></i>IFM (forest)</span><span><i style="background:#257de0"></i>ARR (planting)</span><span><i style="background:#8a4fd1"></i>Both</span></div>
+        <p class="note">Click a parcel for its numbers, or a table row to find it. Base maps from the USGS National Map.</p></div>
+      <div class="dash-card"><p class="panel-label">Ranked list <span class="count" id="list-count"></span></p>
+        <div class="table-scroll"><table id="list-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Section-township-range places each parcel without a parcel ID. Recent loss: Global Forest Change loss 2016 to 2024 inside the parcel.</p></div>
+    </div>
+
+    <div class="pair" style="margin-top:20px;">
+      <div class="dash-card"><p class="panel-label">The screen, as SQL views</p><div style="overflow-x:auto"><table id="rule-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Rules live in three views (parcel_screen, candidates, ranked), so changing one threshold updates every table downstream.</p></div>
+      <div class="dash-card"><p class="panel-label">Data quality checks on the source parcels</p><div style="overflow-x:auto"><table id="qa-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">County parcel data are drawn for taxes, not surveys. These counts are reported rather than fixed, so a reader knows the condition of the source.</p></div>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:1236/1392;border-style:solid;"><img src="figures/map_candidates.webp" alt="Map of Desha County parcels. Green IFM candidate parcels form a large block along the Mississippi and Arkansas river forests in the east. Blue ARR candidate parcels are scattered across the farmland of the west and south. Dashed refuge boundaries sit in the north and east."></div>
+      <div class="map-slot" style="aspect-ratio:1352/540;border-style:solid;align-self:center;"><img src="figures/fig_funnel.webp" alt="Bar chart narrowing from 9,663 parcels to 902 of 150 acres or more, 821 taxable and mostly outside refuges, and 483 IFM or ARR candidates."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;" id="t1"></p>
+      <p style="margin:0 0 10px;" id="t2"></p>
+      <p style="margin:0;" id="t3"></p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0 0 10px;">A Jupyter notebook (<a href="https://github.com/Sandy9687/desha-landowner-prospecting/blob/main/parcel_prospecting.ipynb" style="color:var(--teal);">parcel_prospecting.ipynb</a>), split into explained sections, pages through the Arkansas GIS Office parcel service 200 records at a time. It requests only parcel type, assessed values, legal section and tax area, saves each page, and retries when the state server is busy. Parcels are burned into the same 30 m grid as the reforestation project, and forest, eligible farmland by priority class, block land and recent forest loss are summed per parcel.</p>
+      <p style="margin:0 0 10px;">Everything then goes into a DuckDB database with the spatial extension. Tables have primary keys, a foreign key, NOT NULL and CHECK constraints, and an R-tree index on parcel geometry. Data checks, the refuge overlap, the neighbour search and the ranking are SQL (<code>ST_IsValid</code>, <code>ST_Intersects</code>, <code>ST_Intersection</code>, <code>ST_DWithin</code>, window functions). These functions have the same names and meaning in PostGIS, so the same queries move to PostgreSQL or an enterprise geodatabase.</p>
+      <p style="margin:0;"><b>Limits.</b> Without owner names, two parcels with the same owner count separately, so some owners hold more land than one row shows. Tax-exempt types and refuge land are dropped by rule, but some private conservation land (easements, hunting clubs) remains and would need a records check. Forest and eligibility come from 30 m land cover, not a field visit.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code and data</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/desha-landowner-prospecting/blob/main/parcel_prospecting.ipynb">parcel_prospecting.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/prospect_list.csv">Prospect list without parcel IDs (CSV)</a>
+      <a href="outputs/data_checks.csv">Data checks (CSV)</a>
+      <a href="https://github.com/Sandy9687/desha-landowner-prospecting">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
