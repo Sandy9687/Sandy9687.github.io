@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subdivision growth in Laramie County, by year of plat | Sandip Pantha</title>
+<meta name="description" content="150 years of subdivision plats in Laramie County, Wyoming, from the county's own records: when lots were created, how much went to rural ranchettes outside the towns, how much of it has been built on, and how lot supply compares with building permits.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Subdivision growth in Laramie County, by year of plat">
+<meta property="og:description" content="County plat records back to 1870, mapped by year. A quarter of rural lots platted from 1970 to 2015 still had no building by about 2019.">
+<meta property="og:url" content="https://sandy9687.github.io/projects/laramie-subdivision-growth/">
+<meta property="og:image" content="https://sandy9687.github.io/projects/laramie-subdivision-growth/figures/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Subdivision growth in Laramie County, by year of plat</h1>
+    <div class="subhero-meta"><span>County GIS · Land development · Time series</span><span>Python · GeoPandas · Leaflet</span><span>County plat records 1870-2026, county parcels, Microsoft building footprints, Census permits 1990-2024</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 14px;">Every new neighbourhood starts as a subdivision plat filed with the county. Laramie County's GIS keeps the plat year of every recorded subdivision and lot back to Cheyenne's first town plats of the 1870s, so the county's growth can be dated from its own records. A large share of new lots is not inside Cheyenne at all but out on the prairie, in 5-acre and 35-acre "ranchettes" that need county roads, fire protection and private wells. This project builds the countywide timeline, maps the rural subdivisions by year, and checks how much of that land has actually been built on.</p>
+    <p class="note" style="max-width:820px;margin:0 0 22px;">The county's map service publishes plat dates but not subdivision shapes, so the map shows the unincorporated county, using the public parcel layer. No owner names, addresses or parcel numbers are used or shown; subdivisions are drawn as whole areas.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b id="s-lots"></b><span id="s-lots-t"></span></div>
+      <div class="stat"><b id="s-rural"></b><span id="s-rural-t"></span></div>
+      <div class="stat"><b id="s-empty"></b><span id="s-empty-t"></span></div>
+      <div class="stat"><b id="s-ratio"></b><span id="s-ratio-t"></span></div>
+    </div>
+
+    <div class="dash-controls no-print" style="margin-top:14px;">
+      <label>Colour by</label>
+      <div class="seg" id="msel"><button data-k="era" class="on">Plat decade</button><button data-k="built">Built on</button></div>
+      <label style="margin-left:auto;">Base map</label>
+      <div class="seg" id="bsel"><button data-k="topo" class="on">Topographic</button><button data-k="img">Imagery</button></div>
+    </div>
+    <div class="dash-grid">
+      <div class="dash-card"><p class="panel-label">Rural subdivisions platted up to the year chosen</p><div id="map"></div>
+        <div class="slider-row no-print"><button class="btn-plain" id="play" style="margin-left:0;">▶ Play</button><input type="range" id="yr" min="1900" max="2026" value="2026"><span class="yr-big" id="yr-l">2026</span></div>
+        <div class="legend" id="legend"></div>
+        <p class="note">Each shape is one subdivision in unincorporated Laramie County, drawn from its parcels. Click one for its plat year, size and how many of its parcels had a building by about 2019. Grey areas are the incorporated towns. Base maps from the USGS National Map.</p></div>
+      <div class="dash-card"><p class="panel-label">Up to <span id="yr-l2">2026</span></p>
+        <div class="stat-row" style="grid-template-columns:1fr 1fr;margin:0 0 12px;">
+          <div class="stat"><b id="c-subs"></b><span>rural subdivisions</span></div>
+          <div class="stat"><b id="c-acres"></b><span>acres platted</span></div>
+        </div>
+        <p class="panel-label" style="margin-top:6px;">Largest rural subdivisions so far</p>
+        <div class="table-scroll" style="max-height:330px;"><table id="big-tbl" class="data-table" style="width:100%"></table></div>
+      </div>
+    </div>
+
+    <div class="pair" style="margin-top:20px;">
+      <div class="dash-card"><p class="panel-label">Platting by decade, whole county</p><div style="overflow-x:auto"><table id="dec-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Lots from the county's lot layer, all subdivisions. Rural share = lots in subdivisions outside the towns. Rural acres, median lot size and distance (acre-weighted, from the State Capitol) come from the unincorporated parcels.</p></div>
+      <div class="dash-card"><p class="panel-label">Rural parcels: size and build-out by plat decade</p><div style="overflow-x:auto"><table id="bo-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Built = at least one Microsoft building footprint (imagery 2019 or earlier) inside the parcel. Any building counts. Plats from the 2010s had little time to build by then.</p></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:20px;"><p class="panel-label">Lots platted against homes permitted, Laramie County</p><div style="overflow-x:auto"><table id="bps-tbl" class="data-table" style="width:100%"></table></div>
+      <p class="note">Permits from the Census Building Permits Survey (reported plus imputed). Lots include some commercial and agricultural tracts, so lots per home overstates the residential supply.</p></div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2450/660;border-style:solid;grid-column:1/-1;"><img src="figures/fig_growth.webp" alt="Three charts. Left: lots platted each year since 1950, split into town and rural subdivisions, with peaks in the late 1950s, 1978 to 1979, 2005 and 2022. Middle: lots platted and homes permitted from 1990 to 2024, rising together to a 2004 to 2005 peak, falling after 2008, and spiking again in 2022. Right: share of rural parcels with a building by plat decade, 73 to 85 percent for the 1950s to 1990s, 63 percent for the 2000s and 44 percent for the 2010s."></div>
+      <div class="map-slot" style="aspect-ratio:1580/1080;border-style:solid;grid-column:1/-1;"><img src="figures/map_rural_subdivisions.webp" alt="Map of Laramie County with rural subdivisions coloured by plat decade. Older subdivisions ring Cheyenne, 2000s plats spread east and north, and one very large 2010s plat lies southeast of the city."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;" id="t1"></p>
+      <p style="margin:0 0 10px;" id="t2"></p>
+      <p style="margin:0;" id="t3"></p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0 0 10px;">A Jupyter notebook (<a href="https://github.com/Sandy9687/laramie-subdivision-growth/blob/main/subdivision_growth.ipynb" style="color:var(--teal);">subdivision_growth.ipynb</a>), split into explained sections, pages through the county's subdivision and lot records (attributes only, since the service withholds shapes) and the unincorporated parcel layer, requesting only non-personal fields. Each parcel takes the plat year of its subdivision through the subdivision code; 99% of platted parcels match. A subdivision counts as rural if its code appears in the unincorporated parcel layer, which splits the countywide lot timeline into rural and town lots.</p>
+      <p style="margin:0 0 10px;">Microsoft's building footprints for Wyoming are read for the county only and reduced to one point per building. A parcel is built on if any point falls inside it. Census Building Permits Survey files give new housing units by year and building type from 1990. The web map dissolves parcels into whole subdivisions, so no parcel-level data is published.</p>
+      <p style="margin:0;"><b>Limits.</b> Shapes cover only the unincorporated county, so town growth appears as counts, not on the map. Plat year is when a subdivision was recorded, and replats can renew an old area's date. The footprint data predates 2020 and misses some small buildings (it has 51,753 buildings in the county), so build-out is a lower bound for recent plats. Lot counts include commercial and agricultural tracts.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code and data</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/laramie-subdivision-growth/blob/main/subdivision_growth.ipynb">subdivision_growth.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/plats_by_year.csv">Plats by year (CSV)</a>
+      <a href="outputs/rural_buildout_by_decade.csv">Rural build-out (CSV)</a>
+      <a href="outputs/lots_vs_permits.csv">Lots against permits (CSV)</a>
+      <a href="outputs/rural_subdivisions.csv">Rural subdivisions (CSV)</a>
+      <a href="https://github.com/Sandy9687/laramie-subdivision-growth">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
