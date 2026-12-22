@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoning against the plan in unincorporated Laramie County | Sandip Pantha</title>
+<meta name="description" content="Every unincorporated Laramie County parcel's zoning compared with the Cheyenne area future land use plan: where they agree, where they clearly conflict, and where zoning sets no limit on use at all.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  #parcel-info{font-size:14.5px;line-height:1.6;margin:10px 0 0;min-height:3.2em}
+  .muted{color:#5b6470;font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Zoning against the plan in unincorporated Laramie County</h1>
+    <div class="subhero-meta"><span>Land use planning · Plan consistency · Web map</span><span>Python · GeoPandas · Leaflet</span><span>Laramie County parcels and zoning, PlanCheyenne future land use, USA Structures</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">Zoning is the law that says what may be built on a parcel today. A future land use plan says what the community wants there later. When they disagree, a landowner can build something the plan does not want, or a project the plan does want needs a rezoning first. This project compares the two for every unincorporated parcel around Cheyenne that the area's future land use plan covers, and checks which planned growth areas are still empty.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b>99%</b><span>of unincorporated Laramie County's parcel acres are zoned LU, which allows almost any use by right</span></div>
+      <div class="stat"><b>96%</b><span>of acres in the Cheyenne plan area are zoned LU, so the plan is the only guide to their use</span></div>
+      <div class="stat"><b>128</b><span>parcels (790 acres) where zoning clearly conflicts with the plan; 74% already have a structure</span></div>
+      <div class="stat"><b>6,941</b><span>acres the plan sets aside for urban homes, centers or jobs have no structure yet; 80% of them are zoned LU</span></div>
+    </div>
+
+    <div class="dash-controls no-print" style="margin-top:14px;flex-wrap:wrap;gap:10px;">
+      <label>Color parcels by</label>
+      <div class="seg" id="mode"><button data-k="c" class="on">Zoning against the plan</button><button data-k="z">Zoning</button><button data-k="f">Future land use</button></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:12px;">
+      <p class="panel-label" id="map-label"></p><div id="map"></div>
+      <div class="legend" id="legend"></div>
+      <p id="parcel-info" class="note">Click a parcel to see its zoning, planned use and result.</p>
+      <p class="note">Imagery and topography from the USGS National Map. The black line is the plan area. Cheyenne and other cities are blank: the county parcel layer covers only unincorporated land.</p>
+    </div>
+
+    <div class="pair" style="margin-top:16px;">
+      <div class="dash-card"><p class="panel-label">Result for the 8,641 unincorporated parcels in the plan area</p><div style="overflow-x:auto"><table id="ct-tbl" class="data-table" style="width:100%"></table></div></div>
+      <div class="dash-card"><p class="panel-label">The clear conflicts, by zoning and planned use</p><div style="overflow-x:auto;max-height:340px"><table id="conf-tbl" class="data-table" style="width:100%"></table></div></div>
+    </div>
+
+    <div class="pair" style="margin-top:16px;">
+      <div class="dash-card"><p class="panel-label">Zoning districts, all unincorporated parcels</p><div style="overflow-x:auto"><table id="zt-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">District names from the county's zoning layer. Six features that are not parcels (road right-of-way, railroad, an airport runway and three map placeholders) are left out.</p></div>
+      <div class="dash-card"><p class="panel-label">Planned land with and without a structure</p><div style="overflow-x:auto"><table id="vac-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">A parcel has a structure if one from USA Structures (FEMA and Oak Ridge National Laboratory) lies inside it. Sheds and barns count; very recent buildings may be missing.</p></div>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2000/1383;border-style:solid;"><img src="outputs/map_consistency.webp" alt="Map of the Cheyenne plan area outside the city. Almost all of it is gray, zoned LU. Green parcels that agree with the plan and orange conflicts cluster in small areas just south and east of Cheyenne; purple planned unit developments are scattered south of the city."></div>
+      <div class="map-slot" style="aspect-ratio:2000/680;border-style:solid;align-self:center;"><img src="outputs/fig_consistency.webp" alt="Two stacked bars. Parcels: 66% zoned LU, 30% agree with the plan, about 1.5% clear conflict, about 3% planned unit development. Acres: 96% zoned LU, with agree, conflict and planned unit development making up the rest."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>For most of the county, zoning does not say what can go where.</b> 83% of unincorporated parcels, covering 99% of the parcel acres, are in the LU (Land Use) district. Under section 4-2-114 of the county's Land Use Regulations, LU allows any use by right except four that need board approval: concentrated animal feeding operations, shooting ranges, large wind and solar projects, and adult businesses. A house, a shop or a warehouse can all go on LU land without a rezoning, subject to lot size, setback and site plan rules.</p>
+      <p style="margin:0 0 10px;"><b>So around Cheyenne, the plan carries the load.</b> In the plan area, 96% of unincorporated acres and two thirds of parcels are zoned LU. The plan's distinctions between rural residential, urban residential, commercial centers and employment areas are not written into their zoning. Where a project needs no rezoning, those distinctions come into play mainly when the land is subdivided.</p>
+      <p style="margin:0 0 10px;"><b>Clear conflicts are few, and most are already built.</b> 128 parcels (790 acres) have zoning that plainly contradicts the plan, such as industrial zoning where the plan expects homes, or residential lots in areas the plan shows as open space. The largest are three heavy industrial parcels (193 acres) in an area planned for agriculture. 74% of the conflict parcels already have a structure, so in many cases the plan map, not the zoning, is out of step with what is on the ground.</p>
+      <p style="margin:0;"><b>Much of the planned job land is empty.</b> Half of the land the plan sets aside for employment and industry (5,158 of 10,189 acres) has no mapped structure. Of all the empty land planned for urban homes, centers or jobs, 6,941 acres, 80% is zoned LU, so nothing in its zoning holds it for the use the plan intends.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0;">A Jupyter notebook (<a href="https://github.com/Sandy9687/laramie-zoning-plan/blob/main/zoning_plan.ipynb" style="color:var(--teal);">zoning_plan.ipynb</a>), split into explained sections, downloads the county's parcel layer with its zoning and future land use codes, asking only for the fields it needs so no owner information is downloaded. Zoning codes are grouped using the district names in the county's zoning layer, and plan codes using the PlanCheyenne future land use categories. A rule table, written for this project and shown in full in the notebook, marks a pair as a clear conflict only when the two plainly contradict each other: industrial zoning in planned residential or rural areas, residential or business zoning in planned employment areas or rural areas, and private zoning on planned open space or public land. Structures come from USA Structures, joined to parcels by location. The county's own plan and building map layers could not be used because the public service does not return their shapes.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/laramie-zoning-plan/blob/main/zoning_plan.ipynb">zoning_plan.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/parcel_consistency.csv">Every parcel's result (CSV)</a>
+      <a href="outputs/consistency_summary.csv">Summary (CSV)</a>
+      <a href="https://github.com/Sandy9687/laramie-zoning-plan">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
