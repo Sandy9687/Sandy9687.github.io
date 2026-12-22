@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where Wyoming's wind turbines can be seen | Sandip Pantha</title>
+<meta name="description" content="A viewshed from all 2,367 wind turbines in and near Wyoming on 3DEP elevation: how much of the state, which towns, landmarks and highways have turbines in view, and how that grew since 2003.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Where Wyoming's wind turbines can be seen</h1>
+    <div class="subhero-meta"><span>Interactive map</span><span>Python · numba viewshed · Leaflet</span><span>U.S. Wind Turbine Database · USGS 3DEP · GNIS · Census</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">Views are one of the main arguments over new wind farms, and federal agencies weigh views from historic trails, national monuments and scenic roads when they permit them. This map traces a line of sight from the blade tip and the hub of every turbine in and within 48 km (30 miles) of Wyoming, 2,367 in all, across a 100 m elevation model, and counts how many turbines could be seen from every spot in the state.</p>
+
+    <div class="dash-controls no-print">
+      <label>Count turbines whose</label>
+      <div class="seg" id="mode"><button data-m="tip">Blade tip is in view</button><button data-m="hub">Hub is in view</button></div>
+      <label class="chk"><input type="checkbox" id="show-tb" style="min-width:0" checked> Turbines</label>
+    </div>
+
+    <div class="stat-row" style="margin-top:14px;">
+      <div class="stat"><b>10.5%</b><span>of Wyoming's land has at least one blade tip in view (9.1% a hub)</span></div>
+      <div class="stat"><b>40%</b><span>of residents (231,063) could see one from home, mostly in Casper and Cheyenne</span></div>
+      <div class="stat"><b>49%</b><span>of I-80's miles in Wyoming have a turbine in view; I-90 has none</span></div>
+      <div class="stat"><b>0</b><span>in view at Devils Tower, Independence Rock, Fort Laramie, Yellowstone or Grand Teton</span></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label" id="map-title"></p><div id="map"></div>
+      <div class="legend"><span><i style="background:#d3e3f7"></i>1 to 9 turbines</span><span><i style="background:#9cc3ee"></i>10 to 49</span><span><i style="background:#257de0"></i>50 to 199</span><span><i style="background:#174f91"></i>200 or more</span><span><i class="dot" style="background:#f47230"></i>Turbine</span><span><i class="dot" style="background:#6a4ce2"></i>Landmark</span><span><i class="dot" style="background:#00b894"></i>National Park Service site</span></div>
+      <p class="note">Unshaded areas have no turbine in view within 48 km. Bare-earth elevation: trees and buildings are not counted, so this is where a turbine could be seen on a clear day. Hover a site or a turbine for details.</p>
+    </div>
+
+    <div class="pair">
+      <div class="dash-card"><p class="panel-label">Landmarks and National Park Service sites</p>
+        <div class="table-scroll" style="max-height:420px;"><table id="site-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">"Most within 1 km" is the highest count from any spot within 1 km of the site's point, since visitors move around.</p></div>
+      <div class="dash-card"><p class="panel-label">Highways in Wyoming</p>
+        <div class="table-scroll" style="max-height:420px;"><table id="hw-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Sampled every 200 m. Stretches shared by two routes count for both.</p></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:20px;"><p class="panel-label">Towns of 1,000 or more</p>
+      <div class="table-scroll" style="max-height:420px;"><table id="town-tbl" class="data-table" style="width:100%"></table></div>
+      <p class="note">Residents counted by 2020 census block, at ground level at home. The nearest turbine is measured from the town's population-weighted center.</p></div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2000/840;border-style:solid;"><img src="outputs/fig_growth.webp" alt="Line chart of the share of Wyoming with a wind turbine in view. It rose from 0.8% in 2003 to 6.3% in 2010, stayed near 6.7% until 2019, and climbed to 9.0% in 2021 and 10.5% in 2025."></div>
+      <div class="map-slot" style="aspect-ratio:1700/800;border-style:solid;"><img src="outputs/fig_landmarks.webp" alt="Bar chart of turbines in view from landmarks within 60 km of a turbine. Up to 601 from around Ayres Natural Bridge, 359 from Elk Mountain and 79 from Medicine Bow Peak; none from Snowy Range Pass, Lake Marie, Fossil Butte, Hells Half Acre or Bessemer Bend."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>About a tenth of the state can see a turbine.</b> At least one blade tip is above the horizon from 10.5% of Wyoming's land, and a hub from 9.1%. Because the wind farms are grouped, most of that area sees many at once: 8.9% of the state sees ten or more. Only 3.1% has one within 8 km (5 miles), the distance at which a turbine dominates a view.</p>
+      <p style="margin:0 0 10px;"><b>The views are where people live, in the south and east.</b> Wind farms sit on the ridges and plains around Casper, Glenrock, Douglas, Medicine Bow and Cheyenne, close to Wyoming's two largest cities, and near Evanston and the Bridger Valley in the southwest. About 231,000 residents, 40% of the state, live where at least one blade tip is in view from the ground at home: 95% of Casper, 93% of Cheyenne, 74% of Evanston and 72% of Laramie. Gillette, Sheridan, Rock Springs, Riverton and Jackson have none in view.</p>
+      <p style="margin:0 0 10px;"><b>The best-known landmarks are out of sight.</b> No turbine is in view at Devils Tower (the nearest is 168 km away), Fort Laramie, Yellowstone or Grand Teton, or at the Oregon Trail sites around Independence Rock and Devils Gate, 73 to 80 km from the nearest turbine. The exceptions are in the Medicine Bow country: the summit of Elk Mountain looks over 359 turbines and Medicine Bow Peak 79. Ayres Natural Bridge sits in a canyon and sees one, but the rim around it sees up to 601. The Snowy Range Pass overlook and Lake Marie, 29 to 31 km from the nearest turbine, see none.</p>
+      <p style="margin:0;"><b>Travelers see them on the southern highways.</b> Half of I-80's miles in Wyoming have a turbine in view, as do 37% of I-25 and U.S. 30 and 23% of U.S. 287. The Snowy Range Road (WY 130) has one in view on 16% of its miles. I-90, U.S. 14, U.S. 16, U.S. 89 and U.S. 191 have none. The visible area grew in two waves: from under 2% to over 6% with the wind farms of 2008 to 2010, and to 10.5% with the projects online from 2020 to 2025.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0 0 10px;">A Jupyter notebook (<a href="https://github.com/Sandy9687/wyoming-turbine-viewshed/blob/main/turbine_viewshed.ipynb" style="color:var(--teal);">turbine_viewshed.ipynb</a>), split into explained sections, reads every turbine in the U.S. Wind Turbine Database with its hub height, total height and year online, and a 100 m elevation grid of Wyoming plus 50 km from the USGS 3D Elevation Program (44 million cells). From each turbine it casts rays to every cell on the edge of a square 48 km out and steps along them, keeping the steepest angle to the terrain so far; a cell sees the turbine if the line from the tip (or hub) to a person's eyes there clears that angle. Distant terrain is lowered for the curvature of the earth with standard refraction. Written in numba, the 4,734 sweeps take about a minute and a half.</p>
+      <p style="margin:0;">As a check, on flat ground the sweep sees a 150 m tip out to 51.9 km, matching the geometric horizon distance. Bare-earth elevation leaves out trees, buildings and haze, so the result is the standard first step of a visual impact study, the area where a turbine could be seen, not where people will notice it. A turbine counts as in view when any part of it up to the blade tip clears the horizon; the hub layer shows where the nacelle, the bulk of the machine, does.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/wyoming-turbine-viewshed/blob/main/turbine_viewshed.ipynb">turbine_viewshed.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/sites_turbines_in_view.csv">Sites (CSV)</a>
+      <a href="outputs/highways_turbines_in_view.csv">Highways (CSV)</a>
+      <a href="https://github.com/Sandy9687/wyoming-turbine-viewshed">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
