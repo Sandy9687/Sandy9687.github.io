@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summer surface heat in Cheyenne and Casper | Sandip Pantha</title>
+<meta name="description" content="Forty years of Landsat summer surface temperature for Wyoming's two largest cities: how the built-up city compares with the open land around it, and which neighborhoods are hottest today.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Summer surface heat in Cheyenne and Casper</h1>
+    <div class="subhero-meta"><span>Remote sensing · Web map</span><span>Python · rasterio · Leaflet</span><span>Landsat 5 to 9 · 1985 to 2025</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">Big cities are usually hotter than the land around them. Wyoming's cities sit in dry grass and sagebrush that bakes in the summer sun, while lawns, parks and street trees are watered. This map uses forty summers of Landsat thermal images to compare each city's built-up area with the open land around it, and shows which neighborhoods are hottest today. Switch the map to neighborhoods to compare heat with greenness and income.</p>
+
+    <div class="dash-controls no-print">
+      <div class="seg"><button data-city="Cheyenne">Cheyenne</button><button data-city="Casper">Casper</button></div>
+      <div class="seg"><button data-layer="raster">30 m image</button><button data-layer="bg">Neighborhoods</button></div>
+      <label for="meas">Measure</label><select id="meas"></select>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-card"><p class="panel-label" id="l-map">Map</p><div id="map"></div><div id="lg" class="legend"></div></div>
+      <div class="dash-card">
+        <div id="detail" class="prose" style="font-size:14px;margin-bottom:14px;"></div>
+        <p class="panel-label" id="t-label">Block groups</p>
+        <div class="table-scroll" style="max-height:420px;"><table id="tbl" class="data-table" style="width:100%"></table></div>
+      </div>
+    </div>
+
+    <div class="dash-card" style="margin-top:20px;">
+      <p class="panel-label">Built-up city minus open land around it, each summer</p>
+      <div id="c-trend" class="chart"></div>
+      <div class="chart"><div class="readout" id="trend-read"></div></div>
+      <p class="note">Dots are yearly medians of clear Landsat scenes from 15 June to 31 August; lines are 5-year rolling means. Below zero means the built-up city had a cooler surface than the open land. Hover a dot for details.</p>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2000/1040;border-style:solid;"><img src="outputs/fig_heat_trend.webp" alt="Line chart of the yearly difference in summer surface temperature between the built-up city and the open land around it, 1985 to 2025. Both Cheyenne and Casper stay below zero, around 2 to 4 degrees cooler, with no clear trend."></div>
+      <div class="map-slot" style="aspect-ratio:2000/960;border-style:solid;"><img src="outputs/fig_heat_ndvi.webp" alt="Scatter plots of block group surface temperature against greenness. Greener block groups are cooler in both cities, strongly in Casper (rho -0.85) and moderately in Cheyenne (rho -0.48)."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>Both cities are cooler than the land around them, not hotter.</b> In 684 clear summer Landsat scenes from 1985 to 2025, the built-up parts of Cheyenne had a surface about 3.1 °C cooler than the open grass and shrub land 1 to 6 km outside town (median of yearly values: −3.2 °C), and Casper about 2.9 °C cooler. The built-up city came out warmer in 113 of the 684 scenes (17%). This is the "urban cool island" known from dry regions: watered lawns, parks and trees stay cooler in the morning sun than dry rangeland and bare ground.</p>
+      <p style="margin:0 0 10px;"><b>No clear change in forty years.</b> The trend is −0.15 °C per decade in Cheyenne (95% range −0.54 to +0.46) and −0.25 °C per decade in Casper (−0.71 to +0.11), neither different from no change (Kendall test p = 0.59 and 0.17). Year-to-year swings, from how wet each summer was, are much larger than any trend.</p>
+      <p style="margin:0 0 10px;"><b>Greenness sets the temperature inside town.</b> Every block group in both cities is cooler than the surrounding open land, but by very different amounts. Watered green ground (greenness index above 0.5) ran about 5.3 °C cooler than open land in Cheyenne and 7.7 °C in Casper. Across block groups, greener means cooler: the rank correlation is −0.85 in Casper and −0.48 in Cheyenne. The greenest quarter of block groups is about 3.1 °C cooler than the least green quarter in Casper and 1.5 °C in Cheyenne.</p>
+      <p style="margin:0;"><b>In Casper, the warmest neighborhoods are also poorer.</b> Surface heat and median household income are moderately linked in Casper (rank correlation −0.41): two of its five warmest block groups, both in tract 2, report median incomes near $20,000, while the two coolest report $90,000 or more. In Cheyenne the link is weak (−0.15). Surfaces were measured at about 10:30 a.m. and are not the air temperature people feel in the afternoon.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0;">A Jupyter notebook (<a href="https://github.com/Sandy9687/wyoming-urban-heat/blob/main/urban_heat.ipynb" style="color:var(--teal);">urban_heat.ipynb</a>), split into explained sections, finds every Landsat 5, 7, 8 and 9 Collection 2 scene from 15 June to 31 August since 1985 on Microsoft Planetary Computer, masks clouds, shadows and snow with the quality band, and converts the thermal band to °C. In each scene it compares built-up land inside the city limits with open grass, shrub and bare land 1 to 6 km outside, using ESA WorldCover 2021, so the weather of each day cancels out. The 30 m image and neighborhood averages are the median of all clear 2021 to 2025 summer scenes. Landsat measures the temperature of surfaces at about 10:30 a.m., not the air temperature people feel.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/wyoming-urban-heat/blob/main/urban_heat.ipynb">urban_heat.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/block_groups_heat.csv">Block group table (CSV)</a>
+      <a href="https://github.com/Sandy9687/wyoming-urban-heat">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
