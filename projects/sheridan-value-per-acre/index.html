@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assessed value per acre in Sheridan County, Wyoming | Sandip Pantha</title>
+<meta name="description" content="Which land carries Sheridan County's tax base: assessed value per acre for every parcel, by property type, town and lot size, and property value per mile of city street.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Assessed value per acre in Sheridan County, Wyoming</h1>
+    <div class="subhero-meta"><span>Parcel analysis · Local government finance</span><span>Python · GeoPandas · Leaflet</span><span>Sheridan County Assessor · Census TIGER</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">Property tax pays for schools, roads and fire protection. Inside a tax district every parcel pays the same rate on its value, so the value an acre holds is also the tax it pays for that acre. This project divides the county assessor's 2026 market value for every parcel in Sheridan County by the parcel's mapped area, and asks which kinds of land carry the tax base, how towns compare with the countryside, and how much property value each mile of city street serves.</p>
+
+    <div class="dash-controls no-print">
+      <label>Show</label>
+      <div class="seg" id="mode"><button data-k="vpa">Value per acre</button><button data-k="type">Property type</button><button data-k="street">Value per street mile</button></div>
+      <div class="seg"><button id="zoom-city">City of Sheridan</button><button id="zoom-county">Whole county</button></div>
+    </div>
+
+    <div class="stat-row" style="margin-top:14px;">
+      <div class="stat"><b>86%</b><span>of the county's taxable value is in homes and businesses, which cover 5% of the taxed land</span></div>
+      <div class="stat"><b>0.12%</b><span>of the county's mapped land holds half of all assessed value</span></div>
+      <div class="stat"><b>25×</b><span>more value per acre on business lots under a quarter acre than on lots of 5 acres or more (medians, in town)</span></div>
+      <div class="stat"><b>$16.8M</b><span>of property value for each mile of street in the City of Sheridan</span></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label" id="layer-title"></p><div id="map"></div>
+      <div class="legend" id="legend"></div>
+      <p class="note">Value per acre is the assessor's tax-year 2026 market value divided by mapped parcel area. Farm and ranch land is valued on what it produces, not its sale price. Hover a parcel or hexagon for its numbers. No owner names or addresses were downloaded.</p>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2000/920;border-style:solid;"><img src="outputs/fig_share_value_land.webp" alt="Paired bar chart. Homes hold 71.7% of assessed value on 5.0% of taxed land; businesses 13.9% of value on 0.2% of land; vacant lots 3.8% on 0.9%; farm and ranch land 10.6% of value on 93.9% of land."></div>
+      <div class="map-slot" style="aspect-ratio:2000/920;border-style:solid;"><img src="outputs/fig_commercial_lot_size.webp" alt="Bar chart of median value per acre for commercial properties in town by lot size: $4.22 million under a quarter acre, $1.62 million for 0.25 to 0.5 acres, $1.10 million for 0.5 to 1, $0.79 million for 1 to 2, $0.63 million for 2 to 5, and $0.17 million for 5 acres or more."></div>
+      <div class="map-slot" style="aspect-ratio:2400/1120;border-style:solid;grid-column:1/-1;"><img src="outputs/map_value_per_acre.webp" alt="Map of assessed value per acre for every parcel in Sheridan County and an inset of the City of Sheridan. Ranch land across the county is under $1,000 an acre; national forest in the Bighorn Mountains has no assessed value; the darkest parcels, over $1 million an acre, are in the City of Sheridan."></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;"><p class="panel-label">Value and land by kind of property</p>
+      <div class="table-scroll"><table id="share-tbl" class="data-table" style="width:100%"></table></div>
+      <p class="note">Shares are of the four taxed kinds. Exempt property (churches, schools, government) and public or unclassified land, mostly Bighorn National Forest, are listed but left out of the shares. Click a column to sort.</p></div>
+
+    <div class="pair" style="margin-top:16px;">
+      <div class="dash-card"><p class="panel-label">The towns and the countryside</p>
+        <div class="table-scroll"><table id="town-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Place comes from the parcel's fire and town district. Totals include every property.</p></div>
+      <div class="dash-card"><p class="panel-label">Commercial properties in town, by lot size</p>
+        <div class="table-scroll"><table id="com-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Buildings share is the median share of a property's value that is in its buildings rather than its land.</p></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>A small footprint carries the tax base.</b> Sheridan County's parcels hold $7.94 billion of assessed market value. Homes account for 72% of it and businesses 14%, together on 5% of the taxed land. Farm and ranch land covers 94% of the taxed land and holds 11% of the value, at a median of $630 an acre, because Wyoming values agricultural land on what it produces rather than what it would sell for. Half of all value sits on 0.12% of the county's mapped land.</p>
+      <p style="margin:0 0 10px;"><b>The towns hold half the value on half a percent of the land.</b> The City of Sheridan, Dayton, Ranchester and Clearmont together hold 52% of the county's value on 0.54% of its taxed land: about $742,000 an acre, against $3,700 an acre in the unincorporated county. A typical in-town home lot is worth $1.78 million an acre; a typical rural home site, $278,000.</p>
+      <p style="margin:0 0 10px;"><b>Smaller business lots produce more per acre.</b> Commercial properties in town on lots under a quarter acre, typical of downtown storefronts, have a median value of $4.2 million an acre. Lots of 5 acres or more, typical of large stores with parking, have a median of $0.17 million an acre. Across all 884 in-town commercial properties, value per acre falls steadily as lot size grows (Spearman correlation −0.75). The same holds for homes: $2.0 million an acre on lots under a quarter acre, $89,000 on lots of 5 acres or more.</p>
+      <p style="margin:0;"><b>Streets serve very different amounts of value.</b> Across the City of Sheridan there is $16.8 million of property for each mile of street, but the middle half of neighborhoods range from $5.6 million to $22 million. The top tenth of hexagons hold 19% of the value on 7% of the street miles. Every mile has to be plowed and eventually rebuilt, so where value per mile is low the same street costs are spread over a smaller tax base. Street miles are only a rough stand-in for service costs; water, sewer and police costs are not measured here.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0;">A Jupyter notebook (<a href="https://github.com/Sandy9687/sheridan-value-per-acre/blob/main/value_per_acre.ipynb" style="color:var(--teal);">value_per_acre.ipynb</a>), split into explained sections, pages through the county's public parcel service asking only for ten value and district fields, so owner names and mailing addresses are never downloaded. It merges the 86 properties drawn in several pieces (each piece repeats the same value) and groups the 106 condominium accounts stacked on 41 shared footprints, so neither value nor land is counted twice. Areas are measured in an equal-area projection. Value per acre is summarized by property type, place and lot size, with medians to resist outliers, and a Lorenz-style ranking measures how concentrated the tax base is. For streets, a 400-meter hexagon grid over the city sums the value of the properties whose center falls in each hexagon and the TIGER street miles inside it, leaving out the state-maintained interstate.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/sheridan-value-per-acre/blob/main/value_per_acre.ipynb">value_per_acre.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/share_value_land.csv">Value and land by type (CSV)</a>
+      <a href="outputs/median_value_per_acre.csv">Median value per acre (CSV)</a>
+      <a href="outputs/street_hexagons.csv">Street hexagons (CSV)</a>
+      <a href="https://github.com/Sandy9687/sheridan-value-per-acre">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+accttype,setting,n,median_vpa,median_acres
+Agricultural,City and towns,18,1466.2,39.1
+Agricultural,Rural and unincorporated,2096,629.7,82.6
+Com Vacant Land,City and towns,156,316481.9,0.8
+Com Vacant Land,Rural and unincorporated,24,213904.3,1.3
+Commercial,City and towns,884,1562051.4,0.4
+Commercial,Rural and unincorporated,269,5634989.4,0.0
+Exempt,City and towns,5,188600.8,0.2
+Industrial,City and towns,15,1117575.2,2.0
+Res Vacant Land,City and towns,582,424172.5,0.2
+Res Vacant Land,Rural and unincorporated,929,91733.1,1.3
+Residential,City and towns,8016,1776374.8,0.2
+Residential,Rural and unincorporated,4046,277566.2,2.0
