@@ -361,7 +361,7 @@
 
 <section class="theme-block">
   <div class="wrap">
-    <div class="theme-head"><span class="theme-tag">Theme 05</span><span class="theme-count">7 projects</span></div>
+    <div class="theme-head"><span class="theme-tag">Theme 05</span><span class="theme-count">8 projects</span></div>
     <h2 class="theme-title">County and local government GIS</h2>
     <p class="theme-intro">The daily work of a county GIS office: parcels, addressing, assessment data, floodplain exposure and keeping public records clean.</p>
     <div class="proj-grid">
@@ -413,6 +413,13 @@
         <p>Click any city property to list and download every parcel within 300 feet of its boundary. A typical hearing needs 37 notices, and drawing a circle around the property's center instead would miss 27% of them.</p>
         <div class="proj-tags"><span>Shapely</span><span>Spatial index</span><span>CSV export</span><span>Leaflet</span></div>
         <span class="proj-link">Open the tool →</span>
+      </a>
+      <a class="proj-card" href="projects/parcel-etl-duckdb/index.html">
+        <div class="proj-kind">Data engineering · Spatial SQL · Quality control</div>
+        <h3>A parcel ETL in spatial SQL: two Wyoming counties into one GeoParquet dataset</h3>
+        <p>Two counties' parcel services pulled into one schema with DuckDB, checked with SQL quality rules and written to GeoParquet. Rewriting one spatial join took it from 136 seconds to 0.4, with the same 365,472 pairs as the Python version.</p>
+        <div class="proj-tags"><span>DuckDB</span><span>SQL</span><span>GeoParquet</span><span>ETL</span></div>
+        <span class="proj-link">See the results →</span>
       </a>
     </div>
   </div>

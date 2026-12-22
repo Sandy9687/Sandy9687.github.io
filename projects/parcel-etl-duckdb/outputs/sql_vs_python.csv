@@ -1,0 +1,2 @@
+task,duckdb_naive_s,duckdb_bbox_s,geopandas_s,pairs_duckdb,pairs_geopandas,mismatched_pairs
+"300 ft notice pairs, City of Sheridan",136.058,0.369,1.612,365472,365472,0

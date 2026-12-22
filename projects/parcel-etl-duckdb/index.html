@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A parcel ETL in spatial SQL: two Wyoming counties into one GeoParquet dataset | Sandip Pantha</title>
+<meta name="description" content="Sheridan and Laramie County parcel layers pulled into one standard schema with DuckDB spatial SQL, checked with SQL quality rules, written to GeoParquet, and tested against the Python analysis they replace.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  pre.sql{background:#f6f8fa;border:1px solid #e1e4e8;border-radius:6px;padding:12px 14px;font-size:12.5px;line-height:1.5;overflow-x:auto;margin:8px 0 0;white-space:pre}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>A parcel ETL in spatial SQL: two Wyoming counties into one GeoParquet dataset</h1>
+    <div class="subhero-meta"><span>Data engineering · Spatial SQL · Quality control</span><span>DuckDB · GeoParquet · Python</span><span>Sheridan and Laramie County parcel services</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">Every county publishes its parcels with its own field names and codes. Combining them is an ETL job: extract, transform, load. This pipeline pulls the Sheridan County and Laramie County parcel services into one standard table with DuckDB, a spatial SQL engine that runs inside Python with no database server. It runs seven quality checks in SQL, writes GeoParquet, and checks that a spatial SQL query gives exactly the same answer as the Python analysis it would replace.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b>35,875</b><span>parcels from two county services in one schema</span></div>
+      <div class="stat"><b>0</b><span>pairs differ between the SQL and Python versions of a 365,472-pair proximity query</span></div>
+      <div class="stat"><b>370×</b><span>faster once the SQL join filters on bounding boxes first (136 s to 0.4 s)</span></div>
+      <div class="stat"><b>4×</b><span>smaller as GeoParquet than GeoJSON (3.8 to 4.4 times), and 18 to 24 times faster to read</span></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label">Quality checks, run in SQL on every load</p>
+      <div style="overflow-x:auto"><table id="qa-tbl" class="data-table" style="width:100%"></table></div>
+      <p class="note">Shares are of each county's parcels. Invalid shapes are repaired with ST_MakeValid and counted before repair. An overlap is a pair of parcels sharing more than 100 m². The Laramie County layer is the county planning office's layer, which covers the unincorporated county.</p>
+<pre class="sql">SELECT county,
+  count(*) FILTER (WHERE NOT was_valid) AS invalid_geometry,
+  count(*) FILTER (WHERE pin IN (SELECT pin FROM parcels p2 WHERE p2.county = p.county AND pin &lt;&gt; ''
+                                 GROUP BY pin HAVING count(*) &gt; 1)) AS duplicate_pin_features,
+  count(*) FILTER (WHERE deeded_acres &gt; 0
+                     AND abs(mapped_acres - deeded_acres) &gt; greatest(1, 0.1 * deeded_acres)) AS acreage_mismatch,
+  count(*) FILTER (WHERE site_address IS NULL) AS missing_address
+FROM parcels p GROUP BY county;</pre>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label">Same answer, two engines: every parcel within 300 feet of each City of Sheridan parcel</p>
+      <div style="overflow-x:auto"><table id="bench-tbl" class="data-table" style="width:100%"></table></div>
+      <p class="note">DuckDB 1.5 GB memory limit, 4 threads, on a laptop. The SQL and Python pair lists were compared as sets: no pair appears in only one. This is the same query as the <a href="../sheridan-notice-tool/" style="color:var(--teal);">rezoning notice tool</a>.</p>
+<pre class="sql">-- plain version: DuckDB plans this as a nested loop over every pair of parcels
+SELECT a.id, b.id FROM sh a JOIN sh b ON ST_DWithin(a.g, b.g, 91.44) AND a.id &lt;&gt; b.id WHERE a.in_city;
+
+-- bounding boxes first: four inequalities let DuckDB use its fast inequality join,
+-- and the exact distance test runs only on the pairs whose boxes are close
+SELECT a.id, b.id FROM sh a JOIN sh b
+  ON a.x0 - 91.44 &lt;= b.x1 AND b.x0 &lt;= a.x1 + 91.44
+ AND a.y0 - 91.44 &lt;= b.y1 AND b.y0 &lt;= a.y1 + 91.44 AND a.id &lt;&gt; b.id
+WHERE a.in_city AND ST_DWithin(a.g, b.g, 91.44);</pre>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label">Load: GeoJSON against GeoParquet for the same standardized parcels</p>
+      <div style="overflow-x:auto"><table id="size-tbl" class="data-table" style="width:100%"></table></div>
+      <p class="note">Read times are GeoPandas reading each file into memory on the same machine. The GeoParquet files carry their coordinate system (EPSG 5070, Albers equal area), which the notebook checks on read-back.</p>
+    </div>
+
+    <div class="pair" style="margin-top:16px;">
+      <div class="dash-card"><p class="panel-label">Parcels by common class</p><div style="overflow-x:auto"><table id="class-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Sheridan's class comes from the assessor's property type, Laramie's from zoning, so the two are close but not identical. "Other" in Sheridan is the 817 parcels with no property type in the assessor data; on the map they are mostly the public land in the Bighorn Mountains.</p></div>
+      <div class="dash-card"><p class="panel-label">Parcels by Census incorporated place (spatial join in SQL)</p><div style="overflow-x:auto"><table id="place-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Each parcel's interior point (ST_PointOnSurface) is joined to 2023 TIGER places, read by DuckDB straight from the zip file.</p></div>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2400/1080;border-style:solid;"><img src="outputs/map_common_class.webp" alt="Two county maps of parcels by common class. Sheridan County is mostly agricultural, with residential and commercial parcels around the city of Sheridan and unclassified public land in the Bighorn Mountains to the west. Laramie County's unincorporated layer is almost all agricultural, with a blank area where the city of Cheyenne is not included."></div>
+      <div class="map-slot" style="aspect-ratio:2000/920;border-style:solid;"><img src="outputs/fig_geoparquet.webp" alt="Bar charts. File size: Sheridan 16.1 MB as GeoJSON and 3.6 MB as GeoParquet; Laramie 35.1 and 9.3 MB. Read time into GeoPandas: Sheridan 0.60 and 0.03 seconds; Laramie 1.33 and 0.06 seconds."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>The two counties' data have different problems.</b> Sheridan County has 267 features that share a parcel number with another feature and 227 overlapping pairs, so most of its issues are in how parcels are drawn and numbered. Laramie County has no duplicate parcel numbers and only 17 overlaps, but 1,026 parcels (6%) whose mapped area is off the deeded acres by more than 10%, and 29% of its parcels have no site address, which is common for rural land.</p>
+      <p style="margin:0 0 10px;"><b>The way a spatial join is written matters more than the engine.</b> Written the obvious way, the 300-foot query took 136 seconds in DuckDB, because the planner tested every pair of parcels. Filtering on bounding boxes first, the same idea a spatial index uses, brought it to 0.4 seconds, faster than GeoPandas (1.6 s), with an identical list of 365,472 pairs.</p>
+      <p style="margin:0 0 10px;"><b>One huge shape can stall a whole check.</b> One Laramie County parcel has 233,738 vertices. Testing it whole against thousands of neighbors took over an hour in both DuckDB and Shapely. Cutting the few shapes over 5,000 vertices into small pieces once, as PostGIS does with ST_Subdivide, gave the same overlap areas in 15 seconds.</p>
+      <p style="margin:0;"><b>Check what a layer covers before using it.</b> The Laramie County service's jurisdiction field says COUNTY for all but 2 of its 16,682 parcels, and only 17 parcel interiors fall inside an incorporated place. It is the unincorporated county, not the whole county, and the pipeline reports that rather than assuming it.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0;">A Jupyter notebook (<a href="https://github.com/Sandy9687/parcel-etl-duckdb/blob/main/parcel_etl.ipynb" style="color:var(--teal);">parcel_etl.ipynb</a>), split into explained sections, pages through both ArcGIS feature services, naming the fields it requests so owner names and mailing addresses are never downloaded. DuckDB reads the GeoJSON, and one SQL statement (<a href="outputs/transform.sql" style="color:var(--teal);">transform.sql</a>) renames fields, maps each county's codes to a common class, repairs invalid shapes and reprojects to EPSG 5070. The quality checks (<a href="outputs/quality_checks.sql" style="color:var(--teal);">quality_checks.sql</a>) run as one query. The result is written to GeoParquet and read back with GeoPandas to prove the files are standard. The same SQL would run in PostGIS with small changes.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/parcel-etl-duckdb/blob/main/parcel_etl.ipynb">parcel_etl.ipynb</a>
+      <a href="outputs/transform.sql">transform.sql</a>
+      <a href="outputs/quality_checks.sql">quality_checks.sql</a>
+      <a href="outputs/quality_checks.csv">Quality checks (CSV)</a>
+      <a href="outputs/sql_vs_python.csv">SQL against Python (CSV)</a>
+      <a href="https://github.com/Sandy9687/parcel-etl-duckdb">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
