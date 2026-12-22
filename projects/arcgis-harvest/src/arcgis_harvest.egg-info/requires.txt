@@ -1,8 +1,0 @@
-requests
-pandas
-geopandas
-shapely
-pyarrow
-
-[test]
-pytest
