@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How many plots does a forest carbon cruise need? Lidar strata on a Delta bottomland forest | Sandip Pantha</title>
+<meta name="description" content="USGS 3DEP lidar splits a 2,200-acre bottomland hardwood block into canopy-height strata, and a 2,000-cruise simulation tests how many field plots meet a carbon registry's ±10% at 90% confidence target with and without them.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lidar canopy strata and plot counts for a forest carbon cruise">
+<meta property="og:description" content="87 million lidar returns, 212 Delta FIA plots and 2,000 simulated cruises: how many plots a carbon inventory needs, and how much lidar strata save.">
+<meta property="og:url" content="https://sandy9687.github.io/projects/lidar-cruise-design/">
+<meta property="og:image" content="https://sandy9687.github.io/projects/lidar-cruise-design/figures/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>How many plots does a forest carbon cruise need? Lidar canopy strata on a Delta bottomland forest</h1>
+    <div class="subhero-meta"><span>Forest carbon · Biometrics · Lidar · Sampling design</span><span>Python · laspy · DuckDB SQL · Monte Carlo · Leaflet</span><span>USGS 3DEP lidar 2023-24, FIA 2021 to 2025</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 14px;">A forest carbon project measures its carbon stock with field plots. Registries such as ACR want the estimate within ±10% of the mean at 90% confidence, or they deduct credits. Plots are the biggest cost of a carbon inventory, so the first question is <b>how many plots, and where?</b> Airborne lidar measures the height of the whole canopy, and height is closely tied to carbon. This project reads public USGS lidar for a 3 × 3 km block of bottomland hardwood forest inside the Dale Bumpers White River National Wildlife Refuge, splits it into canopy-height strata, and works out how many plots a cruise needs with and without them.</p>
+    <p class="note" style="max-width:820px;margin:0 0 22px;">A design study, not a carbon estimate for the refuge. FIA's public plot coordinates are deliberately offset, so plots cannot be matched to lidar pixels. The height-carbon link comes from FIA plots across the Delta, and each 30 m cell's carbon is simulated from that link, including its scatter.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b id="s-pts"></b><span id="s-pts-t"></span></div>
+      <div class="stat"><b id="s-fit"></b><span id="s-fit-t"></span></div>
+      <div class="stat"><b id="s-plots"></b><span id="s-plots-t"></span></div>
+      <div class="stat"><b id="s-check"></b><span id="s-check-t"></span></div>
+    </div>
+
+    <div class="dash-controls no-print" style="margin-top:14px;">
+      <label>Base map</label>
+      <div class="seg" id="bsel"><button data-k="img" class="on">Aerial imagery</button><button data-k="topo">Topographic</button></div>
+      <label class="chk" style="text-transform:none;letter-spacing:0;font-family:var(--font-body);font-size:14px;color:var(--text);"><input type="checkbox" id="ovl" checked style="min-width:0;width:auto;padding:0;"> Lidar canopy height</label>
+    </div>
+    <div class="dash-grid">
+      <div class="dash-card"><p class="panel-label">Lidar canopy and a 78-plot stratified cruise</p><div id="map"></div>
+        <div class="legend" id="legend"></div>
+        <p class="note">Canopy height model at 1 m from first returns above the USGS 1 m ground model. Each dot is one plot of the example 4-stratum layout. Click a dot for its stratum and height. Base maps from the USGS National Map.</p></div>
+      <div class="dash-card"><p class="panel-label">Plots needed for ±10% at 90% confidence</p>
+        <div style="overflow-x:auto"><table id="design-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Neyman allocation within strata. The range is over 20 reruns of the carbon simulation with different random seeds.</p>
+        <p class="panel-label" style="margin-top:22px;">Height strata (4-stratum design)</p>
+        <div style="overflow-x:auto"><table id="strata-tbl" class="data-table" style="width:100%"></table></div></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:20px;"><p class="panel-label">Does the plot count deliver? 2,000 simulated cruises per design</p>
+      <div style="overflow-x:auto"><table id="check-tbl" class="data-table" style="width:100%"></table></div>
+      <p class="note">"Truly within ±10%": share of cruises whose estimate landed within 10% of the block's true mean. "Reports ±10%": share whose own 90% confidence interval, computed from its own plots, came out at ±10% or tighter, which is what a verifier sees.</p></div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2177/820;border-style:solid;grid-column:1/-1;"><img src="figures/fig_height_carbon_plots.webp" alt="Left: scatter of 212 Delta FIA plots, live-tree carbon rising from near zero at 7 m top height to 60 to 100 tonnes per acre at 30 to 37 m, with a fitted power curve and a wide shaded band. Right: bars of plots needed, 104 for simple random, 81, 78 and 76 for 3, 4 and 5 lidar strata."></div>
+      <div class="map-slot" style="aspect-ratio:1716/1404;border-style:solid;grid-column:1/-1;max-width:820px;justify-self:center;width:100%;"><img src="figures/map_chm_plots.webp" alt="Lidar canopy height map of the 3 by 3 km block, mostly dark green 26 to 32 m canopy, crossed by pale curving bands of old channels and lakes, with 78 plot dots in four colors spread across it."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;" id="t1"></p>
+      <p style="margin:0 0 10px;" id="t2"></p>
+      <p style="margin:0;" id="t3"></p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0 0 10px;">A Jupyter notebook (<a href="https://github.com/Sandy9687/lidar-cruise-design/blob/main/cruise_design.ipynb" style="color:var(--teal);">cruise_design.ipynb</a>), split into explained sections, finds the block's USGS 3DEP work unit (AR_Eastern_9_D23, Quality Level 1, flown leaf-off from December 2023 to February 2024). It reads the point cloud from the USGS public lidar bucket in Entwine Point Tile format, walking the octree to fetch only the 4,415 tiles that touch the block (<a href="https://github.com/Sandy9687/lidar-cruise-design/blob/main/ept_reader.py" style="color:var(--teal);">ept_reader.py</a>). First returns, minus noise and water, become heights above the USGS 1 m ground model. As a check, the survey's own ground-classified points sit within a millimetre of that model on average. Each 30 m cell, about the size of a cruise plot, gets the 95th percentile height and canopy cover.</p>
+      <p style="margin:0 0 10px;">On 212 single-condition Delta FIA plots, carbon was fitted against the top height of the 40 tallest trees per acre (ln C = a + b ln H). Each forest cell then gets carbon from that curve at its lidar height, times a random draw from the curve's own scatter. Strata boundaries come from the cumulative √f rule (Dalenius and Hodges). Plot counts use the standard formulas: n = (t·CV/E)² for simple random sampling, and Neyman allocation for strata. Each design was then run 2,000 times by drawing plots from the simulated block, and the whole simulation was repeated with 20 random seeds.</p>
+      <p style="margin:0;"><b>Limits.</b> The scatter around the height curve comes from FIA plots across the whole Delta. A single property is usually more uniform, so a real cruise there would likely need fewer plots. The curve uses FIA's top height while the lidar gives a 95th percentile of returns; both describe the dominant canopy but are not the same number. Lidar can also do more than set strata (model-assisted estimators use it for every cell), which would cut plot counts further.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code and data</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/lidar-cruise-design/blob/main/cruise_design.ipynb">cruise_design.ipynb</a>
+      <a href="https://github.com/Sandy9687/lidar-cruise-design/blob/main/ept_reader.py">ept_reader.py</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/example_plot_layout.csv">Example plot layout (CSV)</a>
+      <a href="outputs/fia_plots_height_carbon.csv">FIA height and carbon (CSV)</a>
+      <a href="outputs/design_check.csv">Simulation check (CSV)</a>
+      <a href="https://github.com/Sandy9687/lidar-cruise-design">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

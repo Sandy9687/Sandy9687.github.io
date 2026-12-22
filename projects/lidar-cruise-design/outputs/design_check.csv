@@ -1,0 +1,6 @@
+design,plots,within_10pct,own_ci_within_10pct
+Simple random,104,0.9115,0.5875
+3 lidar strata,81,0.9075,0.5705
+4 lidar strata,78,0.9075,0.5985
+5 lidar strata,76,0.907,0.59
+"Simple random, half the plots",52,0.765,0.005
