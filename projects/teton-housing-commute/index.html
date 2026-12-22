@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Housing cost burden in Teton County and the commute into Jackson | Sandip Pantha</title>
+<meta name="description" content="ACS housing cost burden around Jackson, Wyoming, and LEHD LODES commute flows from 2002 to 2023: how many of the jobs in Teton County and the town of Jackson are filled by people who live elsewhere, and where they come from.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Housing cost burden in Teton County and the commute into Jackson</h1>
+    <div class="subhero-meta"><span>Housing · Commuting flows</span><span>Python · Census API · GeoPandas · Leaflet</span><span>ACS · LEHD LODES</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">Teton County, Wyoming, has the most expensive housing in the state and some of the most expensive in the country. This project measures who pays too much for housing there and in the neighboring counties, and then follows the workers: of the jobs in Teton County and in the town of Jackson, how many are filled by people who live somewhere else, where they live, and how that has changed since 2002.</p>
+
+    <div class="dash-controls no-print">
+      <label>Show</label>
+      <div class="seg" id="mode"><button data-k="all">All households</button><button data-k="rent">Renters</button><button data-k="own">Owners</button><button data-k="value">Home value</button></div>
+      <label class="chk"><input type="checkbox" id="show-fl" style="min-width:0" checked> Commuter homes</label>
+    </div>
+
+    <div class="stat-row" style="margin-top:14px;">
+      <div class="stat"><b>12×</b><span>Teton County's median home value ($1.37 million) over its median household income, against about 4× in Wyoming and the nation</span></div>
+      <div class="stat"><b>9,586</b><span>of the 13,044 jobs in the town of Jackson (73%) are held by people who live outside the town</span></div>
+      <div class="stat"><b>53%</b><span>of all jobs in Teton County are held by people who live outside the county, up from 49% in 2002</span></div>
+      <div class="stat"><b>72%</b><span>of people who work in Jackson drive to work alone; 10% carpool and 2.5% ride a bus</span></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label" id="layer-title"></p><div id="map"></div>
+      <div class="legend" id="legend"></div>
+      <p class="note">Tracts in Teton, Lincoln and Sublette counties (Wyoming) and Teton, Bonneville and Madison counties (Idaho), ACS 2019-2023. Orange circles are the home tracts (or, for other states, home counties) of people with jobs in Teton County, Wyoming, in 2023, sized by jobs; lines run to the job-weighted center of the county for homes within 250 km with at least 20 jobs. Hover for details.</p>
+    </div>
+
+    <div class="pair" style="margin-top:16px;">
+      <div class="dash-card"><p class="panel-label">Cost burden and prices, 2019-2023 (click a column to sort)</p>
+        <div class="table-scroll" style="max-height:440px;"><table id="place-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Share of households paying 30% or more of income for housing. "Value / income": median home value over median household income.</p></div>
+      <div class="dash-card"><p class="panel-label">Where Jackson's in-commuters live, 2023</p>
+        <div class="table-scroll" style="max-height:440px;"><table id="home-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Jobs inside the town of Jackson held by people who live outside the town, by home town (census place). "Outside a town": rural homes in that county.</p></div>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2000/960;border-style:solid;grid-column:1/-1;"><img src="outputs/fig_jackson_jobs.webp" alt="Stacked area chart of jobs in the town of Jackson by where the worker lives, 2002 to 2023. In 2023, 3,458 of 13,044 jobs are held by town residents, 3,038 by people elsewhere in Teton County, 1,583 from Teton County, Idaho, 960 from Lincoln County and 4,005 from farther away."></div>
+      <div class="map-slot" style="aspect-ratio:2000/960;border-style:solid;"><img src="outputs/fig_jobs_by_home.webp" alt="Stacked area chart of jobs in Teton County, Wyoming, by where the worker lives, 2002 to 2023, growing from 13,792 to 21,694. Jobs held by residents of Teton County, Idaho, grew from 842 to 2,958."></div>
+      <div class="map-slot" style="aspect-ratio:2000/960;border-style:solid;"><img src="outputs/fig_burden_places.webp" alt="Bar chart of the share of renter and owner households paying 30% or more of income for housing. Teton County, Wyoming: renters 33%, owners 28%, the highest owner share of all places shown. United States: renters 50%, owners 22%."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>Prices have left incomes behind.</b> Teton County's median home value of $1.37 million is 12 times its median household income, three times the ratio for Wyoming or the nation. Between the 2009-2013 and 2019-2023 surveys, median home values there rose 108% while household incomes rose 66%; across the line in Teton County, Idaho, values rose 168%. Owners in Teton County, Wyoming, are the most cost-burdened of any place compared: 28% pay 30% or more of income for housing, against 20% statewide. About 30% of all households are cost-burdened.</p>
+      <p style="margin:0 0 10px;"><b>Renters look better off than they are.</b> Only a third of the county's renters are cost-burdened, fewer than in Wyoming (44%) or the nation (50%). That is not a sign of cheap rent (the median, $1,758, is the highest in the region); it fits with many lower-income workers not renting in the county at all. The survey counts households where they live, so the people priced out appear in Idaho and Lincoln County, where 49% and 31% of renters are burdened.</p>
+      <p style="margin:0 0 10px;"><b>Three of every four jobs in Jackson are filled from outside the town.</b> In 2023 the town of Jackson had 13,044 jobs. 9,586 were held by people who live outside the town limits: 3,038 elsewhere in Teton County (South Park, Wilson, Moose Wilson Road, Rafter J, Hoback), 1,583 in Teton County, Idaho (Victor 418, Driggs 197 and the farms around them), 960 in Lincoln County (Star Valley) and 4,005 farther away. The first three groups, about 5,600 workers, live within a daily drive over Teton Pass, down US 89 or out WY 22. Of everyone who works in Jackson, 82% get there by car (72% alone, 10% carpooling), 2.5% by bus, 8% walk or bike and 6% work from home. If the in-commuters travel the same way, that is roughly 4,600 workers coming into town by car; the two sources cannot be joined exactly, so this is an estimate.</p>
+      <p style="margin:0 0 10px;"><b>The county's commuter share keeps rising.</b> Across all of Teton County, 53% of the 21,694 jobs in 2023 were held by people living outside the county, up from 49% in 2002. Jobs held by residents of Teton County, Idaho, more than tripled, from 842 to 2,958. Half of the out-of-county jobs belong to people living within 100 km; the rest have home addresses far away, which for seasonal workers is often a permanent address, not a daily commute.</p>
+      <p style="margin:0;"><b>Not only low-wage workers commute.</b> In 2023, 51% of jobs paying $1,250 a month or less were held by out-of-county residents, and 54% of those paying more than $3,333. LODES earnings bands are fixed dollar amounts that have not moved with inflation since 2002, so more jobs fall in the top band each year; even so, the commuter share is about the same at every wage level.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0 0 10px;">A Jupyter notebook (<a href="https://github.com/Sandy9687/teton-housing-commute/blob/main/teton_housing_commute.ipynb" style="color:var(--teal);">teton_housing_commute.ipynb</a>), split into explained sections, pulls ACS five-year tables from the Census API for counties, states and tracts (gross rent and owner costs as a share of income, home value, rent, income) and computes the share of households paying 30% or more. It then reads every Wyoming LODES origin-destination file from 2002 to 2023, including the auxiliary files for workers who live in other states, keeps the jobs located in Teton County, and groups them by the worker's home county, tract and town. Jobs inside the town of Jackson are picked out with the LODES block-to-place crosswalk, and home towns in Wyoming and Idaho are named with the same crosswalks. Travel mode comes from ACS table B08406, which counts people by where they work.</p>
+      <p style="margin:0;"><b>Reading it carefully.</b> ACS values are survey estimates; tract figures have wide margins, and the top home-value category is "$2,000,000 or more". LODES counts jobs covered by unemployment insurance (not the self-employed) and counts jobs, not people. Its yearly series has jumps that are not real moves, such as the drop in out-of-county workers in 2009 and 2010 and the drop in Jackson residents in 2011, so the page compares the start and end of the record rather than single years.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/teton-housing-commute/blob/main/teton_housing_commute.ipynb">teton_housing_commute.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/burden_by_place.csv">Burden by place (CSV)</a>
+      <a href="outputs/jackson_jobs_by_home.csv">Jackson jobs by home (CSV)</a>
+      <a href="outputs/commute_flows_2023.csv">Commute flows (CSV)</a>
+      <a href="https://github.com/Sandy9687/teton-housing-commute">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
