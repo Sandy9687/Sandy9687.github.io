@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Idle and orphaned oil and gas wells in Wyoming | Sandip Pantha</title>
+<meta name="description" content="Every shut-in, temporarily abandoned and dormant oil and gas well in Wyoming from the WOGCC well file, how long each has been idle, who operates them, and the documented orphans the state now carries.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Idle and orphaned oil and gas wells in Wyoming</h1>
+    <div class="subhero-meta"><span>Interactive map</span><span>Python · pandas · Leaflet</span><span>WOGCC well file · USGS orphaned well database · Census</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">A well that stops producing is supposed to be plugged, but operators can leave it shut-in or "temporarily abandoned" for years. If the operator goes under, the unplugged well becomes an orphan and the state pays to plug it. This map shows every idle well in the Wyoming Oil and Gas Conservation Commission (WOGCC) well file of August 2025, how long each has been idle, and the wells WOGCC already carries as orphans.</p>
+
+    <div class="dash-controls no-print">
+      <label>Idle wells</label>
+      <div class="seg" id="kind"><button data-k="all">All</button><button data-k="cbm">Coal-bed methane</button><button data-k="other">Other oil and gas</button></div>
+      <label class="chk"><input type="checkbox" id="show-orph" style="min-width:0" checked> Orphans</label>
+      <label class="chk"><input type="checkbox" id="show-ni" style="min-width:0"> Abandonment notices</label>
+    </div>
+
+    <div class="stat-row" style="margin-top:14px;">
+      <div class="stat"><b>4,995</b><span>idle wells with an operator, 11% of Wyoming wells not yet plugged</span></div>
+      <div class="stat"><b>73%</b><span>of them idle 5 years or more since their status was reported (median 9.5 years)</span></div>
+      <div class="stat"><b>372</b><span>documented orphans still unplugged; 681 more already plugged by the state</span></div>
+      <div class="stat"><b>8,323</b><span>people live within 1 km of an idle well; 5,101 within 1 km of an orphan</span></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label">Idle wells by years since their status was reported <span class="count" id="count"></span></p><div id="map"></div>
+      <div class="legend"><span><i class="dot" style="background:#d3e3f7"></i>under 2 years</span><span><i class="dot" style="background:#9cc3ee"></i>2 to 5</span><span><i class="dot" style="background:#257de0"></i>5 to 10</span><span><i class="dot" style="background:#174f91"></i>10 or more</span><span><i class="dot" style="background:#f47230"></i>Orphaned well (unplugged)</span><span><i class="dot" style="background:#fff;border:2px solid #5b6470"></i>Notice of intent to abandon</span></div>
+      <p class="note">Idle means shut-in, temporarily abandoned or dormant in the WOGCC well file, unless a monthly production report from the past year shows the well producing or injecting. Zoom in to separate wells; hover for the operator and field.</p>
+    </div>
+
+    <div class="pair">
+      <div class="dash-card"><p class="panel-label">Counties (click a column to sort)</p>
+        <div class="table-scroll" style="max-height:420px;"><table id="cty-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">"Share of wells" is idle wells over all wells not yet plugged, orphans included.</p></div>
+      <div class="dash-card"><p class="panel-label">The 25 operators with the most idle wells</p>
+        <div class="table-scroll" style="max-height:420px;"><table id="op-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Operator of record in the August 2025 file. Idle is a reported status, not a finding of a violation.</p></div>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2000/880;border-style:solid;"><img src="outputs/fig_idle_years.webp" alt="Stacked bar chart of idle wells by years since their status was reported: 692 under 2 years, 598 from 2 to 5, 1,311 from 5 to 10, 1,598 from 10 to 20 and 741 over 20. Coal-bed methane wells are 717 of the 10 to 20 year group."></div>
+      <div class="map-slot" style="aspect-ratio:1700/1080;border-style:solid;"><img src="outputs/fig_idle_county.webp" alt="Bar chart of idle wells by county. Campbell has 1,493 (19% of its wells), Natrona 629, Johnson 571, Sheridan 451 (47%), Fremont 277, Park 262."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>One in nine unplugged wells is idle, and most have been for years.</b> Of about 44,700 Wyoming wells that are not plugged, 4,995 are shut-in (3,953), temporarily abandoned (931) or dormant (111). Their status was last reported a median of 9.5 years ago; 3,650 (73%) have been idle five years or more and 2,339 ten years or more. Another 811 wells are listed as idle in the well file but reported pumping, flowing or injecting on a monthly report in the past year, so they are counted as active here: the well-file status lags behind.</p>
+      <p style="margin:0 0 10px;"><b>The coal-bed methane bust is still in the ground.</b> 73% of idle wells are in the Powder River Basin, and 1,652 are coal-bed methane wells; 91% of those were drilled in the gas boom of 1997 to 2010 (median 2006). They are 44% of the wells idle 5 to 20 years. Nearly half the unplugged wells in Sheridan County (47%) are idle, and 19% in Campbell County, which has the most, 1,493. Washakie (43%) and Natrona (19%) have high shares of idle conventional oil wells.</p>
+      <p style="margin:0 0 10px;"><b>A few operators hold most of them.</b> 344 operators have at least one idle well, but the ten largest hold 63%. The largest single holding is 1,143 idle wells, 34% of one operator's wells, with the biggest share (461) in the Salt Creek oil field near Midwest. Another operator has 624 idle wells, nearly all coal-bed wells idle five years or more. 62% of idle wells are on federal land types, where the Bureau of Land Management also regulates them.</p>
+      <p style="margin:0;"><b>The orphan backlog is smaller, and the state has been plugging it.</b> WOGCC carries 1,053 wells as orphans. It has plugged and reported 681 of them, 645 coal-bed wells, mostly from 2017 to 2021, and 372 remain unplugged: 130 in Campbell County, 130 oil wells in one cluster in Crook County between Moorcroft and Sundance, half of them drilled before 1983, and 46 in Sheridan. About 5,100 people live within 1 km of an unplugged orphan, nearly 3,000 of them on the edge of Gillette. Douglas (1,896 residents) and Greybull (1,136) have the most people within 1 km of an idle well.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0 0 10px;">A Jupyter notebook (<a href="https://github.com/Sandy9687/wyoming-orphan-wells/blob/main/orphan_wells.ipynb" style="color:var(--teal);">orphan_wells.ipynb</a>), split into explained sections, reads the WOGCC well file of 7 August 2025 (59,996 wells after expired, withdrawn and denied permits are removed) from a public ArcGIS Online copy, and the USGS Documented Orphaned Well Database. It groups wells by WOGCC's status and well-class codes, moves a shut-in, temporarily abandoned or dormant well to active when its monthly production report (Form 2) from the past 12 months shows it producing or injecting, measures the time since each idle well's status was reported, and counts residents of 2020 census blocks within 1 km.</p>
+      <p style="margin:0;"><b>Checking a republished file.</b> The well file is a third-party copy (the WOGCC Data Explorer did not respond from this machine), so it is checked twice. All 372 of the USGS's Wyoming orphans that WOGCC still lists are in it, with orphan well classes and locations matching within 100 m, and the 681 plugged orphans are absent from the USGS list as they should be. Against the 2022 WOGCC snapshot on the Wyoming Geospatial Hub, 99.2% of the 52,436 shared wells have the same location. "Years idle" counts from the last status report, which can differ from the true idle time.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/wyoming-orphan-wells/blob/main/orphan_wells.ipynb">orphan_wells.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/idle_wells_by_county.csv">Counties (CSV)</a>
+      <a href="outputs/idle_wells_by_operator.csv">Operators (CSV)</a>
+      <a href="https://github.com/Sandy9687/wyoming-orphan-wells">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
