@@ -1,172 +1,61 @@
 ru_sea,next_country_name,trips,tankers
-Arctic,Algeria,4,4
-Arctic,Belgium,32,8
-Arctic,Brazil,2,2
-Arctic,Brunei,1,1
-Arctic,Cabo Verde,2,2
-Arctic,China,95,51
-Arctic,Croatia,5,5
-Arctic,Cyprus,1,1
-Arctic,Egypt,2,2
-Arctic,France,14,5
-Arctic,Ghana,2,1
-Arctic,Greece,2,2
-Arctic,India,65,39
-Arctic,Indonesia,1,1
-Arctic,Italy,1,1
-Arctic,Latvia,1,1
-Arctic,Libya,1,1
-Arctic,Malaysia,5,5
-Arctic,Malta,10,7
-Arctic,Mauritius,2,2
-Arctic,Morocco,1,1
-Arctic,Myanmar,1,1
-Arctic,Netherlands,13,10
-Arctic,Norway,1,1
-Arctic,Oman,2,2
-Arctic,Saudi Arabia,8,7
-Arctic,Senegal,2,2
-Arctic,Singapore,1,1
-Arctic,South Korea,6,5
-Arctic,Spain,23,4
-Arctic,Sudan,1,1
-Arctic,Taiwan,1,1
-Arctic,Togo,1,1
-Arctic,Tunisia,1,1
-Arctic,Turkey,11,11
-Arctic,United Arab Emirates,5,1
-Arctic,Venezuela,1,1
-Baltic,Algeria,11,11
-Baltic,Argentina,1,1
-Baltic,Bahamas,2,2
-Baltic,Belgium,41,20
-Baltic,Brazil,144,65
-Baltic,Cabo Verde,8,8
-Baltic,Cameroon,1,1
-Baltic,Chile,1,1
-Baltic,China,140,105
-Baltic,Croatia,2,2
-Baltic,Cuba,7,7
-Baltic,Cyprus,1,1
-Baltic,Dem. Rep. Congo,1,1
-Baltic,Denmark,86,61
-Baltic,Djibouti,5,5
-Baltic,ESH,3,2
-Baltic,Egypt,37,35
-Baltic,Estonia,66,51
-Baltic,Finland,5,5
-Baltic,France,14,9
-Baltic,GIB,15,15
+Arctic,Belgium,3,3
+Arctic,China,25,20
+Arctic,France,1,1
+Arctic,India,8,8
+Arctic,Saudi Arabia,2,2
+Arctic,South Korea,1,1
+Arctic,Spain,6,3
+Arctic,Turkey,5,5
+Baltic,Algeria,1,1
+Baltic,Brazil,23,18
+Baltic,China,25,21
+Baltic,Cuba,1,1
+Baltic,Denmark,1,1
+Baltic,ESH,1,1
+Baltic,Egypt,7,7
+Baltic,France,1,1
+Baltic,GIB,2,2
 Baltic,Gambia,1,1
-Baltic,Germany,15,11
-Baltic,Ghana,19,12
-Baltic,Greece,40,27
-Baltic,Guinea,7,3
-Baltic,India,1133,303
-Baltic,Indonesia,9,9
-Baltic,Italy,46,38
-Baltic,Jamaica,7,4
-Baltic,Latvia,19,10
-Baltic,Lebanon,1,1
-Baltic,Libya,9,8
-Baltic,Lithuania,2,2
-Baltic,Malaysia,62,54
-Baltic,Malta,112,92
-Baltic,Mauritius,1,1
-Baltic,Morocco,50,40
-Baltic,Netherlands,52,34
-Baltic,Nigeria,2,2
-Baltic,Oman,12,12
-Baltic,Pakistan,3,3
-Baltic,Panama,8,7
-Baltic,Poland,11,10
-Baltic,Romania,1,1
-Baltic,Saudi Arabia,75,65
-Baltic,Senegal,18,14
-Baltic,Singapore,44,40
-Baltic,South Korea,10,10
-Baltic,Spain,23,20
-Baltic,Sri Lanka,4,4
-Baltic,Sudan,11,11
-Baltic,Sweden,5,5
-Baltic,Taiwan,1,1
-Baltic,Togo,11,9
-Baltic,Tunisia,22,14
-Baltic,Turkey,308,178
-Baltic,United Arab Emirates,48,44
-Baltic,United Kingdom,6,5
-Baltic,United States of America,1,1
-Baltic,Venezuela,5,4
-Baltic,Vietnam,1,1
-Black Sea and Azov,Algeria,1,1
+Baltic,Germany,1,1
+Baltic,Guinea,2,1
+Baltic,India,208,127
+Baltic,Indonesia,3,3
+Baltic,Malaysia,6,6
+Baltic,Malta,3,3
+Baltic,Morocco,10,9
+Baltic,Panama,1,1
+Baltic,Saudi Arabia,3,3
+Baltic,Singapore,1,1
+Baltic,South Korea,2,2
+Baltic,Sri Lanka,1,1
+Baltic,Sudan,8,8
+Baltic,Togo,1,1
+Baltic,Turkey,28,27
+Baltic,United Arab Emirates,1,1
+Baltic,United Kingdom,1,1
 Black Sea and Azov,Benin,1,1
-Black Sea and Azov,Brazil,1,1
-Black Sea and Azov,Bulgaria,143,25
-Black Sea and Azov,China,17,16
-Black Sea and Azov,Congo,1,1
-Black Sea and Azov,Croatia,2,1
-Black Sea and Azov,Cuba,1,1
-Black Sea and Azov,Côte d'Ivoire,1,1
-Black Sea and Azov,Denmark,2,2
-Black Sea and Azov,Djibouti,4,4
-Black Sea and Azov,Egypt,51,24
-Black Sea and Azov,France,3,3
-Black Sea and Azov,GIB,1,1
-Black Sea and Azov,Georgia,213,37
-Black Sea and Azov,Greece,50,31
-Black Sea and Azov,India,101,70
-Black Sea and Azov,Indonesia,2,2
-Black Sea and Azov,Iran,5,5
-Black Sea and Azov,Israel,5,4
-Black Sea and Azov,Italy,17,12
-Black Sea and Azov,Lebanon,5,5
-Black Sea and Azov,Libya,11,6
-Black Sea and Azov,Lithuania,1,1
-Black Sea and Azov,Malaysia,24,22
-Black Sea and Azov,Malta,11,11
-Black Sea and Azov,Morocco,2,2
-Black Sea and Azov,Netherlands,3,3
-Black Sea and Azov,Oman,2,2
-Black Sea and Azov,Pakistan,1,1
-Black Sea and Azov,Panama,1,1
-Black Sea and Azov,Romania,45,21
-Black Sea and Azov,Saudi Arabia,14,14
-Black Sea and Azov,Senegal,3,3
-Black Sea and Azov,Singapore,8,7
-Black Sea and Azov,Slovenia,2,1
-Black Sea and Azov,Spain,6,6
-Black Sea and Azov,Sudan,6,3
-Black Sea and Azov,Togo,5,5
-Black Sea and Azov,Tunisia,24,16
-Black Sea and Azov,Turkey,1974,388
-Black Sea and Azov,Ukraine,6,6
-Black Sea and Azov,United Arab Emirates,17,16
-Black Sea and Azov,United Kingdom,1,1
-Caspian,Azerbaijan,16,10
-Caspian,Iran,113,18
-Caspian,Kazakhstan,1,1
-Caspian,Tunisia,1,1
-Caspian,Turkey,1,1
-Caspian,Turkmenistan,14,8
+Black Sea and Azov,Djibouti,1,1
+Black Sea and Azov,Egypt,6,5
+Black Sea and Azov,Georgia,6,2
+Black Sea and Azov,India,7,6
+Black Sea and Azov,Iran,4,4
+Black Sea and Azov,Lebanon,1,1
+Black Sea and Azov,Malaysia,1,1
+Black Sea and Azov,Tunisia,3,3
+Black Sea and Azov,Turkey,115,66
+Black Sea and Azov,Ukraine,4,4
+Caspian,Azerbaijan,4,4
+Caspian,Iran,31,13
+Caspian,Turkmenistan,1,1
 Caspian,Ukraine,1,1
 Other,Azerbaijan,1,1
-Other,Iran,7,5
-Other,Turkey,2,2
-Pacific,Benin,1,1
-Pacific,China,1920,249
-Pacific,Colombia,1,1
-Pacific,India,94,74
-Pacific,Indonesia,9,5
-Pacific,Iran,1,1
-Pacific,Japan,8,6
-Pacific,Malaysia,84,63
-Pacific,Nigeria,1,1
-Pacific,Oman,1,1
-Pacific,Panama,5,4
-Pacific,Saudi Arabia,4,4
-Pacific,Singapore,1,1
-Pacific,South Korea,465,112
-Pacific,Sri Lanka,1,1
-Pacific,Taiwan,35,10
-Pacific,Turkey,1,1
-Pacific,United Arab Emirates,10,8
+Other,Iran,6,5
+Other,Turkey,1,1
+Pacific,China,284,92
+Pacific,India,32,24
+Pacific,Japan,1,1
+Pacific,Malaysia,4,4
+Pacific,Saudi Arabia,1,1
+Pacific,South Korea,82,39
+Pacific,Taiwan,1,1
