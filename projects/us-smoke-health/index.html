@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wildfire smoke days and respiratory health across U.S. counties | Sandip Pantha</title>
+<meta name="description" content="Sixteen years of NOAA satellite smoke maps over every U.S. county, and a spatial regression of asthma and COPD on heavy-smoke days with a negative-control outcome.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Wildfire smoke days and respiratory health across U.S. counties</h1>
+    <div class="subhero-meta"><span>Spatial regression · Environmental health</span><span>Python · statsmodels · PySAL · Leaflet</span><span>NOAA HMS · CDC PLACES · ACS</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">Every day, NOAA analysts trace wildfire smoke plumes on satellite images. This project overlays 16 years of those daily maps (5,839 days, 2010 to 2025) on where people live in each of the 3,108 counties of the lower 48 states, counts the days each county sat under smoke, and asks whether counties with more heavy-smoke days have more adults with asthma or COPD. It also tests whether that answer holds up. (A companion project checks the same smoke maps against ground monitors in <a href="../wyoming-smoke-pm25/index.html" style="color:var(--teal);">Wyoming</a>.)</p>
+
+    <div class="dash-controls no-print">
+      <label>Show</label>
+      <div class="seg" id="mode"><button data-k="any">Smoke days</button><button data-k="heavy">Heavy smoke days</button><button data-k="change">Change</button><button data-k="asthma">Asthma</button></div>
+    </div>
+
+    <div class="stat-row" style="margin-top:14px;">
+      <div class="stat"><b>3×</b><span>more smoke days: the average American's county went from 26 a year (2010-2017) to 82 (2018-2025)</span></div>
+      <div class="stat"><b>17</b><span>medium or heavy smoke days a year in 2018-2025, up from 4.6, population-weighted</span></div>
+      <div class="stat"><b>71</b><span>smoke days a year in the average Wyoming county in 2018-2025, up from 34; 63 heavy days in 2021</span></div>
+      <div class="stat"><b>No</b><span>robust link between heavy smoke days and county asthma rates once regional patterns are modeled</span></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label" id="layer-title"></p><div id="map"></div>
+      <div class="legend" id="legend"></div>
+      <p class="note">A county has a smoke day when an HMS plume covers its 2020 center of population. "Medium or heavy" uses the analysts' density class. Hover a county for its numbers.</p>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2000/920;border-style:solid;"><img src="outputs/fig_smoke_years.webp" alt="Line chart of medium or heavy smoke days by year, 2010 to 2025. The U.S. population-weighted average rises from under 10 days a year before 2018 to peaks of 28 in 2021 and 40 in 2023. Wyoming counties average 63 days in 2021 and 34 in 2024."></div>
+      <div class="map-slot" style="aspect-ratio:2000/840;border-style:solid;"><img src="outputs/fig_coefficients.webp" alt="Coefficient chart. Asthma rises 0.36 percentage points per 10 more heavy smoke days across all counties and 0.41 within states. COPD is negative across counties and slightly positive within states. The tooth-loss negative control is strongly negative across counties and not significant within states."></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;"><p class="panel-label">Regression results: change in adult prevalence (percentage points) per 10 more medium or heavy smoke days a year</p>
+      <div class="table-scroll"><table id="reg-tbl" class="data-table" style="width:100%"></table></div>
+      <p class="note">2,912 counties with complete data. Controls: adult smoking, obesity, poverty. Least-squares models are population-weighted with robust (HC3) standard errors; the spatial error model is unweighted, with 8-nearest-neighbor weights.</p></div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>Smoke has become a national, yearly exposure.</b> The county of the average American was under smoke 26 days a year in 2010-2017 and 82 days a year in 2018-2025; days under medium or heavy smoke rose from 4.6 to 17. 3,098 of 3,108 counties show a significant upward trend. The heaviest recent exposure is not on the West Coast but in the northern plains and upper Midwest: North Dakota, Minnesota and South Dakota lead the states, under the plumes of the 2023 Canadian fires. Part of the rise may come from better satellite imagery after 2017 (the GOES-16 and -17 satellites), which lets analysts see thinner smoke, so the size of the increase is less certain than its direction.</p>
+      <p style="margin:0 0 10px;"><b>Wyoming ranks 13th.</b> The average Wyoming county went from 34 smoke days a year to 71, and from 10 medium-or-heavy days to 26. The northeast (Weston, Crook, Niobrara, Campbell) has the most, about 85 smoke days a year; the southwest the fewest. 2021 was the worst year, with 63 heavy-smoke days in the average county.</p>
+      <p style="margin:0 0 10px;"><b>A first look finds a link with asthma.</b> Comparing counties with similar smoking, obesity and poverty, each 10 more heavy-smoke days a year goes with 0.36 percentage points more adults with current asthma (average 10.2%), and 0.41 comparing counties within the same state. In the within-state model the negative control, tooth loss, which smoke should not affect, shows no association, which is what a real effect would look like.</p>
+      <p style="margin:0;"><b>It does not survive the spatial check.</b> The leftover differences between counties are strongly clustered (Moran's I of 0.79): neighbors resemble each other in ways the model does not explain. A spatial error model that accounts for that clustering puts the asthma association at +0.04 (p = 0.61), essentially zero. Smoke maps and the PLACES health estimates both vary in broad regional patterns, so counties cannot separate them. The honest conclusion is that county-level, model-based prevalence is not sharp enough to detect smoke's health effects; studies that find them typically use daily hospital visits or individual health records.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0;">A Jupyter notebook (<a href="https://github.com/Sandy9687/us-smoke-health/blob/main/smoke_health.ipynb" style="color:var(--teal);">smoke_health.ipynb</a>), split into explained sections, downloads every daily HMS smoke shapefile from 2010 to 2025, repairs invalid plume outlines, and tests each day's plumes against the 2020 population centers of all lower-48 counties with a spatial index, separately for any smoke and for medium or heavy smoke (14 damaged files and 5 missing days are reported, not filled). It computes Theil-Sen trends with Mann-Kendall tests, joins CDC PLACES 2025 age-adjusted prevalence and ACS poverty, fits population-weighted regressions with and without state fixed effects, checks residuals with Moran's I, and refits with a maximum-likelihood spatial error model (PySAL spreg). Tooth loss serves as a negative-control outcome throughout.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/us-smoke-health/blob/main/smoke_health.ipynb">smoke_health.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/county_smoke_days.csv">County smoke days (CSV)</a>
+      <a href="outputs/regression_results.csv">Regression results (CSV)</a>
+      <a href="https://github.com/Sandy9687/us-smoke-health">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
