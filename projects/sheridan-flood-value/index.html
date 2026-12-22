@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buildings and assessed value in Sheridan County's flood zones | Sandip Pantha</title>
+<meta name="description" content="Structures and assessor building values in Sheridan County, Wyoming's FEMA flood zones, counted where the buildings stand rather than by parcel, which changes the answer more than fivefold.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Buildings and assessed value in Sheridan County's flood zones</h1>
+    <div class="subhero-meta"><span>Hazard exposure · Parcel analysis · Web map</span><span>Python · GeoPandas · Leaflet</span><span>FEMA NFHL, Sheridan County Assessor, USA Structures</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">A county hazard mitigation plan has to say what is at risk from flooding. The quick way is to take every parcel that touches the FEMA floodplain and add up its building value. But a parcel can touch a creek at the back of the lot while the house stands well above it. This project places each of Sheridan County's 24,199 mapped structures in or out of the flood zones, splits each property's assessed building value among its structures, and compares the result with the parcel shortcuts.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b>931</b><span>structures in the 1% annual chance (100-year) floodplain, and 833 more in the 0.2% zone</span></div>
+      <div class="stat"><b>$106M</b><span>assessed building value in the 1% floodplain, 2% of the county's total</span></div>
+      <div class="stat"><b>5.4×</b><span>more ($572M) if every parcel touching the floodplain is counted whole</span></div>
+      <div class="stat"><b>$107M</b><span>of City of Sheridan building value sits in the 0.2% zone, against $7M in the 1% floodplain</span></div>
+    </div>
+
+    <div class="dash-controls no-print" style="margin-top:14px;flex-wrap:wrap;gap:10px;">
+      <label>Show structures in</label>
+      <div class="seg" id="show"><button data-k="both" class="on">Both zones</button><button data-k="100">1% floodplain</button><button data-k="500">0.2% zone</button></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:12px;">
+      <p class="panel-label">Flood zones and the structures in them (hover a dot)</p><div id="map"></div>
+      <div class="legend"><span><i class="dot" style="background:#3d86de;border-radius:2px"></i>1% annual chance floodplain</span><span><i class="dot" style="background:#c7ddf7;border-radius:2px"></i>0.2% annual chance zone</span><span><i class="dot" style="background:#f47230"></i>Structure in the 1% floodplain</span><span><i class="dot" style="background:#1f2328"></i>Structure in the 0.2% zone</span></div>
+      <p class="note">FEMA National Flood Hazard Layer, Sheridan County map effective January 16, 2014. Structures from USA Structures (FEMA and Oak Ridge National Laboratory), placed by their center point. Imagery and topography from the USGS National Map.</p>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label">The same floodplain, three ways to count</p>
+      <div style="overflow-x:auto"><table id="ways-tbl" class="data-table" style="width:100%"></table></div>
+      <p class="note">"Parcel touches" counts an account's whole building value if any of its land is in the 1% floodplain. "Parcel center" uses a point inside the account's land. "Building" counts only the share of value on structures that stand in the zone, split by footprint area. 1,718 accounts (10% of the county's building value) have no mapped structure; only 18 of them, worth $3.6M, have land centered in the floodplain, so the building count is $106M to $109M.</p>
+    </div>
+
+    <div class="pair" style="margin-top:16px;">
+      <div class="dash-card"><p class="panel-label">By tax district</p><div style="overflow-x:auto"><table id="place-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Tax district is a city or town, or outside the towns, the rural fire district. "Share of district" is the district's building value in the 1% floodplain.</p></div>
+      <div class="dash-card"><p class="panel-label">By assessor account type</p><div style="overflow-x:auto"><table id="type-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Assessed value of buildings and improvements (the assessor's totalimps), 2026 tax year. Not insured or replacement value.</p></div>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2000/2302;border-style:solid;"><img src="outputs/map_city_flood.webp" alt="Map of the City of Sheridan and the creek valleys around it, including Big Horn, Dayton and Ranchester. Blue floodplains follow the creeks and the Tongue River. Orange dots, structures in the 1% floodplain, line the rural creeks; dark dots, structures in the 0.2% zone, cluster along the creeks through the city."></div>
+      <div class="map-slot" style="aspect-ratio:2000/720;border-style:solid;align-self:center;"><img src="outputs/fig_three_counts.webp" alt="Bar chart of building value counted as in the 1% floodplain: 572 million dollars if a parcel touching it counts, 142 million if the parcel's center must be in it, and 106 million counting only buildings that stand in it."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>How you count changes the answer fivefold.</b> Counting every parcel that touches the 1% floodplain puts $572 million of assessed building value at risk across 1,297 accounts. Counting only the buildings that stand in it gives $106 million on 397 accounts. The overcount comes from lots of every size: a creek crossing the back of a town lot or the corner of a ranch is enough for the whole property to count, even when its buildings sit on higher ground. Lots under 5 acres make up 41% of the $466 million difference and lots over 35 acres 32%; $92 million of it is in the City of Sheridan. Using the parcel's center is closer ($142 million) but still misses buildings on the edge of lots and counts some that are dry.</p>
+      <p style="margin:0 0 10px;"><b>The 1% floodplain risk is mostly rural.</b> Of the 931 structures in the 1% floodplain, only 43 are in the City of Sheridan; the rest line the creeks and the Tongue River in the rural county and the towns. In the Clearmont and Tongue River fire districts, about 12% of all building value stands in the 1% floodplain. Agricultural accounts have 7% of their building value there, against 1.5% for residential accounts.</p>
+      <p style="margin:0;"><b>In the city, the exposure is to the larger, rarer flood.</b> The City of Sheridan has only 43 structures and $7 million of building value in the 1% floodplain, but 586 structures and $107 million in the 0.2% zone along Big Goose and Little Goose creeks. Federal rules do not require flood insurance in that zone, so owners there may not carry it.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0;">A Jupyter notebook (<a href="https://github.com/Sandy9687/sheridan-flood-value/blob/main/flood_value.ipynb" style="color:var(--teal);">flood_value.ipynb</a>), split into explained sections, downloads the county parcel layer (named fields only, so no owner information), the FEMA flood zones for the county's map, and USA Structures for the county. Parcel pieces of the same account are merged so values count once, and condominium accounts that share a footprint each keep their own value. Each structure is placed in a zone by its center point and joined to its account; an account's exposed value is its building value times the share of its structures' square footage in the zone. The same accounts are then counted the two parcel ways for comparison.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/sheridan-flood-value/blob/main/flood_value.ipynb">flood_value.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/three_counts.csv">Three counts (CSV)</a>
+      <a href="outputs/exposure_by_place.csv">By tax district (CSV)</a>
+      <a href="outputs/exposed_accounts.csv">Exposed accounts (CSV)</a>
+      <a href="https://github.com/Sandy9687/sheridan-flood-value">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
