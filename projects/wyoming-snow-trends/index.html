@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Is Wyoming's snow season getting shorter? | Sandip Pantha</title>
+<meta name="description" content="Snow-covered days in every 500 m cell of Wyoming for 26 water years (2001 to 2026) from daily MODIS Terra imagery, with per-cell Theil-Sen trends, Mann-Kendall tests, elevation bands and a check against 78 SNOTEL stations.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Is Wyoming's snow season getting shorter?</h1>
+    <div class="subhero-meta"><span>Remote sensing · Time series</span><span>Python · rasterio · STAC · Leaflet</span><span>MODIS Terra MOD10A1 · NRCS SNOTEL · USGS 3DEP</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">Wyoming's rivers, reservoirs, ranches and ski towns run on snow. Ground stations measure it at about 90 mountain sites; the MODIS sensor on NASA's Terra satellite has photographed the whole state every day since 2000. This map counts the days each 500 m cell of Wyoming was snow-covered in each of 26 water years (October to September, 2001 to 2026), from about 19,000 daily images, and tests whether that number has changed.</p>
+
+    <div class="dash-controls no-print">
+      <label>Layer</label>
+      <div class="seg" id="layer"><button data-k="mean">Average snow days</button><button data-k="trend">Trend in snow days</button><button data-k="melt">Trend in melt-out</button></div>
+      <label class="chk"><input type="checkbox" id="show-sn" style="min-width:0" checked> SNOTEL stations</label>
+    </div>
+
+    <div class="stat-row" style="margin-top:14px;">
+      <div class="stat"><b>95</b><span>snow-covered days a year on average across Wyoming, from 56 below 1,500 m to 229 above 3,000 m</span></div>
+      <div class="stat"><b>72%</b><span>of the state shows fewer snow days over 2001 to 2026, about 3.4 days per decade statewide</span></div>
+      <div class="stat"><b>2.3%</b><span>of cells have a statistically significant decline, fewer than the 5% expected by chance alone</span></div>
+      <div class="stat"><b>2026</b><span>was the lowest year in the record from both satellite (46 days) and SNOTEL ground stations</span></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label" id="layer-title"></p><div id="map"></div>
+      <div class="legend" id="legend"></div>
+      <p class="note" id="probe">Move the pointer over Wyoming for values.</p>
+      <p class="note">MODIS Terra daily snow cover (NDSI of at least 0.4), cloudy days filled from the clear days on either side, 500 m cells. Trends are Theil-Sen slopes; cells whose Mann-Kendall test is not significant at p &lt; 0.05 are faded. Hover a station for its ground record.</p>
+    </div>
+
+    <div class="pair">
+      <div class="dash-card"><p class="panel-label">Elevation bands</p>
+        <div class="table-scroll"><table id="band-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Average snow-covered days over each band; "Per decade" is the Theil-Sen slope of the 26 band averages and p its Mann-Kendall test. "Melt-out" is the trend in the spring melt-out date, in days per decade (negative is earlier).</p></div>
+      <div class="dash-card"><p class="panel-label">Counties (click a column to sort)</p>
+        <div class="table-scroll" style="max-height:420px;"><table id="cty-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">No county's average trend is significant at p &lt; 0.05.</p></div>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2000/1080;border-style:solid;"><img src="outputs/fig_scd_bands.webp" alt="Line chart of snow-covered days by water year from 2001 to 2026 for five elevation bands and all Wyoming. The statewide average swings between about 80 and 120 days, peaks at 135 in 2023 and falls to 46 in 2026; high bands hold about 170 to 250 days."></div>
+      <div class="map-slot" style="aspect-ratio:1240/1120;border-style:solid;"><img src="outputs/fig_snotel_check.webp" alt="Scatter plot of MODIS snow-covered days against SNOTEL days with snow on the ground for 2,021 station-years. Points follow the one-to-one line but mostly fall below it, with MODIS reading lower, especially at forested sites."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>Snow cover is down across most of the state, but not by a provable amount.</b> Averaged over Wyoming, a 500 m cell was snow-covered 95 days a year. Over the 26 water years, 72% of cells show fewer snow days and 24% more, and the statewide average fell about 3.4 days per decade: from 96 days in 2001 to 2005 to 84 in 2022 to 2026. But winters swing far more than that trend (from 46 to 135 days statewide), and only 2.3% of cells pass a Mann-Kendall test at p &lt; 0.05, fewer than the 5% that would pass by chance with no trend at all. The direction is consistent; 26 years is not enough to prove it.</p>
+      <p style="margin:0 0 10px;"><b>One dry year carries much of the slope.</b> Water year 2026 was the lowest in the record, 46 days statewide, and the SNOTEL ground network had its fewest snow days too. Leave it out and the statewide trend shrinks to about 1.6 days per decade. The largest drops are in the middle elevations, 2,000 to 2,500 m (about 5.8 days per decade, 112 days in the first five years to 97 in the last five), the band that covers 37% of the state. Above 2,500 m the long mountain snow season has barely changed.</p>
+      <p style="margin:0 0 10px;"><b>Where it changed.</b> The steepest county declines are in Sweetwater (8.2 days per decade), Weston, Sublette, Carbon and Big Horn (about 7); Park, Converse and Hot Springs show slight increases. Teton County has the largest share of cells with a significant decline (12.7%). The date of spring melt-out shows no clear change (a median of about one day later per decade, significant in very few cells).</p>
+      <p style="margin:0;"><b>The ground stations agree on direction.</b> At 78 SNOTEL stations with 20 or more complete years, 77% show fewer days with snow on the ground, 8 significantly; the median station trend is 2.6 days fewer per decade, against 3.1 from MODIS at the same cells.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0 0 10px;">A Jupyter notebook (<a href="https://github.com/Sandy9687/wyoming-snow-trends/blob/main/snow_trends.ipynb" style="color:var(--teal);">snow_trends.ipynb</a>), split into explained sections, searches the Microsoft Planetary Computer STAC catalog for every MOD10A1 tile over Wyoming and reads only the Wyoming window of each cloud-optimized GeoTIFF, eight at a time. For each day a clear cell is snow if its snow index is at least 0.4; runs of cloudy days take the value of the clear days on either side, in one streaming pass per year. Each cell gets its snow-covered days and melt-out date for each water year, then a Theil-Sen slope and Mann-Kendall test over 26 years (325 pairs per cell, 1.17 million cells). Elevation comes from the 100 m 3DEP grid averaged onto the MODIS grid.</p>
+      <p style="margin:0;"><b>Choices and checks.</b> A first version used the 8-day "maximum snow extent" product from both Terra and Aqua; a test showed it calling 10 to 20% of Wyoming snow-covered in July and August, so the analysis uses daily Terra data, one sensor for all 26 years. Against 2,021 station-years at SNOTEL sites, the year-to-year correlation has a median of 0.63, and MODIS reads a median 32 days lower, as expected at stations in forest clearings, where the canopy hides snow from the satellite. Field significance is reported because over a million tests produce about 5% false positives by chance. July and August 2025 are missing from the catalog (69 days); those summer days are filled from the clear days on either side.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/wyoming-snow-trends/blob/main/snow_trends.ipynb">snow_trends.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/snow_days_by_elevation.csv">Elevation bands (CSV)</a>
+      <a href="outputs/snow_days_by_county.csv">Counties (CSV)</a>
+      <a href="outputs/snotel_check.csv">SNOTEL check (CSV)</a>
+      <a href="https://github.com/Sandy9687/wyoming-snow-trends">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
