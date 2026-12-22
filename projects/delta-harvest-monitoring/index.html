@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harvest monitoring in the Arkansas Delta: what satellites see, and what they miss | Sandip Pantha</title>
+<meta name="description" content="Global Forest Change loss for 21 Arkansas Delta counties compared with a design-based FIA estimate of harvested area, and a Sentinel-2 test of whether a yearly change index catches the partial harvests the global product misses.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Harvest monitoring in the Arkansas Delta">
+<meta property="og:description" content="Satellite forest loss against FIA ground records: global loss maps catch about 40% of the harvested area. A Sentinel-2 test looks for the partial cuts they miss.">
+<meta property="og:url" content="https://sandy9687.github.io/projects/delta-harvest-monitoring/">
+<meta property="og:image" content="https://sandy9687.github.io/projects/delta-harvest-monitoring/figures/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Harvest monitoring in the Arkansas Delta: what satellites see, and what they miss</h1>
+    <div class="subhero-meta"><span>Forest carbon · Remote sensing · Change detection · Biometrics</span><span>Python · rasterio · Planetary Computer STAC · Leaflet</span><span>Global Forest Change 2001-2024, FIA 2021-2025, Sentinel-2 2018-2024</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 14px;">A forest carbon project has to show every year that the forest it is paid for is still standing. The registry also needs to know how much harvesting goes on around it, which sets the baseline and the leakage deduction. Satellites are the cheap way to watch, but the standard global product, Hansen et al.'s Global Forest Change, is built to catch stand-replacing loss, and most harvests in Delta hardwoods are partial cuts. This project measures that gap. It compares satellite loss in the 21 counties of the Arkansas Delta with an independent estimate from the harvest records Forest Service crews make on the ground, then tests whether Sentinel-2 can catch what the global product misses.</p>
+    <p class="note" style="max-width:820px;margin:0 0 22px;">The FIA estimate rests on a small number of harvested plots, so its interval is wide. The Sentinel-2 test covers one focus area, and the aerial photo examples are the largest patches, not a random sample.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b id="s-gfc"></b><span id="s-gfc-t"></span></div>
+      <div class="stat"><b id="s-fia"></b><span id="s-fia-t"></span></div>
+      <div class="stat"><b id="s-share"></b><span id="s-share-t"></span></div>
+      <div class="stat"><b id="s-s2"></b><span id="s-s2-t"></span></div>
+    </div>
+
+    <div class="dash-controls no-print" style="margin-top:14px;">
+      <label>Base map</label>
+      <div class="seg" id="bsel"><button data-k="img" class="on">Aerial imagery</button><button data-k="topo">Topographic</button></div>
+      <label class="chk" style="text-transform:none;letter-spacing:0;font-family:var(--font-body);font-size:14px;color:var(--text);"><input type="checkbox" id="ovl" checked style="min-width:0;width:auto;padding:0;"> Forest loss layers</label>
+      <button class="btn-plain" id="go-focus">Zoom to Sentinel-2 focus area</button>
+    </div>
+    <div class="dash-grid">
+      <div class="dash-card"><p class="panel-label">Forest loss by period, and the Sentinel-2 test area</p><div id="map"></div>
+        <div class="legend"><span><i style="background:#f3c19d"></i>Loss 2001-2008</span><span><i style="background:#e8823f"></i>2009-2016</span><span><i style="background:#a5311c"></i>2017-2024</span><span><i style="background:#257de0"></i>Sentinel-2 only (focus area)</span></div>
+        <p class="note">Global Forest Change loss in cells with 30% or more tree cover in 2000, shown as the latest loss in each 150 m block. Inside the black box, Sentinel-2 patches are dark red if Global Forest Change also records them and blue if it does not. Click a county for its numbers. Base maps from the USGS National Map.</p></div>
+      <div class="dash-card"><p class="panel-label">Counties, ranked by loss rate 2016-2024</p>
+        <div class="table-scroll"><table id="cty-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Forest = 30%+ tree cover in 2000. Rate = mean yearly loss 2016 to 2024 as a share of that forest.</p></div>
+    </div>
+
+    <div class="pair" style="margin-top:20px;">
+      <div class="dash-card"><p class="panel-label">Satellite against ground, Delta, acres per year</p><div style="overflow-x:auto"><table id="cmp-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note" id="cmp-note"></p></div>
+      <div class="dash-card"><p class="panel-label">Size of Global Forest Change loss patches, 2016-2024</p><div style="overflow-x:auto"><table id="patch-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Touching loss cells of the same year. Commercial clearcuts are mostly tens of acres; small patches are more often storm damage, edges or noise.</p></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:20px;"><p class="panel-label">Sentinel-2 focus area: what each sensor flags</p><div style="overflow-x:auto"><table id="s2-tbl" class="data-table" style="width:100%"></table></div>
+      <p class="note">Patches of 1 hectare or more where the summer Normalized Burn Ratio fell by more than a threshold set from that year's own data (median + 4 robust standard deviations, at least 0.08). "Also in GFC" means 30% or more of the patch has Global Forest Change loss that year or the next.</p></div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:1868/660;border-style:solid;grid-column:1/-1;"><img src="figures/fig_rates.webp" alt="Left: grey bars of Global Forest Change loss, 5 to 15 thousand acres a year from 2001 to 2024, with FIA's all-harvest rate drawn at about 24 thousand acres a year and its stand-replacing rate at about 4 thousand for 2018 to 2024, each with a shaded 90 percent interval. Right: focus-area bars by year from 2019 to 2024, with Sentinel-2 patches mostly also in Global Forest Change, plus a blue Sentinel-2-only portion that is largest in 2020."></div>
+      <div class="map-slot" style="aspect-ratio:1032/1380;border-style:solid;"><img src="figures/map_delta_loss.webp" alt="Map of the 21 Delta counties with forest loss in three shades by period. Loss concentrates in the southwest, in Lincoln and Jefferson counties, and along the Arkansas and Mississippi river forests. The Sentinel-2 focus box sits in Lincoln County."></div>
+      <div class="map-slot" style="aspect-ratio:1072/2060;border-style:solid;"><img src="figures/fig_naip_examples.webp" alt="Four pairs of aerial photos, before and after. In each after photo the canopy is thinner, with skid trails, log landings or small new openings, while the stand is still mostly forested."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;" id="t1"></p>
+      <p style="margin:0 0 10px;" id="t2"></p>
+      <p style="margin:0;" id="t3"></p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0 0 10px;">A Jupyter notebook (<a href="https://github.com/Sandy9687/delta-harvest-monitoring/blob/main/harvest_monitoring.ipynb" style="color:var(--teal);">harvest_monitoring.ipynb</a>), split into explained sections, crops the two Global Forest Change tiles that cover the Delta, reading only the needed rows of the 440 MB tree cover files over HTTP. It sums forest and loss by county and year in 1,000-row strips, with each row's cell area corrected for latitude, and groups loss into patches county by county.</p>
+      <p style="margin:0 0 10px;">For the ground side, FIA crews record a treatment code on every forested condition: 10 means trees were cut since the last visit. Each harvested condition's area is divided by the plot's remeasurement period to give acres per year. Totals and standard errors use FIA's post-stratified estimator for evaluation 52501 (plots measured 2021 to 2025). A harvest counts as stand-replacing when the stand there now is no older than that period or is nonstocked.</p>
+      <p style="margin:0 0 10px;">For Sentinel-2, every Level-2A scene from June to September with under 40% cloud, 2018 to 2024, is read from Microsoft Planetary Computer and warped to one 20 m grid. Clouds, shadows and water are masked with the scene classification layer. The 1,000-count reflectance offset added in January 2022 is removed, since it would otherwise fake a 2022 change. Each summer's median NBR is compared with the previous summer's.</p>
+      <p style="margin:0;"><b>Limits.</b> Global Forest Change and FIA define forest differently (tree cover against land use), and Global Forest Change loss also includes storms, flooding and clearing, not just harvest. The FIA rate comes from 24 harvested conditions, so its 90% interval is wide. The focus area was picked for having the most satellite loss, so it is clearcut-heavy and partly pine. A bottomland hardwood area would test partial cuts harder. The photo check is a visual reading of four patches, not an accuracy assessment.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code and data</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/delta-harvest-monitoring/blob/main/harvest_monitoring.ipynb">harvest_monitoring.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/gfc_loss_by_county_year.csv">Loss by county and year (CSV)</a>
+      <a href="outputs/fia_harvest_rates.csv">FIA harvest rates (CSV)</a>
+      <a href="outputs/s2_patches.csv">Sentinel-2 patches (CSV)</a>
+      <a href="https://github.com/Sandy9687/delta-harvest-monitoring">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
