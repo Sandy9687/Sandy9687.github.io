@@ -1,0 +1,61 @@
+mukey,muname,hydric_pct,comp_pct_total,flodfreqdcd,drclassdcd,nccpi3all
+579284,"Keo loam, 1 to 6 percent slopes, occasionally flooded",10.0,100.0,Occasional,Well drained,0.801
+579294,"Yorktown silty clay, 0 to 1 percent slopes, frequently flooded, frequently ponded",100.0,100.0,Frequent,Very poorly drained,0.103
+579295,"Crevasse loamy fine sand, 0 to 5 percent slopes, occasionally flooded",5.0,100.0,Occasional,Excessively drained,0.291
+579304,Water,0.0,100.0,,,
+564833,"Desha clay, 0 to 1 percent slopes",15.0,100.0,None,Somewhat poorly drained,0.559
+564834,"Desha clay, 0 to 1 percent  slopes, occasionally flooded",10.0,100.0,Occasional,Somewhat poorly drained,0.515
+564847,"Perry clay, 0 to 1 percent slopes",95.0,100.0,None,Poorly drained,0.476
+564855,"Rilla silt loam, 0 to 1 percent slopes",5.0,100.0,None,Well drained,0.85
+564880,Water,0.0,100.0,,,
+567469,"Alluvial land, frequently flooded",20.0,100.0,Frequent,Somewhat poorly drained,0.109
+1482837,Water,0.0,100.0,None,,
+2375437,Borrow Pit,0.0,80.0,,,
+564185,"Pits, borrow",0.0,100.0,,,
+564186,"Bowdre, Desha, and Robinsonville soils, gently undulating",10.0,100.0,Rare,Somewhat poorly drained,0.762
+564187,"Bruno loamy sand, gently undulating",10.0,100.0,Rare,Excessively drained,0.901
+564188,"Commerce silt loam, 0 to 1 percent slopes",15.0,100.0,Rare,Somewhat poorly drained,0.851
+564189,"Commerce silt loam, gently undulating",15.0,100.0,Rare,Somewhat poorly drained,0.856
+564190,"Coushatta complex, 0 to 1 percent slopes",15.0,100.0,None,Well drained,0.864
+564191,"Desha silt loam, 0 to 1 percent slopes, rarely flooded",15.0,100.0,Rare,Somewhat poorly drained,0.564
+564192,"Desha clay, 0 to 1 percent slopes, rarely flooded",15.0,100.0,Rare,Somewhat poorly drained,0.559
+564193,"Hebert silt loam, 0 to 1 percent slopes",3.0,100.0,None,Somewhat poorly drained,0.856
+564194,Levee,0.0,90.0,,,
+564195,"McGehee silt loam, 0 to 1 percent slopes",10.0,100.0,None,Somewhat poorly drained,0.721
+564196,"Newellton clay, 0 to 1 percent slopes",15.0,100.0,Rare,Somewhat poorly drained,0.852
+564197,"Newellton clay, gently undulating",15.0,100.0,Rare,Somewhat poorly drained,0.857
+564198,"Perry silt loam, 0 to 1 percent slopes",95.0,100.0,None,Poorly drained,0.507
+564199,"Perry clay, 0 to 1 percent slopes",95.0,100.0,None,Poorly drained,0.476
+564200,"Portland silt loam, 0 to 1 percent slopes",15.0,100.0,None,Somewhat poorly drained,0.573
+564201,"Portland clay, 0 to 1 percent slopes",10.0,100.0,None,Somewhat poorly drained,0.563
+564202,"Rilla silt loam, 0 to 1 percent slopes",5.0,100.0,None,Well drained,0.85
+564203,"Rilla silt loam, 1 to 3 percent slopes",5.0,100.0,None,Well drained,0.855
+564204,"Sharkey clay, 0 to 1 percent slopes, rarely flooded, south",93.0,100.0,Rare,Poorly drained,0.386
+564205,"Sharkey-Commerce-Coushatta association, frequently flooded",95.0,100.0,Frequent,Poorly drained,0.48
+564206,Sharkey and Desha silt loams,65.0,100.0,None,Poorly drained,0.615
+564207,"Sharkey and Desha clays, 0 to 1 percent slopes",65.0,100.0,None,Poorly drained,0.575
+564208,"Sharkey and Desha clays, gently undulating",70.0,100.0,Rare,Poorly drained,0.579
+564209,"Tunica clay, 0 to 1 percent slopes",15.0,100.0,Rare,Poorly drained,0.635
+564210,"Tunica clay, 1 to 3 percent slopes",15.0,100.0,Rare,Poorly drained,0.639
+564211,"Tunica clay, frequently flooded",100.0,100.0,Frequent,Poorly drained,0.559
+564212,Tutwiler silt loam,5.0,100.0,None,Well drained,0.788
+564213,Water,0.0,100.0,,,
+1011977,Dam,0.0,100.0,,,
+565460,"Hebert silt loam, 0 to 1 percent slopes",3.0,100.0,None,Somewhat poorly drained,0.856
+565465,"Perry clay, 0 to 1 percent slopes",95.0,100.0,None,Poorly drained,0.476
+565467,"Portland silt loam, 0 to 1 percent slopes",15.0,100.0,None,Somewhat poorly drained,0.573
+565468,"Portland clay, 0 to 1 percent slopes",10.0,100.0,None,Somewhat poorly drained,0.563
+565469,"Rilla silt loam, 0 to 1 percent slopes",5.0,100.0,None,Well drained,0.85
+565470,"Rilla silt loam, 3 to 5 percent slopes",5.0,100.0,None,Well drained,0.85
+565258,"Gallion and Pulaski fine sandy loams, 0 to 1 percent slopes (rilla, rilla)",10.0,100.0,None,Well drained,0.873
+565260,"Gallion silt loam, 0 to 1 percent slopes (rilla)",5.0,100.0,None,Well drained,0.873
+565269,Hebert and Crowley silt loams,10.0,100.0,None,Somewhat poorly drained,0.773
+565271,Levee,0.0,100.0,,,
+565273,"McGehee silt loam, 0 to 1 percent slopes",10.0,100.0,None,Somewhat poorly drained,0.721
+565275,"Alluvial land, frequently flooded",20.0,100.0,Frequent,Somewhat poorly drained,0.109
+565276,"Perry clay, 0 to 1 percent slopes",95.0,100.0,None,Poorly drained,0.476
+565282,"Sharkey clay, 1 to 3 percent slopes",100.0,100.0,None,Poorly drained,0.513
+565284,Water,0.0,100.0,,,
+1674434,"Pits, borrow",0.0,100.0,,,
+658079,Rilla-Portland-Perry (s251),51.0,100.0,None,Poorly drained,
+658082,Rilla-Perry-Hebert (s254),18.0,100.0,None,Well drained,

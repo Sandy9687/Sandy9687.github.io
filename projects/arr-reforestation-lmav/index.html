@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where bottomland hardwoods could go back: reforestation suitability in Desha County, Arkansas | Sandip Pantha</title>
+<meta name="description" content="A screening map of farmland eligible for afforestation and reforestation carbon projects in Desha County, Arkansas, ranked by soil, flooding, crop productivity and distance to forest, with Forest Vegetation Simulator growth curves for a planted bottomland oak stand.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reforestation suitability in the Arkansas Delta">
+<meta property="og:description" content="Which Desha County fields have been farmed for 10+ years, which suit bottomland hardwoods best, and what a planted oak stand could store, from public data and FVS.">
+<meta property="og:url" content="https://sandy9687.github.io/projects/arr-reforestation-lmav/">
+<meta property="og:image" content="https://sandy9687.github.io/projects/arr-reforestation-lmav/figures/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Where bottomland hardwoods could go back: reforestation suitability in Desha County, Arkansas</h1>
+    <div class="subhero-meta"><span>Forest carbon · Site suitability · Raster analysis · Growth modeling</span><span>Python · DuckDB SQL · rasterio · FVS Southern variant · Leaflet</span><span>USDA CDL 2012 to 2021, gNATSGO soils, FIA</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 14px;">The Lower Mississippi Alluvial Valley lost most of its bottomland hardwood forest to row crops, and much of the cleared land floods too often to farm well. Afforestation and reforestation (ARR) carbon projects pay landowners to plant it back. Before anyone is contacted, a developer needs two maps: which fields are <b>eligible</b> (not forest for at least 10 years) and which are the <b>best candidates</b> (wet, flood-prone, poor for crops, next to existing woods). This project builds both for Desha County, a Delta county between the Mississippi, Arkansas and White rivers, and runs the Forest Vegetation Simulator to estimate what a planted oak stand would store.</p>
+    <p class="note" style="max-width:820px;margin:0 0 22px;">A screening study, not a carbon project. It applies simple, stated rules to public data. A real project checks land-use history and title field by field, sets a baseline, and deducts for leakage and risk under the registry's rules (for example ACR's ARR methodology).</p>
+
+    <div class="stat-row">
+      <div class="stat"><b id="s-elig"></b><span id="s-elig-t"></span></div>
+      <div class="stat"><b id="s-high"></b><span id="s-high-t"></span></div>
+      <div class="stat"><b id="s-blocks"></b><span id="s-blocks-t"></span></div>
+      <div class="stat"><b id="s-co2"></b><span id="s-co2-t"></span></div>
+    </div>
+
+    <div class="dash-controls no-print" style="margin-top:14px;">
+      <label>Base map</label>
+      <div class="seg" id="bsel"><button data-k="img" class="on">Aerial imagery</button><button data-k="topo">Topographic</button></div>
+      <label class="chk" style="text-transform:none;letter-spacing:0;font-family:var(--font-body);font-size:14px;color:var(--text);"><input type="checkbox" id="ovl" checked style="min-width:0;width:auto;padding:0;"> Priority layer</label>
+    </div>
+    <div class="dash-grid">
+      <div class="dash-card"><p class="panel-label">Eligible farmland by planting priority</p><div id="map"></div>
+        <div class="legend"><span><i style="background:#145ab4"></i>High, in a 40+ acre block</span><span><i style="background:#257de0"></i>High</span><span><i style="background:#86b5ec"></i>Medium</span><span><i style="background:#d6dadf"></i>Low</span></div>
+        <p class="note">30 m cells. Land outside the colored cells is forest, water, towns, or land that was not farmed steadily. Zoom in on the imagery to see field edges. Base maps from the USGS National Map.</p></div>
+      <div class="dash-card"><p class="panel-label">From county to eligible farmland</p>
+        <div style="overflow-x:auto"><table id="funnel-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="panel-label" style="margin-top:22px;">Priority classes</p>
+        <div style="overflow-x:auto"><table id="class-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Score = average of four factors, each 0 to 1. High is 0.6 and above, medium 0.4 to 0.6.</p></div>
+    </div>
+
+    <div class="pair" style="margin-top:20px;">
+      <div class="dash-card"><p class="panel-label">How much each factor matters</p><div style="overflow-x:auto"><table id="sens-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">High-priority acres when the score is recomputed from the other three factors. A big change means the ranking leans on that factor, so its data deserves the closest check.</p></div>
+      <div class="dash-card"><p class="panel-label">FVS growth of a planted bottomland oak mix</p>
+        <div class="seg no-print" id="ssel" style="margin-bottom:10px;"></div>
+        <div style="overflow-x:auto"><table id="yield-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">302 seedlings per acre at 70% survival: cherrybark, water and overcup oak, green ash and sweetgum. Site index (feet at age 50) is the 25th, 50th and 75th percentile FIA measures on Delta oak, gum and cypress stands. Live-tree carbon only, no harvest.</p></div>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2177/780;border-style:solid;grid-column:1/-1;"><img src="figures/fig_yield_funnel.webp" alt="Left: live-tree carbon of the planted stand stays near zero for 10 years, then climbs to 63, 75 and 86 tonnes CO2e per acre at age 40 for site index 70, 80 and 87. Right: bars shrinking from 520 thousand county acres to 333 thousand non-forest, 274 thousand steadily farmed, and 268 thousand still open in 2023."></div>
+      <div class="map-slot" style="aspect-ratio:1524/1612;border-style:solid;grid-column:1/-1;max-width:760px;justify-self:center;width:100%;"><img src="figures/map_priority.webp" alt="Map of Desha County. Most of the west is light gray low-priority farmland. Dark blue high-priority patches cluster along old river channels and low wet ground in the west and south and inside the Mississippi levee in the northeast. Existing forest, in pale green, covers the Mississippi and White River bottoms. Orange outlines mark 258 candidate blocks of 40 acres or more."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;" id="t1"></p>
+      <p style="margin:0 0 10px;" id="t2"></p>
+      <p style="margin:0;" id="t3"></p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0 0 10px;">A Jupyter notebook (<a href="https://github.com/Sandy9687/arr-reforestation-lmav/blob/main/reforestation_suitability.ipynb" style="color:var(--teal);">reforestation_suitability.ipynb</a>), split into explained sections, puts every layer on one 30 m grid in USA Albers. <b>Eligibility</b>: the USDA Cropland Data Layer for 2012 to 2021 removes any cell that was forest or woody wetland in any year, then keeps cells farmed in 2021 and in at least 8 of the 10 years. The 2023 Impact Observatory land cover map removes fields that have since grown trees or been built on.</p>
+      <p style="margin:0 0 10px;"><b>Priority</b>: soil map units from gNATSGO are joined, with DuckDB SQL over the published Parquet tables, to the share of each unit that is hydric soil (summed from its components, since the map-unit summary field is empty here), its dominant flooding frequency, and its crop productivity index (NCCPI). Hydric soil scores 1 at 66% or more and 0.5 at 33 to 65%; flooding scores 1 for frequent, 0.67 occasional, 0.33 rare; cropland is scored by how low its NCCPI ranks; and cells within 100 m of forest score 1, within 500 m 0.5. High and medium cells that touch are grouped into blocks.</p>
+      <p style="margin:0 0 10px;"><b>Growth</b>: the Forest Service's FVS Southern variant (release 2027.1.1, run from Python with fvs2py) plants the species mix on bare ground and grows it for 40 years, with the Fire and Fuels Extension reporting live-tree carbon. Carbon for the county is the per-acre curve times the high-priority acres inside blocks of 40 acres or more.</p>
+      <p style="margin:0;"><b>Limits.</b> The CDL can mislabel single years, so a few eligible cells may have had brief tree cover. Equal factor weights are a choice, shown with the sensitivity table. Blocks follow land cover, not ownership; joining them to parcels is the next project. The carbon figures leave out soil, dead wood and any baseline, and FVS's Southern variant was built from natural stands, so planted-stand growth is an approximation.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code and data</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/arr-reforestation-lmav/blob/main/reforestation_suitability.ipynb">reforestation_suitability.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/fvs_planting_yields.csv">FVS yields (CSV)</a>
+      <a href="outputs/soil_map_units.csv">Soil map units (CSV)</a>
+      <a href="outputs/summary.json">Summary (JSON)</a>
+      <a href="https://github.com/Sandy9687/arr-reforestation-lmav">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

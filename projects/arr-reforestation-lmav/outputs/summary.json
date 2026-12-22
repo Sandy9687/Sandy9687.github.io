@@ -1,0 +1,267 @@
+{
+ "county": "Desha County",
+ "steps_acres": {
+  "County land and water": 519888.0,
+  "Not forest in any year 2012-2021": 332832.0,
+  "Farmed in 2021 and 8+ of 10 years": 274290.0,
+  "Not trees, water or built in 2023": 267852.0
+ },
+ "classes_acres": {
+  "High": 24007.0,
+  "Medium": 50989.0,
+  "Low": 192856.0
+ },
+ "sensitivity_high_acres": {
+  "without hydric": 8935.824854076858,
+  "without flooding": 58261.66700651893,
+  "without marginal": 17055.46062864993,
+  "without near_forest": 35661.23571866795,
+  "all four": 24006.85628479429
+ },
+ "blocks_40ac": 258,
+ "blocks_40ac_acres": 64998.451637671154,
+ "largest_block_acres": 5065.932164037251,
+ "hi_block_acres": 21601.87843581502,
+ "site_index": {
+  "0.25": 70,
+  "0.5": 80,
+  "0.75": 87
+ },
+ "site_index_n": 106,
+ "potential_t_co2e": {
+  "20": {
+   "70": 139163.98663155426,
+   "80": 208207.7596944566,
+   "87": 277248.7403010667
+  },
+  "40": {
+   "70": 1356650.6973434377,
+   "80": 1618394.2898186876,
+   "87": 1847699.7677636615
+  }
+ },
+ "yields": [
+  {
+   "site_index": 70,
+   "Age": 0,
+   "Tpa": 0.0,
+   "BA": 0.0,
+   "TopHt": 0,
+   "live_t_co2e_ac": 0.0
+  },
+  {
+   "site_index": 70,
+   "Age": 5,
+   "Tpa": 211.4,
+   "BA": 0.01,
+   "TopHt": 2,
+   "live_t_co2e_ac": 0.06
+  },
+  {
+   "site_index": 70,
+   "Age": 10,
+   "Tpa": 208.2,
+   "BA": 0.38,
+   "TopHt": 11,
+   "live_t_co2e_ac": 0.29
+  },
+  {
+   "site_index": 70,
+   "Age": 15,
+   "Tpa": 205.01,
+   "BA": 3.09,
+   "TopHt": 21,
+   "live_t_co2e_ac": 1.88
+  },
+  {
+   "site_index": 70,
+   "Age": 20,
+   "Tpa": 201.77,
+   "BA": 8.46,
+   "TopHt": 33,
+   "live_t_co2e_ac": 6.44
+  },
+  {
+   "site_index": 70,
+   "Age": 25,
+   "Tpa": 198.48,
+   "BA": 16.79,
+   "TopHt": 43,
+   "live_t_co2e_ac": 14.98
+  },
+  {
+   "site_index": 70,
+   "Age": 30,
+   "Tpa": 195.14,
+   "BA": 26.82,
+   "TopHt": 50,
+   "live_t_co2e_ac": 26.65
+  },
+  {
+   "site_index": 70,
+   "Age": 35,
+   "Tpa": 191.77,
+   "BA": 39.02,
+   "TopHt": 56,
+   "live_t_co2e_ac": 42.51
+  },
+  {
+   "site_index": 70,
+   "Age": 40,
+   "Tpa": 188.35,
+   "BA": 53.42,
+   "TopHt": 61,
+   "live_t_co2e_ac": 62.8
+  },
+  {
+   "site_index": 80,
+   "Age": 0,
+   "Tpa": 0.0,
+   "BA": 0.0,
+   "TopHt": 0,
+   "live_t_co2e_ac": 0.0
+  },
+  {
+   "site_index": 80,
+   "Age": 5,
+   "Tpa": 211.4,
+   "BA": 0.01,
+   "TopHt": 2,
+   "live_t_co2e_ac": 0.06
+  },
+  {
+   "site_index": 80,
+   "Age": 10,
+   "Tpa": 208.2,
+   "BA": 0.56,
+   "TopHt": 13,
+   "live_t_co2e_ac": 0.37
+  },
+  {
+   "site_index": 80,
+   "Age": 15,
+   "Tpa": 205.0,
+   "BA": 4.28,
+   "TopHt": 25,
+   "live_t_co2e_ac": 2.76
+  },
+  {
+   "site_index": 80,
+   "Age": 20,
+   "Tpa": 201.73,
+   "BA": 11.9,
+   "TopHt": 37,
+   "live_t_co2e_ac": 9.64
+  },
+  {
+   "site_index": 80,
+   "Age": 25,
+   "Tpa": 198.4,
+   "BA": 21.27,
+   "TopHt": 48,
+   "live_t_co2e_ac": 19.61
+  },
+  {
+   "site_index": 80,
+   "Age": 30,
+   "Tpa": 195.02,
+   "BA": 32.19,
+   "TopHt": 56,
+   "live_t_co2e_ac": 32.92
+  },
+  {
+   "site_index": 80,
+   "Age": 35,
+   "Tpa": 191.6,
+   "BA": 45.84,
+   "TopHt": 63,
+   "live_t_co2e_ac": 51.2
+  },
+  {
+   "site_index": 80,
+   "Age": 40,
+   "Tpa": 188.14,
+   "BA": 62.15,
+   "TopHt": 69,
+   "live_t_co2e_ac": 74.92
+  },
+  {
+   "site_index": 87,
+   "Age": 0,
+   "Tpa": 0.0,
+   "BA": 0.0,
+   "TopHt": 0,
+   "live_t_co2e_ac": 0.0
+  },
+  {
+   "site_index": 87,
+   "Age": 5,
+   "Tpa": 211.4,
+   "BA": 0.01,
+   "TopHt": 2,
+   "live_t_co2e_ac": 0.06
+  },
+  {
+   "site_index": 87,
+   "Age": 10,
+   "Tpa": 208.2,
+   "BA": 0.71,
+   "TopHt": 14,
+   "live_t_co2e_ac": 0.43
+  },
+  {
+   "site_index": 87,
+   "Age": 15,
+   "Tpa": 204.99,
+   "BA": 5.25,
+   "TopHt": 28,
+   "live_t_co2e_ac": 3.51
+  },
+  {
+   "site_index": 87,
+   "Age": 20,
+   "Tpa": 201.7,
+   "BA": 15.13,
+   "TopHt": 41,
+   "live_t_co2e_ac": 12.83
+  },
+  {
+   "site_index": 87,
+   "Age": 25,
+   "Tpa": 198.33,
+   "BA": 25.2,
+   "TopHt": 52,
+   "live_t_co2e_ac": 23.79
+  },
+  {
+   "site_index": 87,
+   "Age": 30,
+   "Tpa": 194.92,
+   "BA": 37.49,
+   "TopHt": 62,
+   "live_t_co2e_ac": 39.16
+  },
+  {
+   "site_index": 87,
+   "Age": 35,
+   "Tpa": 191.47,
+   "BA": 52.42,
+   "TopHt": 70,
+   "live_t_co2e_ac": 59.67
+  },
+  {
+   "site_index": 87,
+   "Age": 40,
+   "Tpa": 187.96,
+   "BA": 69.83,
+   "TopHt": 75,
+   "live_t_co2e_ac": 85.53
+  }
+ ],
+ "bounds_ll": [
+  -91.57525400879656,
+  33.50033854047821,
+  -90.86852327297586,
+  34.14295410183962
+ ]
+}

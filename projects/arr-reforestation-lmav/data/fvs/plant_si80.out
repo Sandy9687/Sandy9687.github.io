@@ -1,0 +1,628 @@
+
+
+     FOREST VEGETATION SIMULATOR     VERSION 2027.1.1                         -- SOUTHERN U.S. PRV:20261121    12-22-2026  12:26:29
+
+----------------------------------------------------------------------------------------------------------------------------------
+
+                                                OPTIONS SELECTED BY INPUT
+
+KEYWORD FILE NAME: C:\sandip-pantha-website\site\projects\arr-reforestation-lmav\data\fvs\plant_si80
+----------------------------------------------------------------------------------------------------------------------------------
+KEYWORD    PARAMETERS:
+--------   -----------------------------------------------------------------------------------------------------------------------
+
+STDIDENT
+           STAND ID= PLANT                                                                                                     
+
+DATABASE   DATABASE KEYWORDS:
+
+DSNIN      INPUT DATA BASE IS C:\sandip-pantha-website\site\projects\arr-reforestation-lmav\data\fvs\plant.db
+
+STANDSQL   STANDSQL COMMAND FOR INPUT DATA BASE: C:\sandip-pantha-website\site\projects\arr-reforestation-lmav\data\fvs\plant.db
+           SELECT * FROM FVS_StandInit WHERE Stand_ID = '%StandID%'
+
+           STAND-LEVEL DATA BASE READ:
+           STAND_CN: 158218194010854
+           INV_YEAR:               2025
+           REGION:                    8
+           FOREST:                   10
+           DISTRICT:                  7
+            COMPOSITE LOC:        81007
+           LOCATION:              81007
+           LONGITUDE:          -91.3600
+           LATITUDE:            33.7900
+
+           ECOLOGICAL UNIT CODE USED IN THIS PROJECTION IS 234EA   
+           ECOLOGICAL UNIT:      234Ea
+           AGE:                       0
+           ELEVFT:                160.0 CONVERTED TO:    1.6
+           BASAL_AREA_FACTOR:       0.0
+           INV_PLOT_SIZE:            1.
+           BRK_DBH:               999.0
+           NUM_PLOTS:                 1
+           STATE:                     5
+           COUNTY:                   41
+           END OF DATA BASE READ.
+
+TREESQL    TREESQL COMMAND FOR INPUT DATA BASE: C:\sandip-pantha-website\site\projects\arr-reforestation-lmav\data\fvs\plant.db
+           SELECT * FROM FVS_TreeInit WHERE Stand_ID = '%StandID%'
+           NUMBER ROWS PROCESSED:    0
+
+END        END OF DATA BASE OPTIONS.
+
+SITECODE   SITE INDEX SPECIES= CB  (CODE=  66);  SITE CODE FOR LARGE AND SMALL TREES=    80.0
+
+TIMEINT    ALL CYCLES;  PERIOD LENGTH=  5
+
+NUMCYCLE   NUMBER OF CYCLES=  9
+
+ESTAB      REGENERATION ESTABLISHMENT OPTIONS:
+           DATE OF DISTURBANCE= 2025
+
+PLANT      DATE/CYCLE= 2025; SPECIES= CB  (CODE=  66); TREES/ACRE=   75.; % SURVIVAL= 70.00
+           AGE=  1.0; AVE. HEIGHT=  1.0; SHADE CODE=  0.0
+
+PLANT      DATE/CYCLE= 2025; SPECIES= WK  (CODE=  73); TREES/ACRE=   75.; % SURVIVAL= 70.00
+           AGE=  1.0; AVE. HEIGHT=  1.0; SHADE CODE=  0.0
+
+PLANT      DATE/CYCLE= 2025; SPECIES= OV  (CODE=  69); TREES/ACRE=   60.; % SURVIVAL= 70.00
+           AGE=  1.0; AVE. HEIGHT=  1.0; SHADE CODE=  0.0
+
+PLANT      DATE/CYCLE= 2025; SPECIES= GA  (CODE=  37); TREES/ACRE=   46.; % SURVIVAL= 70.00
+           AGE=  1.0; AVE. HEIGHT=  1.0; SHADE CODE=  0.0
+
+PLANT      DATE/CYCLE= 2025; SPECIES= SU  (CODE=  44); TREES/ACRE=   46.; % SURVIVAL= 70.00
+           AGE=  1.0; AVE. HEIGHT=  1.0; SHADE CODE=  0.0
+
+END        REGENERATION TALLY SEQUENCE SCHEDULED TO START IN 2025 
+           END OF ESTABLISHMENT KEYWORDS
+
+FMIN       FIRE MODEL KEYWORDS:
+
+CARBREPT   THE MAIN CARBON REPORT WILL BE PRINTED.
+
+CARBCALC   CARBON REPORTS WILL BE BASED ON METHOD 1 (0=FFE, 1=JENKINS)
+           REPORT UNITS WILL BE 0 (0=US(TONS/ACRE), 1=METRIC(METRIC TONS/HA) 2=COMBINED(METRIC TONS/ACRE))
+           PROPORTION OF DEAD ROOTS DECAYING ANNUALLY WILL BE:  0.0425 (<0 = NO DEAD ROOTS)
+           SOFTWOOD DIAMETER BREAKPOINT:   9.0
+           HARDWOOD DIAMETER BREAKPOINT:  11.0
+
+END        END OF FIRE MODEL OPTIONS.
+
+DATABASE   DATABASE KEYWORDS:
+
+SUMMARY    SUMMARY VERSION 2 STATISTICS SENT TO DATABASE.
+
+CARBREDB   CARBON REPORTS SENT TO SPECIFIED DATABASE.
+           INCLUDE REPORT IN OUT FILE: NO 
+           ONLY THE DATABASE TABLE IS GENERATED
+
+END        END OF DATA BASE OPTIONS.
+
+PROCESS    PROCESS THE STAND.
+
+********   FVS08 WARNING:  TOO FEW PROJECTABLE TREE RECORDS.  PROJECTABLE RECORDS: 0;
+                            TREE RECORDS:   0;  STAND ID: PLANT                     
+           (NOTREES OPTION IS AUTOMATICALLY INVOKED.)
+           (EZCRUISE OPTION IN REGENERATION ESTABLISHMENT MODEL IS AUTOMATICALLY INVOKED.)
+----------------------------------------------------------------------------------------------------------------------------------
+
+                                                OPTIONS SELECTED BY DEFAULT
+
+----------------------------------------------------------------------------------------------------------------------------------
+
+TREEFMT    (I4,T1,I7,F6.0,I1,A3,F4.1,F3.1,2F3.0,F4.1,I1,3(I2,I2),2I1,I2,2I3,2I1,F3.0)      
+                                                                                           
+
+DESIGN     BASAL AREA FACTOR=    0.0; INVERSE OF FIXED PLOT AREA=    1.0; BREAK DBH=  999.0
+           NUMBER OF PLOTS=     1; NON-STOCKABLE PLOTS=     0; STAND SAMPLING WEIGHT=     1.00000
+           PROPORTION OF STAND CONSIDERED STOCKABLE=  1.000
+
+STDINFO    FOREST-LOCATION CODE=   81007; ECOLOGICAL UNIT=  234EA   ; AGE=    0; ASPECT AZIMUTH IN DEGREES=   0.; SLOPE=   5.%
+           ELEVATION(100'S FEET)=  1.6;  REFERENCE CODE=     ; ECOREGION=       234E
+
+                                  NATIONAL VOLUME ESTIMATOR LIBRARY EQUATION NUMBERS
+SPECIES  CUBIC FOOT BOARD FOOT SPECIES  CUBIC FOOT BOARD FOOT SPECIES  CUBIC FOOT BOARD FOOT SPECIES  CUBIC FOOT BOARD FOOT 
+------- ----------- ---------- ------- ----------- ---------- ------- ----------- ---------- ------- ----------- ---------- 
+  FR    871CLKE261  871CLKE261   JU    871CLKE100  871CLKE100   PI    871CLKE115  871CLKE115   PU    871CLKE107  871CLKE107
+  SP    871CLKE110  871CLKE110   SA    871CLKE111  871CLKE111   SR    871CLKE115  871CLKE115   LL    871CLKE121  871CLKE121
+  TM    871CLKE123  871CLKE123   PP    871CLKE126  871CLKE126   PD    871CLKE128  871CLKE128   WP    871CLKE129  871CLKE129
+  LP    871CLKE131  871CLKE131   VP    871CLKE132  871CLKE132   BY    871CLKE221  871CLKE221   PC    871CLKE222  871CLKE222
+  HM    871CLKE261  871CLKE261   FM    871CLKE500  871CLKE500   BE    871CLKE313  871CLKE313   RM    871CLKE316  871CLKE316
+  SV    871CLKE317  871CLKE317   SM    871CLKE318  871CLKE318   BU    871CLKE330  871CLKE330   BB    871CLKE370  871CLKE370
+  SB    871CLKE370  871CLKE370   AH    871CLKE370  871CLKE370   HI    871CLKE400  871CLKE400   CA    871CLKE300  871CLKE300
+  HB    871CLKE460  871CLKE460   RD    871CLKE300  871CLKE300   DW    871CLKE300  871CLKE300   PS    871CLKE521  871CLKE521
+  AB    871CLKE531  871CLKE531   AS    871CLKE541  871CLKE541   WA    871CLKE541  871CLKE541   BA    871CLKE300  871CLKE300
+  GA    871CLKE544  871CLKE544   HL    871CLKE500  871CLKE500   LB    871CLKE300  871CLKE300   HA    871CLKE580  871CLKE580
+  HY    871CLKE300  871CLKE300   BN    871CLKE601  871CLKE601   WN    871CLKE602  871CLKE602   SU    871CLKE611  871CLKE611
+  YP    871CLKE621  871CLKE621   MG    871CLKE650  871CLKE650   CT    871CLKE651  871CLKE651   MS    871CLKE652  871CLKE652
+  MV    871CLKE653  871CLKE653   ML    871CLKE300  871CLKE300   AP    871CLKE300  871CLKE300   MB    871CLKE300  871CLKE300
+  WT    871CLKE691  871CLKE691   BG    871CLKE693  871CLKE693   TS    871CLKE694  871CLKE694   HH    871CLKE500  871CLKE500
+  SD    871CLKE711  871CLKE711   RA    871CLKE300  871CLKE300   SY    871CLKE731  871CLKE731   CW    871CLKE300  871CLKE300
+  BT    871CLKE300  871CLKE300   BC    871CLKE762  871CLKE762   WO    871CLKE802  871CLKE802   SO    871CLKE806  871CLKE806
+  SK    871CLKE812  871CLKE812   CB    871CLKE813  871CLKE813   TO    871CLKE800  871CLKE800   LK    871CLKE820  871CLKE820
+  OV    871CLKE822  871CLKE822   BJ    871CLKE800  871CLKE800   SN    871CLKE825  871CLKE825   CK    871CLKE826  871CLKE826
+  WK    871CLKE827  871CLKE827   CO    871CLKE832  871CLKE832   RO    871CLKE833  871CLKE833   QS    871CLKE834  871CLKE834
+  PO    871CLKE835  871CLKE835   BO    871CLKE837  871CLKE837   LO    871CLKE835  871CLKE835   BK    871CLKE901  871CLKE901
+  WI    871CLKE920  871CLKE920   SS    871CLKE300  871CLKE300   BD    871CLKE950  871CLKE950   EL    871CLKE970  871CLKE970
+  WE    871CLKE970  871CLKE970   AE    871CLKE970  871CLKE970   RL    871CLKE970  871CLKE970   OS    871CLKE132  871CLKE132
+  OH    871CLKE300  871CLKE300   OT    871CLKE300  871CLKE300
+
+SITECODE   SITE INDEX INFORMATION:
+            FR=   78.;  JU=   56.;  PI=   63.;  PU=   83.;  SP=   72.;  SA=   72.;  SR=   79.;  LL=   86.; TM=   53.
+            PP=   71.;  PD=   72.;  WP=   89.;  LP=   83.;  VP=   80.;  BY=   77.;  PC=   77.;  HM=   64.; FM=   53.
+            BE=   53.;  RM=   61.;  SV=   69.;  SM=   69.;  BU=   59.;  BB=   61.;  SB=   53.;  AH=   28.; HI=   57.
+            CA=   62.;  HB=   54.;  RD=   28.;  DW=   31.;  PS=   44.;  AB=   61.;  AS=   72.;  WA=   73.; BA=   61.
+            GA=   72.;  HL=   75.;  LB=   33.;  HA=   41.;  HY=   53.;  BN=   61.;  WN=   61.;  SU=   80.; YP=   85.
+            MG=   82.;  CT=   82.;  MS=   82.;  MV=   47.;  ML=   82.;  AP=   28.;  MB=   36.;  WT=   69.; BG=   72.
+            TS=   67.;  HH=   28.;  SD=   44.;  RA=   39.;  SY=   77.;  CW=   85.;  BT=   62.;  BC=   72.; WO=   72.
+            SO=   82.;  SK=   72.;  CB=   80.;  TO=   46.;  LK=   46.;  OV=   67.;  BJ=   46.;  SN=   67.; CK=   56.
+            WK=   75.;  CO=   77.;  RO=   82.;  QS=   72.;  PO=   57.;  BO=   82.;  LO=   48.;  BK=   62.; WI=   65.
+            SS=   49.;  BD=   64.;  EL=   64.;  WE=   64.;  AE=   64.;  RL=   64.;  OS=   45.;  OH=   36.; OT=   36.
+           SITE SPECIES=CB CODE=   66
+
+INVENTORY POINT CROSS REFERENCE (FVS SEQUENTIAL POINT NUMBER = POINT NUMBER AS ENTERED IN THE INPUT DATA):
+  1=       0
+----------------------------------------------------------------------------------------------------------------------------------
+
+
+                                                     ACTIVITY SCHEDULE
+
+STAND ID= PLANT                         MGMT ID= NONE                                                                            
+
+----------------------------------------------------------------------------------------------------------------------------------
+
+CYCLE  DATE  EXTENSION  KEYWORD   DATE  PARAMETERS:
+-----  ----  ---------  --------  ----  ------------------------------------------------------------------------------------------
+
+   1   2025
+               ESTB     PLANT     2025      66.0000    75.0000    70.0000     1.0000     1.0000     0.0000
+               ESTB     PLANT     2025      73.0000    75.0000    70.0000     1.0000     1.0000     0.0000
+               ESTB     PLANT     2025      69.0000    60.0000    70.0000     1.0000     1.0000     0.0000
+               ESTB     PLANT     2025      37.0000    46.0000    70.0000     1.0000     1.0000     0.0000
+               ESTB     PLANT     2025      44.0000    46.0000    70.0000     1.0000     1.0000     0.0000
+               ESTB     TALLY     2025    2025.0000
+
+   2   2030
+   3   2035
+   4   2040
+   5   2045
+   6   2050
+   7   2055
+   8   2060
+   9   2065
+----------------------------------------------------------------------------------------------------------------------------------
+
+SPECIES      FR      JU      PI      PU      SP      SA      SR      LL      TM      PP
+SDI MAX     655.    354.    412.    499.    490.    385.    490.    332.    398.    398.
+
+SPECIES      PD      WP      LP      VP      BY      PC      HM      FM      BE      RM
+SDI MAX     310.    529.    480.    499.    692.    623.    518.    371.    344.    421.
+
+SPECIES      SV      SM      BU      BB      SB      AH      HI      CA      HB      RD
+SDI MAX     590.    371.    371.    400.    350.    375.    276.    492.    420.    422.
+
+SPECIES      DW      PS      AB      AS      WA      BA      GA      HL      LB      HA
+SDI MAX     257.    147.    364.    414.    408.    423.    414.    338.    492.    430.
+
+SPECIES      HY      BN      WN      SU      YP      MG      CT      MS      MV      ML
+SDI MAX     155.    283.    283.    430.    478.    492.    415.    492.    492.    492.
+
+SPECIES      AP      MB      WT      BG      TS      HH      SD      RA      SY      CW
+SDI MAX     422.    277.    726.    430.    704.    304.    164.    492.    499.    648.
+
+SPECIES      BT      BC      WO      SO      SK      CB      TO      LK      OV      BJ
+SDI MAX     520.    384.    361.    315.    342.    405.    326.    387.    384.    326.
+
+SPECIES      SN      CK      WK      CO      RO      QS      PO      BO      LO      BK
+SDI MAX     417.    336.    365.    417.    414.    342.    311.    370.    410.    343.
+
+SPECIES      WI      SS      BD      EL      WE      AE      RL      OS      OH      OT
+SDI MAX     447.    492.    526.    282.    263.    282.    227.    354.    492.    421.
+
+
+     FOREST VEGETATION SIMULATOR     VERSION 2027.1.1                         -- SOUTHERN U.S. PRV:20261121    12-22-2026  12:26:29
+
+STAND ID: PLANT                         MGMT ID: NONE     
+
+
+                                        STAND COMPOSITION (BASED ON STOCKABLE AREA)
+--------------------------------------------------------------------------------------------------------------------------
+                            PERCENTILE POINTS IN THE
+                     DISTRIBUTION OF STAND ATTRIBUTES BY DBH      TOTAL/ACRE
+        STAND       -----------------------------------------      OF STAND         DISTRIBUTION OF STAND ATTRIBUTES BY
+YEAR  ATTRIBUTES      10     30     50     70     90    100       ATTRIBUTES       SPECIES AND 3 USER-DEFINED SUBCLASSES
+----  -----------   ------ ------ ------ ------ ------ ------   --------------  ------------------------------------------
+                                 (DBH IN INCHES)
+
+
+
+2025  TREES           0.0    0.0    0.0    0.0    0.0     0.0       0. TREES      0.% ---,   0.% ---,   0.% ---,   0.% ---
+      VOLUME:  
+        TOTAL         0.0    0.0    0.0    0.0    0.0     0.0       0. CUFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+        MERCH         0.0    0.0    0.0    0.0    0.0     0.0       0. CUFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+        CUBIC SAW     0.0    0.0    0.0    0.0    0.0     0.0       0. CUFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+        MERCH         0.0    0.0    0.0    0.0    0.0     0.0       0. BDFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+
+ *** FFE MODEL WARNING: NO INITIAL BASAL AREA
+ *** COVER TYPE SET TO RED OAK
+
+
+
+      ACCRETION       0.0    0.0    0.0    0.0    0.0     0.0       0. CUFT/YR    0.% ---,   0.% ---,   0.% ---,   0.% ---
+      MORTALITY       0.0    0.0    0.0    0.0    0.0     0.0       0. CUFT/YR    0.% ---,   0.% ---,   0.% ---,   0.% ---
+
+
+
+2030  TREES           0.1    0.1    0.1    0.1    0.1     0.1     211. TREES     25.% CB1,  25.% WK1,  20.% OV1,  15.% SU1
+      VOLUME:  
+        TOTAL         0.1    0.1    0.1    0.1    0.1     0.1       0. CUFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+        MERCH         0.1    0.1    0.1    0.1    0.1     0.1       0. CUFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+        CUBIC SAW     0.1    0.1    0.1    0.1    0.1     0.1       0. CUFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+        MERCH         0.1    0.1    0.1    0.1    0.1     0.1       0. BDFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+
+
+      ACCRETION       0.1    0.1    0.1    0.1    0.1     0.1       2. CUFT/YR  100.% SU1,   0.% ---,   0.% ---,   0.% ---
+      MORTALITY       0.1    0.1    0.1    0.1    0.1     0.1       0. CUFT/YR    0.% ---,   0.% ---,   0.% ---,   0.% ---
+
+
+
+2035  TREES           0.4    0.5    0.6    0.7    1.1     1.3     208. TREES     25.% WK1,  25.% CB1,  20.% OV1,  15.% GA1
+      VOLUME:  
+        TOTAL         1.0    1.1    1.1    1.2    1.2     1.3       8. CUFT     100.% SU1,   0.% ---,   0.% ---,   0.% ---
+        MERCH         1.3    1.3    1.3    1.3    1.3     1.3       0. CUFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+        CUBIC SAW     1.3    1.3    1.3    1.3    1.3     1.3       0. CUFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+        MERCH         1.3    1.3    1.3    1.3    1.3     1.3       0. BDFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+
+
+      ACCRETION       0.4    0.5    0.6    0.7    0.8     1.3      23. CUFT/YR   33.% OV1,  21.% WK1,  20.% GA1,  20.% CB1
+      MORTALITY       1.0    1.0    1.1    1.1    1.2     1.3       0. CUFT/YR  100.% SU1,   0.% ---,   0.% ---,   0.% ---
+
+
+
+2040  TREES           1.4    1.8    1.9    2.1    2.4     2.6     205. TREES     25.% WK1,  25.% CB1,  20.% OV1,  15.% SU1
+      VOLUME:  
+        TOTAL         1.4    1.8    1.9    2.0    2.4     2.6     125. CUFT      30.% OV1,  20.% WK1,  19.% GA1,  18.% CB1
+        MERCH         2.6    2.6    2.6    2.6    2.6     2.6       0. CUFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+        CUBIC SAW     2.6    2.6    2.6    2.6    2.6     2.6       0. CUFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+        MERCH         2.6    2.6    2.6    2.6    2.6     2.6       0. BDFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+
+
+      ACCRETION       1.6    1.9    2.0    2.1    2.4     2.6      16. CUFT/YR   30.% CB1,  25.% OV1,  23.% WK1,  16.% SU1
+      MORTALITY       1.4    1.7    1.8    1.9    2.1     2.6       0. CUFT/YR   33.% OV1,  30.% WK1,  19.% GA1,  16.% CB1
+
+
+
+2045  TREES           2.5    3.0    3.3    3.6    3.8     4.2     202. TREES     25.% CB1,  24.% WK1,  20.% OV1,  16.% SU1
+      VOLUME:  
+        TOTAL         2.5    3.1    3.3    3.6    3.8     4.2     205. CUFT      28.% OV1,  23.% CB1,  21.% WK1,  14.% SU1
+        MERCH         4.2    4.2    4.2    4.2    4.2     4.2       0. CUFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+        CUBIC SAW     4.2    4.2    4.2    4.2    4.2     4.2       0. CUFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+        MERCH         4.2    4.2    4.2    4.2    4.2     4.2       0. BDFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+
+
+      ACCRETION       2.8    3.2    3.4    3.6    3.9     4.2      31. CUFT/YR   32.% CB1,  26.% WK1,  17.% OV1,  16.% SU1
+      MORTALITY       2.5    3.0    3.1    3.3    3.6     4.2       1. CUFT/YR   34.% WK1,  32.% OV1,  15.% GA1,  13.% CB1
+
+
+
+2050  TREES           3.7    4.1    4.4    4.7    5.2     6.4     198. TREES     25.% CB1,  24.% WK1,  20.% OV1,  16.% SU1
+      VOLUME:  
+        TOTAL         3.8    4.2    4.4    4.7    5.3     6.4     356. CUFT      27.% CB1,  23.% OV1,  23.% WK1,  15.% SU1
+        MERCH         4.8    5.0    5.2    5.4    5.8     6.4      54. CUFT      75.% CB1,  19.% WK1,   6.% OV1,   0.% ---
+        CUBIC SAW     6.4    6.4    6.4    6.4    6.4     6.4       0. CUFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+        MERCH         6.4    6.4    6.4    6.4    6.4     6.4       0. BDFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+
+
+      ACCRETION       3.9    4.3    4.6    4.9    5.4     6.4      54. CUFT/YR   39.% CB1,  28.% WK1,  13.% OV1,  12.% SU1
+      MORTALITY       3.7    4.0    4.2    4.4    4.7     6.4       1. CUFT/YR   31.% WK1,  28.% OV1,  14.% SU1,  13.% CB1
+
+
+
+2055  TREES           4.4    5.0    5.4    5.8    6.5     8.5     195. TREES     25.% CB1,  24.% WK1,  20.% OV1,  16.% SU1
+      VOLUME:  
+        TOTAL         4.6    5.2    5.6    6.1    7.0     8.5     621. CUFT      32.% CB1,  25.% WK1,  19.% OV1,  14.% SU1
+        MERCH         5.0    5.5    5.9    6.4    7.1     8.5     384. CUFT      43.% CB1,  32.% WK1,  20.% OV1,   4.% SU1
+        CUBIC SAW     8.5    8.5    8.5    8.5    8.5     8.5       0. CUFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+        MERCH         8.5    8.5    8.5    8.5    8.5     8.5       0. BDFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+
+
+      ACCRETION       4.7    5.3    5.7    6.2    7.0     8.5      77. CUFT/YR   39.% CB1,  27.% WK1,  13.% SU1,  13.% OV1
+      MORTALITY       4.4    4.9    5.2    5.4    5.9     8.5       2. CUFT/YR   30.% WK1,  24.% OV1,  18.% SU1,  17.% CB1
+
+
+
+2060  TREES           5.1    5.9    6.4    7.1    8.1    10.2     192. TREES     25.% CB1,  24.% WK1,  20.% OV1,  16.% SU1
+      VOLUME:  
+        TOTAL         5.5    6.2    6.9    7.5    8.5    10.2     995. CUFT      35.% CB1,  26.% WK1,  16.% OV1,  13.% SU1
+        MERCH         5.8    6.5    7.0    7.7    8.6    10.2     816. CUFT      39.% CB1,  28.% WK1,  17.% OV1,  11.% SU1
+        CUBIC SAW    10.2   10.2   10.2   10.2   10.2    10.2       0. CUFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+        MERCH        10.2   10.2   10.2   10.2   10.2    10.2       0. BDFT       0.% ---,   0.% ---,   0.% ---,   0.% ---
+
+
+      ACCRETION       5.6    6.4    7.0    7.6    8.6    10.2      99. CUFT/YR   38.% CB1,  29.% WK1,  12.% SU1,  12.% OV1
+      MORTALITY       5.2    5.8    6.2    6.6    7.3    10.2       3. CUFT/YR   30.% WK1,  21.% OV1,  20.% SU1,  20.% CB1
+
+
+
+2065  TREES           5.9    6.7    7.5    8.4    9.5    12.5     188. TREES     25.% CB1,  24.% WK1,  20.% OV1,  16.% SU1
+      VOLUME:  
+        TOTAL         6.3    7.4    8.2    9.0   10.2    12.5    1472. CUFT      36.% CB1,  27.% WK1,  15.% OV1,  13.% SU1
+        MERCH         6.5    7.5    8.3    9.1   10.3    12.5    1334. CUFT      38.% CB1,  28.% WK1,  15.% OV1,  12.% SU1
+        CUBIC SAW    12.3   12.5   12.5   12.5   12.5    12.5      16. CUFT     100.% CB1,   0.% ---,   0.% ---,   0.% ---
+        MERCH        12.3   12.5   12.5   12.5   12.5    12.5      79. BDFT     100.% CB1,   0.% ---,   0.% ---,   0.% ---
+
+
+      ACCRETION       6.4    7.4    8.3    9.1   10.1    12.5     113. CUFT/YR   38.% CB1,  28.% WK1,  12.% SU1,  12.% OV1
+      MORTALITY       6.0    6.7    7.3    7.9    8.7    12.5       4. CUFT/YR   28.% WK1,  21.% CB1,  21.% SU1,  20.% OV1
+
+
+
+2070  TREES           6.7    7.7    8.6    9.5   11.1    14.7     185. TREES     26.% CB1,  24.% WK1,  20.% OV1,  15.% GA1
+      VOLUME:  
+        TOTAL         7.2    8.4    9.3   10.3   11.9    14.7    2014. CUFT      37.% CB1,  27.% WK1,  14.% OV1,  13.% SU1
+        MERCH         7.3    8.5    9.4   10.4   11.9    14.7    1897. CUFT      38.% CB1,  28.% WK1,  14.% OV1,  13.% SU1
+        CUBIC SAW    12.2   12.6   12.7   13.1   14.7    14.7     125. CUFT      79.% CB1,  16.% WK1,   6.% SU1,   0.% ---
+        MERCH        12.2   12.6   12.7   13.1   14.7    14.7     659. BDFT      79.% CB1,  15.% WK1,   6.% SU1,   0.% ---
+
+
+     FOREST VEGETATION SIMULATOR     VERSION 2027.1.1                         -- SOUTHERN U.S. PRV:20261121    12-22-2026  12:26:30
+
+STAND ID: PLANT                         MGMT ID: NONE     
+
+
+------------------------------------------------------------------------------------------------------------------------------
+                     ATTRIBUTES OF SELECTED SAMPLE TREES                 ADDITIONAL STAND ATTRIBUTES (BASED ON STOCKABLE AREA)
+      -----------------------------------------------------------------  -----------------------------------------------------
+      INITIAL                           LIVE   PAST DBH  BASAL   TREES          QUADRATIC   TREES    BASAL  TOP HEIGHT  CROWN
+      TREES/A            DBH    HEIGHT  CROWN   GROWTH   AREA     PER    STAND   MEAN DBH    PER     AREA     LARGEST   COMP
+YEAR   %TILE  SPECIES (INCHES)  (FEET)  RATIO  (INCHES)  %TILE    ACRE   AGE     (INCHES)    ACRE   (SQFT/A) 40/A (FT)  FACTOR
+----  ------- ------- -------- -------- ------ --------- ------- ------  -----  ---------   ------ --------- --------- -------
+
+2025                                          (  5 YRS)
+
+        10     ---       0.00     0.00     0     0.00      0.0    0.00
+        30     ---       0.00     0.00     0     0.00      0.0    0.00
+        50     ---       0.00     0.00     0     0.00      0.0    0.00
+        70     ---       0.00     0.00     0     0.00      0.0    0.00
+        90     ---       0.00     0.00     0     0.00      0.0    0.00
+       100     ---       0.00     0.00     0     0.00      0.0    0.00
+                                                                           0       0.0        0.       0.        0.0      0.0
+
+2030 **                                       (  5 YRS)
+
+        10     CB1       0.10     0.62    79     0.00     10.3    1.05
+        30     CB1       0.10     0.84    86     0.00     30.2    1.05
+        50     SU1       0.10     1.01    86     0.00     49.7    0.64
+        70     WK1       0.10     1.19    80     0.00     69.9    1.05
+        90     SU1       0.10     1.60    83     0.00     89.9    0.64
+       100     WK1       0.10     1.98    85     0.00    100.0    1.05
+                                                                           5       0.1      211.       0.        1.6      0.1
+
+2035 **                                       (  5 YRS)
+
+        10     WK1       0.44     7.65    79     0.27      3.1    0.61
+        30     OV1       0.53     7.19    82     0.35     13.0    0.50
+        50     OV1       0.60     7.74    82     0.40     26.0    0.13
+        70     CB1       0.70    10.28    79     0.48     43.3    0.26
+        90     SU1       1.07    12.65    82     0.78     72.5    0.38
+       100     SU1       1.31    14.86    82     0.97    100.0    0.39
+                                                                          10       0.7      208.       1.       12.7      1.8
+
+2040 **                                       (  5 YRS)
+
+        10     GA1       1.45    18.45    78     0.74      4.6    0.09
+        30     OV1       1.78    17.17    78     1.00     19.1    0.49
+        50     WK1       1.94    21.31    78     1.00     37.1    0.15
+        70     OV1       2.08    19.58    71     1.10     58.3    0.50
+        90     SU1       2.40    25.07    75     1.06     84.2    0.38
+       100     SU1       2.64    27.32    78     1.10    100.0    0.16
+                                                                          15       2.0      205.       4.       25.2     14.0
+
+2045 **                                       (  5 YRS)
+
+        10     GA1       2.49    30.11    74     0.88      5.1    0.16
+        30     OV1       3.05    27.29    73     0.94     20.2    0.48
+        50     OV1       3.33    29.30    74     1.12     38.8    0.12
+        70     SU1       3.59    35.08    74     1.07     60.8    0.37
+        90     SU1       3.79    36.50    74     1.04     85.8    0.10
+       100     CB1       4.25    41.38    74     1.55    100.0    0.16
+                                                                          20       3.3      202.      12.       37.4     39.0
+
+2050                                          (  5 YRS)
+
+        10     GA1       3.90    41.38    70     1.13     12.2    0.15
+        30     OV1       3.82    36.49    69     0.64      9.5    0.47
+        50     OV1       4.53    38.69    70     0.99     51.2    0.12
+        70     SU1       4.73    44.35    70     0.97     65.5    0.37
+        90     SU1       4.35    45.73    70     0.47     38.5    0.10
+       100     CB1       5.93    53.02    73     1.48     98.9    0.16
+                                                                          25       4.4      198.      21.       48.3     67.0
+
+2055                                          (  5 YRS)
+
+        10     GA1       4.59    50.45    67     0.59      9.6    0.15
+        30     OV1       4.53    44.65    66     0.60      8.0    0.45
+        50     OV1       5.28    46.75    67     0.65     33.1    0.12
+        70     SU1       6.68    52.34    68     1.71     85.8    0.37
+        90     SU1       5.48    53.63    67     0.99     46.3    0.09
+       100     CB1       6.88    62.08    70     0.86     89.0    0.16
+                                                                          30       5.5      195.      32.       56.2     89.2
+
+2060                                          (  5 YRS)
+
+        10     GA1       5.73    57.82    64     0.99     15.6    0.15
+        30     OV1       5.08    51.55    63     0.47      4.4    0.44
+        50     OV1       7.11    53.36    64     1.60     58.4    0.11
+        70     SU1       8.46    59.27    65     1.61     89.3    0.36
+        90     SU1       6.20    60.45    64     0.63     29.5    0.09
+       100     CB1       8.48    68.83    67     1.44     89.4    0.16
+                                                                          35       6.6      192.      46.       62.9    109.7
+
+2065                                          (  5 YRS)
+
+        10     GA1       6.74    63.58    61     0.88     18.4    0.15
+        30     OV1       5.69    57.09    60     0.53      3.3    0.43
+        50     OV1       8.71    58.55    61     1.42     65.0    0.11
+        70     SU1       9.32    65.25    62     0.78     78.4    0.36
+        90     SU1       6.96    66.30    61     0.68     22.8    0.09
+       100     CB1      10.55    73.72    64     1.88     92.6    0.15
+                                                                          40       7.8      188.      62.       68.8    132.0
+
+2070                                          (  5 YRS)
+
+        10     GA1       7.33    67.99    58     0.53     11.9    0.14
+        30     OV1       6.77    61.37    57     0.95      5.5    0.41
+        50     OV1      10.31    62.51    58     1.44     70.5    0.11
+        70     SU1      10.17    70.37    59     0.78     66.5    0.36
+        90     SU1       7.46    71.29    58     0.45     14.4    0.09
+       100     CB1      12.38    77.20    61     1.68     94.4    0.15
+                                                                          45       8.9      185.      80.       73.4    155.0
+
+** NOTE:  DUE TO HARVEST, COMPRESSION, OR REGENERATION ESTABLISHMENT, NEW SAMPLE TREES WERE SELECTED.
+
+
+     FOREST VEGETATION SIMULATOR     VERSION 2027.1.1                         -- SOUTHERN U.S. PRV:20261121    12-22-2026  12:26:30
+
+STAND ID: PLANT                         MGMT ID: NONE    
+
+
+
+                                         SUMMARY STATISTICS (PER ACRE OR STAND BASED ON TOTAL STAND AREA)
+--------------------------------------------------------------------------------------------------------------------------------------------------
+                      START OF SIMULATION PERIOD                       REMOVALS               AFTER TREATMENT     GROWTH THIS PERIOD
+         --------------------------------------------------- ----------------------------- ---------------------  ------------------   MAI  ------
+         NO OF              TOP      TOTAL MERCH SAWLG MERCH NO OF TOTAL MERCH SAWLG MERCH              TOP  RES  PERIOD ACCRE MORT   MERCH FOR SS
+YEAR AGE TREES  BA  SDI CCF HT  QMD  CU FT CU FT CU FT BD FT TREES CU FT CU FT CU FT BD FT  BA  SDI CCF HT   QMD  YEARS   PER  YEAR   CU FT TYP ZT
+---- --- ----- --- ---- --- --- ---- ----- ----- ----- ----- ----- ----- ----- ----- ----- --- ---- --- --- ----  ------ ---- -----   ----- ------
+2025   0     0   0    0   0   0  0.0     0     0     0     0     0     0     0     0     0   0    0   0   0  0.0       5    0     0     0.0 999 55
+2030   5   211   0    0   0   2  0.1     0     0     0     0     0     0     0     0     0   0    0   0   2  0.1       5    2     0     0.0 602 34
+2035  10   208   1    3   2  13  0.7     8     0     0     0     0     0     0     0     0   1    3   2  13  0.7       5   23     0     0.0 602 34
+2040  15   205   4   15  14  25  2.0   125     0     0     0     0     0     0     0     0   4   15  14  25  2.0       5   16     0     0.0 602 34
+2045  20   202  12   34  39  37  3.3   205     0     0     0     0     0     0     0     0  12   34  39  37  3.3       5   31     1     0.0 602 34
+2050  25   198  21   54  67  48  4.4   356    54     0     0     0     0     0     0     0  21   54  67  48  4.4       5   54     1     2.2 602 34
+2055  30   195  32   74  89  56  5.5   621   384     0     0     0     0     0     0     0  32   74  89  56  5.5       5   77     2    12.8 602 24
+2060  35   192  46   98 110  63  6.6   995   816     0     0     0     0     0     0     0  46   98 110  63  6.6       5   99     3    23.3 602 23
+2065  40   188  62  124 132  69  7.8  1472  1334    16    79     0     0     0     0     0  62  124 132  69  7.8       5  113     4    33.3 602 23
+2070  45   185  80  152 155  73  8.9  2014  1897   125   659     0     0     0     0     0  80  152 155  73  8.9       0    0     0    42.2 602 22
+
+
+
+
+                                                     ACTIVITY SUMMARY 
+
+STAND ID= PLANT                         MGMT ID= NONE                                                                            
+
+----------------------------------------------------------------------------------------------------------------------------------
+
+CYCLE  DATE  EXTENSION  KEYWORD   DATE  ACTIVITY DISPOSITION  PARAMETERS:
+-----  ----  ---------  --------  ----  --------------------  --------------------------------------------------------------------
+
+   1   2025
+               ESTB     PLANT     2025  DONE IN 2025              66.0000    75.0000    70.0000     1.0000     1.0000     0.0000
+               ESTB     PLANT     2025  DONE IN 2025              73.0000    75.0000    70.0000     1.0000     1.0000     0.0000
+               ESTB     PLANT     2025  DONE IN 2025              69.0000    60.0000    70.0000     1.0000     1.0000     0.0000
+               ESTB     PLANT     2025  DONE IN 2025              37.0000    46.0000    70.0000     1.0000     1.0000     0.0000
+               ESTB     PLANT     2025  DONE IN 2025              44.0000    46.0000    70.0000     1.0000     1.0000     0.0000
+               ESTB     TALLY     2025  DONE IN 2029            2025.0000
+
+   2   2030
+               ESTB     TALLY     2034  DONE IN 2034            2025.0000     2.0000
+
+   3   2035
+               ESTB     TALLY     2039  DONE IN 2039            2025.0000     3.0000
+
+   4   2040
+               ESTB     TALLY     2044  DONE IN 2044            2025.0000     4.0000
+
+   5   2045
+   6   2050
+   7   2055
+   8   2060
+   9   2065
+----------------------------------------------------------------------------------------------------------------------------------
+ 
+ 
+     FOREST VEGETATION SIMULATOR     VERSION 2027.1.1                         -- SOUTHERN U.S. PRV:20261121    12-22-2026  12:26:29
+ 
+----------------------------------------------------------------------------
+                REGENERATION ESTABLISHMENT MODEL VERSION 2.0
+        STAND ID: PLANT                          MANAGEMENT CODE: NONE
+----------------------------------------------------------------------------
+ 
+  SITE PREP SUMMARY
+-------------------
+PREP:NONE MECH BURN
+YEAR:2025 2025 2025
+ PCT:  74   20    6
+ 
+TALLY 1 AT  5 YEARS.  REGENERATION SUMMARY IN THE FALL OF 2029.
+TREES FROM PLANT AND NATURAL KEYWORDS: SPECIES=   GA  SU  CB  OV  WK
+ 
+     SUMMARY OF ALL          SUMMARY OF BEST         TREES < 3.0 IN. DBH
+     TREES REGENERATING      TREES REGENERATING      BEING PROJECTED BY
+     DURING THIS TALLY.      DURING THIS TALLY.      THE PROGNOSIS MODEL
+     -------------------     -------------------     -------------------
+             TREES % OF      TREES % OF  AVERAGE     TREES % OF
+     SPECIES /ACRE TOTAL     /ACRE TOTAL HEIGHT      /ACRE TOTAL SPECIES
+     ------- ----- -----     ----- ----- -------     ----- ----- -------
+        GA     32.   15.       32.   15.   1.0         32.   15.   GA
+        SU     32.   15.       32.   15.   1.1         32.   15.   SU
+        CB     52.   25.       52.   25.   1.0         52.   25.   CB
+        OV     42.   20.       42.   20.   1.1         42.   20.   OV
+        WK     52.   25.       52.   25.   1.1         52.   25.   WK
+             -----           -----                   -----
+              211.            211.                    211.
+ 
+ 
+TALLY 2 AT 10 YEARS.  REGENERATION SUMMARY IN THE FALL OF 2034.
+ 
+     SUMMARY OF ALL          SUMMARY OF BEST         TREES < 3.0 IN. DBH
+     TREES REGENERATING      TREES REGENERATING      BEING PROJECTED BY
+     DURING THIS TALLY.      DURING THIS TALLY.      THE PROGNOSIS MODEL
+     -------------------     -------------------     -------------------
+             TREES % OF      TREES % OF  AVERAGE     TREES % OF
+     SPECIES /ACRE TOTAL     /ACRE TOTAL HEIGHT      /ACRE TOTAL SPECIES
+     ------- ----- -----     ----- ----- -------     ----- ----- -------
+        GA      0.    0.        0.    0.   0.0         32.   15.   GA
+        SU      0.    0.        0.    0.   0.0         32.   15.   SU
+        CB      0.    0.        0.    0.   0.0         51.   25.   CB
+        OV      0.    0.        0.    0.   0.0         42.   20.   OV
+        WK      0.    0.        0.    0.   0.0         52.   25.   WK
+             -----           -----                   -----
+                0.              0.                    208.
+ 
+ 
+TALLY 3 AT 15 YEARS.  REGENERATION SUMMARY IN THE FALL OF 2039.
+ 
+     SUMMARY OF ALL          SUMMARY OF BEST         TREES < 3.0 IN. DBH
+     TREES REGENERATING      TREES REGENERATING      BEING PROJECTED BY
+     DURING THIS TALLY.      DURING THIS TALLY.      THE PROGNOSIS MODEL
+     -------------------     -------------------     -------------------
+             TREES % OF      TREES % OF  AVERAGE     TREES % OF
+     SPECIES /ACRE TOTAL     /ACRE TOTAL HEIGHT      /ACRE TOTAL SPECIES
+     ------- ----- -----     ----- ----- -------     ----- ----- -------
+        GA      0.    0.        0.    0.   0.0         32.   15.   GA
+        SU      0.    0.        0.    0.   0.0         32.   15.   SU
+        CB      0.    0.        0.    0.   0.0         50.   25.   CB
+        OV      0.    0.        0.    0.   0.0         41.   20.   OV
+        WK      0.    0.        0.    0.   0.0         51.   25.   WK
+             -----           -----                   -----
+                0.              0.                    205.
+ 
+ 
+TALLY 4 AT 20 YEARS.  REGENERATION SUMMARY IN THE FALL OF 2044.
+ 
+     SUMMARY OF ALL          SUMMARY OF BEST         TREES < 3.0 IN. DBH
+     TREES REGENERATING      TREES REGENERATING      BEING PROJECTED BY
+     DURING THIS TALLY.      DURING THIS TALLY.      THE PROGNOSIS MODEL
+     -------------------     -------------------     -------------------
+             TREES % OF      TREES % OF  AVERAGE     TREES % OF
+     SPECIES /ACRE TOTAL     /ACRE TOTAL HEIGHT      /ACRE TOTAL SPECIES
+     ------- ----- -----     ----- ----- -------     ----- ----- -------
+        GA      0.    0.        0.    0.   0.0         31.   58.   GA
+        OV      0.    0.        0.    0.   0.0         10.   18.   OV
+        WK      0.    0.        0.    0.   0.0         12.   23.   WK
+             -----           -----                   -----
+                0.              0.                     53.
+ 
