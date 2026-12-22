@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where Wyoming grew and shrank, 2010 to 2020 | Sandip Pantha</title>
+<meta name="description" content="Wyoming's 2010 and 2020 census counts rebuilt from blocks onto the same tract lines, with a dot density map, cluster tests, towns, and county estimates through 2025.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Where Wyoming grew and shrank, 2010 to 2020</h1>
+    <div class="subhero-meta"><span>Interactive map</span><span>Python · GeoPandas · PySAL · Leaflet</span><span>2010 and 2020 Census · Population Estimates</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">Wyoming gained 13,225 people between the 2010 and 2020 censuses, just 2.3%. That small average hides counties that grew by nearly 10% and others that lost more than that. Census tracts were redrawn between the two counts, so this map rebuilds the 2010 population from 86,204 census blocks onto the 2020 tract lines, then compares like with like.</p>
+
+    <div class="stat-row" style="margin-top:6px;">
+      <div class="stat"><b id="k-20">–</b><span id="k-20s">people in 2020</span></div>
+      <div class="stat"><b id="k-25">–</b><span id="k-25s">estimated 2025</span></div>
+      <div class="stat"><b id="k-tr">–</b><span>tracts that grew / shrank</span></div>
+      <div class="stat"><b id="k-mi">–</b><span>Moran's I of tract change (p = 0.002)</span></div>
+    </div>
+
+    <div class="dash-controls no-print">
+      <label>Color tracts by</label>
+      <div class="seg" id="mode"><button data-m="pct">Change</button><button data-m="dens">Density</button><button data-m="lisa">Clusters</button></div>
+      <label class="chk"><input type="checkbox" id="show-dots" style="min-width:0"> Dots, 1 per 20 people</label>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-card"><p class="panel-label" id="map-label"></p><div id="map"></div><div class="legend" id="legend"></div></div>
+      <div class="dash-card"><p class="panel-label">Selected tract</p><div id="detail" class="detail"><span class="note">Click a tract on the map.</span></div>
+        <p class="note" style="margin-top:16px;">The 2010 count for each tract is rebuilt from 2010 blocks whose center falls inside it. About 1.5% of 2010 residents lived in blocks that cross a 2020 tract line, so small tracts can be off by a few dozen people.</p></div>
+    </div>
+
+    <div class="pair">
+      <div class="dash-card"><p class="panel-label">Counties (click a heading to sort)</p>
+        <div class="table-scroll" style="max-height:420px;"><table id="cty-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">2025 figures are Census Bureau estimates; the 2020 to 2025 change is from the July 2020 estimate.</p></div>
+      <div class="dash-card"><p class="panel-label">Towns and places</p>
+        <div class="dash-controls" style="margin:0 0 8px;"><input id="town-q" type="search" placeholder="Search any town" aria-label="Search towns"></div>
+        <div class="table-scroll" style="max-height:380px;"><table id="town-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Shows places of 2,500 or more until you search. Town limits can grow by annexation, so a town's change can include land added to it.</p></div>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;grid-template-columns:1fr;">
+      <div class="map-slot" style="aspect-ratio:2200/1440;border-style:solid;max-width:900px;"><img src="outputs/fig_county_change.webp" alt="Two bar charts of population change by county. From 2010 to 2020, Teton and Laramie grew 9.6% and Sublette fell 14.8%. From 2020 to 2025, Crook, Lincoln and Sheridan grew fastest, and only six counties shrank."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>Nine counties grew, fourteen shrank.</b> Teton and Laramie counties each grew 9.6% from 2010 to 2020, followed by Lincoln (8.1%), Sheridan (6.2%) and Natrona (6.0%). Sublette County lost 14.8%, Washakie 9.9% and Carbon 8.5%. Of the 160 census tracts, 72 grew and 87 shrank; the median tract lost 1.3%.</p>
+      <p style="margin:0 0 10px;"><b>Change clusters, but only a little.</b> Moran's I for tract change is 0.19 (p = 0.002): neighbors tend to change together, but weakly. The local test finds one clear growth cluster, nine tracts around Cheyenne and in Star Valley that added 4,945 people, and one clear decline cluster, nine tracts mostly in Sweetwater and Sublette counties that lost 3,667.</p>
+      <p style="margin:0 0 10px;"><b>Towns.</b> Among places with 2,500 or more people, Mills grew fastest (16.6%), then Gillette (14.8%), Jackson (12.4%) and South Greeley (12.2%). Gillette grew far faster than Campbell County (1.9%), so much of its growth came from people or land moving inside the city limits. Worland (−13.0%), Rawlins (−11.2%), Thermopolis (−9.4%) and Kemmerer (−9.1%) shrank the most.</p>
+      <p style="margin:0;"><b>Since 2020, a different pattern.</b> The state grew another 1.9% from July 2020 to July 2025, and only six counties are estimated to have shrunk. Teton County, a top grower in the 2010s, was flat (−0.2%), while Crook (9.3%), Lincoln (7.8%) and Sheridan (7.2%) grew fastest. Five counties lost people in both periods: Carbon, Hot Springs, Niobrara, Sweetwater and Washakie. More than half of Wyoming's census blocks (57%) had nobody living in them in 2020, which the dot layer makes plain.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0;">A Jupyter notebook (<a href="https://github.com/Sandy9687/wyoming-population-change/blob/main/population_change.ipynb" style="color:var(--teal);">population_change.ipynb</a>), split into explained sections, reads the 2010 and 2020 census block files from Census TIGER, which carry each block's count. Each 2010 block is placed in the 2020 tract that holds its interior point, so both years share the same boundaries. County totals come from the same blocks; the 2025 figures are from the Census Bureau's vintage 2025 estimates, and town counts from the Census API. Global and local Moran's I (PySAL, queen neighbors, 999 permutations) test for clusters of change. The dots are placed at random inside each 2020 block, one for every 20 people.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/wyoming-population-change/blob/main/population_change.ipynb">population_change.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/tracts_2010_2020.csv">Tract table (CSV)</a>
+      <a href="https://github.com/Sandy9687/wyoming-population-change">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
