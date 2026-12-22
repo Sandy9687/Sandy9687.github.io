@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who lives along Wyoming's hazmat corridors | Sandip Pantha</title>
+<meta name="description" content="Residents, towns and schools within the emergency isolation distances of Wyoming's rail main lines and pipelines, and 50 years of FRA train accident reports involving hazardous materials.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Who lives along Wyoming's hazmat corridors</h1>
+    <div class="subhero-meta"><span>Interactive map</span><span>Python · GeoPandas · Leaflet</span><span>BTS rail network · EIA pipelines · FRA accidents · NCES · Census</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">Trains carrying crude oil, ethanol, propane and chlorine run through the middle of Wyoming towns, and pipelines cross the state in every direction. If a rail car of flammable liquid catches fire, the U.S. DOT Emergency Response Guidebook tells first responders to isolate 800 m (half a mile) in every direction, and to consider evacuating 1,600 m (1 mile) for a burning tank car of flammable gas. This map shows who lives and goes to school inside those distances, and where trains carrying hazardous materials have had accidents.</p>
+
+    <div class="dash-controls no-print">
+      <label>Schools near</label>
+      <div class="seg" id="mode"><button data-k="any">Any</button><button data-k="rail">Rail</button><button data-k="liq">Liquid pipelines</button><button data-k="gas">Gas pipelines</button></div>
+      <label class="chk"><input type="checkbox" id="show-rail" style="min-width:0" checked> Rail</label>
+      <label class="chk"><input type="checkbox" id="show-liq" style="min-width:0" checked> Liquid</label>
+      <label class="chk"><input type="checkbox" id="show-gas" style="min-width:0" checked> Gas</label>
+      <label class="chk"><input type="checkbox" id="show-sch" style="min-width:0" checked> Schools</label>
+      <label class="chk"><input type="checkbox" id="show-acc" style="min-width:0"> Train accidents</label>
+    </div>
+
+    <div class="stat-row" style="margin-top:14px;">
+      <div class="stat"><b>104,270</b><span>residents within 800 m of a rail main line, 18% of Wyoming; 35% within 1,600 m</span></div>
+      <div class="stat"><b>37%</b><span>of residents within 800 m of a main line or a liquid or gas pipeline (211,207 people)</span></div>
+      <div class="stat"><b>146</b><span>of 368 public schools within 800 m of a main line or pipeline; 95 of them near a main line</span></div>
+      <div class="stat"><b>29</b><span>train accidents that released hazardous materials since 1978; 3 since 2011</span></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label">Rail main lines, pipelines and schools <span class="count" id="count"></span></p><div id="map"></div>
+      <div class="legend"><span><i class="dot" style="background:#6a4ce2;border-radius:2px;height:4px;width:16px"></i>Rail main line</span><span><i class="dot" style="background:#f47230;border-radius:2px;height:3px;width:16px"></i>Crude, products or gas liquids pipeline</span><span><i class="dot" style="background:#257de0;border-radius:2px;height:3px;width:16px"></i>Natural gas pipeline</span><span><i class="dot" style="background:#00b894"></i>School within 800 m</span><span><i class="dot" style="background:#c8c8c8"></i>Other school</span><span><i class="dot" style="background:#1f2328"></i>Accident, hazmat in train</span><span><i class="dot" style="background:#fff;border:2px solid #1f2328"></i>Accident, no hazmat</span></div>
+      <p class="note">Train accidents are those reported to FRA since 2011 (when coordinates began); larger dots released hazardous materials. Pipeline lines are drawn for national maps and can be off by hundreds of meters. Hover for owners, operators and distances.</p>
+    </div>
+
+    <div class="pair">
+      <div class="dash-card"><p class="panel-label">Towns (click a column to sort)</p>
+        <div class="table-scroll" style="max-height:420px;"><table id="town-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Residents within 800 m, from 2020 census blocks. The 30 towns of 1,000 or more people with the most residents near a main line.</p></div>
+      <div class="dash-card"><p class="panel-label">Train accidents that released hazardous materials, 1978 to 2026</p>
+        <div class="table-scroll" style="max-height:420px;"><table id="rel-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">FRA rail equipment accident reports. "Hazmat cars" is the number in the train; "Released" is how many leaked.</p></div>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:1700/1080;border-style:solid;"><img src="outputs/fig_towns_rail.webp" alt="Bar chart of residents within 800 m of a rail main line by town: Cheyenne 13,588 (21% of the town), Gillette 8,219 (25%), Rock Springs 6,894 (29%), Casper 5,439 (9%), Laramie 5,088 (16%), Evanston 4,525 (38%), down to Newcastle 2,492 (74%)."></div>
+      <div class="map-slot" style="aspect-ratio:2000/880;border-style:solid;"><img src="outputs/fig_fra_years.webp" alt="Stacked bar chart of train accidents in Wyoming reported to FRA each year from 2000 to 2025, from 62 in 2006 to between 15 and 34 a year since 2011. Between 1 and 11 a year had hazmat cars in the train. Nine of the years had a hazardous materials release."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>The rail lines run through the towns.</b> Wyoming has about 1,780 miles of freight main line, split between BNSF (970 miles) and Union Pacific (800 miles). 104,270 people, 18% of the state, live within 800 m of one, and 203,438 (35%) within 1,600 m. Cheyenne has the most (13,588), but small towns that grew up around the depot are the most exposed: 74% of Newcastle, 60% of Wheatland, 54% of Powell and 47% of Douglas and Torrington live within 800 m of a main line, and over 90% of Powell and Douglas within 1,600 m. About 9,900 people within 800 m live outside any town.</p>
+      <p style="margin:0 0 10px;"><b>Pipelines add their own corridors.</b> About 119,700 residents live within 800 m of a crude oil, refined products or gas liquids pipeline, led by Cheyenne (37,078), Casper (20,430) and Rock Springs (14,260), and 40,400 near a natural gas transmission line, led by Rock Springs and Laramie. Counting rail and pipelines together, 211,207 people (37%) are within 800 m of at least one corridor, from 69% of Platte County and 60% of Carbon County to none in Teton and Sublette counties. These pipeline numbers rest on national-scale map lines and are approximate.</p>
+      <p style="margin:0 0 10px;"><b>One school in four is within half a mile of a main line.</b> 95 of Wyoming's 368 public schools are within 800 m of a rail main line, 62 near a liquid pipeline and 18 near a gas pipeline; 146 are near at least one. Cheyenne has 9 near the tracks, and Torrington, Gillette and Powell 5 each.</p>
+      <p style="margin:0;"><b>Releases are rare, and hazmat trains are common.</b> FRA has 2,498 reportable train accidents in Wyoming since 1975. Since 2000, 182 of 890 (20%) involved a train carrying hazardous materials, the most in Sweetwater (46) and Laramie (37) counties, but only 10 released any. The three since 2011 were derailments at Cokeville (2014), Rock Springs (2020, four cars) and Sheridan (2023). The largest recorded evacuation was 125 people near Dale Junction in 1979.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0 0 10px;">A Jupyter notebook (<a href="https://github.com/Sandy9687/wyoming-hazmat-corridors/blob/main/hazmat_corridors.ipynb" style="color:var(--teal);">hazmat_corridors.ipynb</a>), split into explained sections, reads the BTS North American Rail Network (main-line segments in Wyoming), EIA's four pipeline layers clipped to the state, NCES school locations for 2023-24 and FRA rail equipment accident reports. For every populated 2020 census block it finds the distance from the block's interior point to the nearest main line, liquid pipeline and gas pipeline, and sums residents within 800 m and 1,600 m. Accident reports filed by more than one railroad are counted once.</p>
+      <p style="margin:0;"><b>Checking the layers.</b> Of the 387 accidents with coordinates, 99% fall within 500 m of the rail network layer (median 2 m), so the rail lines and the FRA locations agree. The distances are the Emergency Response Guidebook's defaults for a fire, used here as screening distances, not a model of any real release. Rail lines are not weighted by hazmat traffic, which railroads do not publish by line, and PHMSA pipeline incident files were not reachable, so pipeline incidents are not shown.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/wyoming-hazmat-corridors/blob/main/hazmat_corridors.ipynb">hazmat_corridors.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/towns_near_corridors.csv">Towns (CSV)</a>
+      <a href="outputs/schools_corridor_distance.csv">Schools (CSV)</a>
+      <a href="outputs/fra_hazmat_releases_wy.csv">Releases (CSV)</a>
+      <a href="https://github.com/Sandy9687/wyoming-hazmat-corridors">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

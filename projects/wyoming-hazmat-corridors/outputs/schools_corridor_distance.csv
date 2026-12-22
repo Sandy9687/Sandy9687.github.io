@@ -1,0 +1,369 @@
+NAME,CITY,NMCNTY,d_rail,d_liq,d_gas
+Granger Elementary,Granger,Sweetwater County,72.0,1864.0,4265.0
+Shawnee Elementary,Douglas,Converse County,79.0,13448.0,31323.0
+Greybull Middle School,Greybull,Big Horn County,84.0,7228.0,7300.0
+Clearmont K-12 School,Clearmont,Sheridan County,100.0,39034.0,41695.0
+Eastside Elementary,Rock Springs,Sweetwater County,134.0,1129.0,1394.0
+Shoshone Learning Center,Powell,Park County,135.0,11806.0,2155.0
+Rozet Elementary,Rozet,Campbell County,140.0,4285.0,12402.0
+Dry Creek Elementary,Douglas,Converse County,169.0,3709.0,24793.0
+Hot Springs County High School,Thermopolis,Hot Springs County,173.0,16921.0,11560.0
+Greybull High School,Greybull,Big Horn County,174.0,7288.0,7356.0
+Rock Springs High School,Rock Springs,Sweetwater County,193.0,1075.0,1345.0
+Saint Joseph's Children's Home,Torrington,Goshen County,197.0,16457.0,21308.0
+Tongue River Elementary,Ranchester,Sheridan County,205.0,3751.0,25945.0
+LaGrange Elementary,La Grange,Goshen County,206.0,1542.0,1009.0
+Slack Elementary,Ranchester,Sheridan County,209.0,3748.0,25943.0
+Ralph Witters Elementary,Thermopolis,Hot Springs County,265.0,17165.0,11786.0
+Cokeville High School,Cokeville,Lincoln County,292.0,57327.0,23380.0
+Newcastle Middle School,Newcastle,Weston County,304.0,380.0,2808.0
+Moorcroft Secondary School,Moorcroft,Crook County,317.0,8640.0,4324.0
+Laramie Montessori Charter School,Laramie,Albany County,327.0,1278.0,1178.0
+Parkside Elementary,Powell,Park County,329.0,11009.0,2416.0
+Moorcroft Elementary,Moorcroft,Crook County,329.0,8564.0,4198.0
+Torrington High School,Torrington,Goshen County,364.0,15952.0,20926.0
+Lebhart Elementary,Cheyenne,Laramie County,370.0,518.0,15712.0
+Glendo Junior High School,Glendo,Platte County,370.0,7584.0,11234.0
+Glendo Elementary,Glendo,Platte County,370.0,7584.0,11234.0
+Glendo Day Program,Glendo,Platte County,370.0,7584.0,11234.0
+Glendo High School,Glendo,Platte County,370.0,7584.0,11234.0
+Meadowlark Academy,Cheyenne,Laramie County,391.0,3495.0,26217.0
+Albin Elementary,Albin,Laramie County,398.0,8682.0,11091.0
+Medicine Bow Elementary,Medicine Bow,Carbon County,416.0,3701.0,18373.0
+Newcastle High School,Newcastle,Weston County,416.0,285.0,2718.0
+Lovell High School,Lovell,Big Horn County,418.0,805.0,1059.0
+Lusk Middle School,Lusk,Niobrara County,420.0,4909.0,65638.0
+Lusk Elementary,Lusk,Niobrara County,420.0,4909.0,65638.0
+Pioneer Park Elementary,Cheyenne,Laramie County,425.0,667.0,10998.0
+Lingle-Ft. Laramie High School,Lingle,Goshen County,432.0,3930.0,8670.0
+Lingle-Ft. Laramie Elementary,Lingle,Goshen County,432.0,3930.0,8670.0
+Lingle-Ft. Laramie Middle School,Lingle,Goshen County,432.0,3930.0,8670.0
+Willadsen Elementary,Granite Canyon,Laramie County,433.0,1611.0,804.0
+Powder River Basin Children's Center,Gillette,Campbell County,434.0,11830.0,1134.0
+West Side Elementary,Worland,Washakie County,454.0,4587.0,3683.0
+Lincoln Elementary,Torrington,Goshen County,455.0,17891.0,22521.0
+Greybull Elementary,Greybull,Big Horn County,468.0,7012.0,7030.0
+Lincoln Elementary School,Casper,Natrona County,470.0,382.0,49212.0
+Hanna Elementary,Hanna,Carbon County,476.0,3727.0,6623.0
+Wyoming Boys School,Worland,Washakie County,478.0,10081.0,8055.0
+Newcastle Elementary K-2,Newcastle,Weston County,487.0,3075.0,5560.0
+Newcastle Elementary 3-5,Newcastle,Weston County,487.0,3075.0,5560.0
+PODER Academy Secondary School,Cheyenne,Laramie County,492.0,370.0,11266.0
+Fairview Elementary,Cheyenne,Laramie County,506.0,992.0,14975.0
+Cokeville Elementary,Cokeville,Lincoln County,510.0,57780.0,23839.0
+Powell Middle School,Powell,Park County,511.0,11521.0,2534.0
+Prairie View Community School,Chugwater,Platte County,522.0,2406.0,15641.0
+Chugwater School,Chugwater,Platte County,522.0,2406.0,15641.0
+Wheatland High School,Wheatland,Platte County,529.0,3470.0,1657.0
+Peak High School,Wheatland,Platte County,529.0,3470.0,1657.0
+Torrington Middle School,Torrington,Goshen County,535.0,15701.0,20664.0
+Southside Elementary,Powell,Park County,545.0,11743.0,1523.0
+Upton High School,Upton,Weston County,547.0,8946.0,3846.0
+Evansville Elementary,Evansville,Natrona County,555.0,24.0,46917.0
+Trail Elementary,Torrington,Goshen County,556.0,17748.0,22487.0
+Pine Bluffs Elementary,Pine Bluffs,Laramie County,558.0,2288.0,13728.0
+Wagonwheel Elementary,Gillette,Campbell County,600.0,13749.0,3040.0
+Clark Elementary,Evanston,Uinta County,607.0,1960.0,1102.0
+Meadowlark Elementary,Gillette,Campbell County,613.0,12154.0,1739.0
+Alta Vista Elementary,Cheyenne,Laramie County,622.0,172.0,13951.0
+Prairie Wind Elementary,Gillette,Campbell County,622.0,13414.0,5322.0
+Desert Elementary,Wamsutter,Sweetwater County,625.0,496.0,149.0
+Desert Middle School,Wamsutter,Sweetwater County,625.0,496.0,149.0
+Pine Bluffs Jr & Sr High School,Pine Bluffs,Laramie County,636.0,2266.0,13707.0
+Cole Elementary,Cheyenne,Laramie County,638.0,1067.0,12001.0
+Lovell Elementary,Lovell,Big Horn County,647.0,265.0,445.0
+Big Horn Basin Children's Center,Thermopolis,Hot Springs County,652.0,16770.0,11587.0
+Bain Elementary,Cheyenne,Laramie County,656.0,584.0,16803.0
+Southeast Junior High School,Yoder,Goshen County,672.0,36.0,5946.0
+Southeast Elementary,Yoder,Goshen County,672.0,36.0,5946.0
+Southeast High School,Yoder,Goshen County,672.0,36.0,5946.0
+Libbey Elementary,Wheatland,Platte County,674.0,3326.0,1513.0
+Clawson Elementary,Horse Creek,Laramie County,680.0,28317.0,15862.0
+HEM Junior/Senior High School,Hanna,Carbon County,690.0,2490.0,5486.0
+Early Intervention and Education Program,Cheyenne,Laramie County,718.0,678.0,12196.0
+Wyoming Classical Academy,Mills,Natrona County,726.0,1066.0,54212.0
+Powell High School,Powell,Park County,733.0,12236.0,2679.0
+Kemmerer Junior Senior High School,Kemmerer,Lincoln County,733.0,15499.0,2755.0
+Guernsey-Sunrise Junior High,Guernsey,Platte County,737.0,670.0,23380.0
+Guernsey-Sunrise Elementary,Guernsey,Platte County,737.0,670.0,23380.0
+Guernsey-Sunrise High School,Guernsey,Platte County,737.0,670.0,23380.0
+Burns Elementary,Burns,Laramie County,737.0,2966.0,27671.0
+Victory High School,Rawlins,Carbon County,750.0,798.0,856.0
+Upton Middle School,Upton,Weston County,787.0,8867.0,4046.0
+Upton Elementary,Upton,Weston County,787.0,8867.0,4046.0
+Twin Spruce Junior High School,Gillette,Campbell County,788.0,12981.0,2351.0
+Niobrara County High School,Lusk,Niobrara County,790.0,6002.0,64622.0
+Washington Elementary,Green River,Sweetwater County,795.0,372.0,248.0
+Evanston Middle School,Evanston,Uinta County,817.0,1165.0,2135.0
+Burns Jr & Sr High School,Burns,Laramie County,822.0,3140.0,27749.0
+Tongue River Middle School,Ranchester,Sheridan County,846.0,2555.0,26275.0
+Hebard Elementary,Cheyenne,Laramie County,878.0,645.0,13255.0
+Sunrise Elementary,Cheyenne,Laramie County,880.0,1502.0,17743.0
+Sheridan Junior High School,Sheridan,Sheridan County,893.0,7002.0,12360.0
+The Wright Place,Sheridan,Sheridan County,893.0,7002.0,12360.0
+Hayden Peak Academy,Wilson,Uinta County,914.0,1091.0,2108.0
+North Evanston Elementary,Evanston,Uinta County,926.0,2976.0,1498.0
+PODER Academy,Cheyenne,Laramie County,929.0,869.0,13335.0
+Lakeview Elementary,Gillette,Campbell County,943.0,11043.0,346.0
+Rock River Elementary,Rock River,Albany County,950.0,15443.0,11286.0
+Rock River Junior High School,Rock River,Albany County,950.0,15443.0,11286.0
+Rock River High School,Rock River,Albany County,950.0,15443.0,11286.0
+Freedom Elementary,Cheyenne,Laramie County,957.0,2115.0,9385.0
+New Frontier High School,Kemmerer,Lincoln County,959.0,15740.0,2561.0
+Aspen Elementary,Evanston,Uinta County,980.0,467.0,2716.0
+Walnut Elementary,Rock Springs,Sweetwater County,991.0,249.0,702.0
+East Side Elementary,Worland,Washakie County,1001.0,3291.0,2531.0
+Stocktrail Elementary,Gillette,Campbell County,1012.0,13857.0,3168.0
+South Side Elementary,Worland,Washakie County,1030.0,3742.0,2877.0
+Douglas Intermediate School,Douglas,Converse County,1067.0,1759.0,7660.0
+Lovell Middle School,Lovell,Big Horn County,1072.0,900.0,964.0
+Goins Elementary,Cheyenne,Laramie County,1089.0,443.0,11089.0
+Canyon Elementary School,Kemmerer,Lincoln County,1098.0,15822.0,2369.0
+Douglas Upper Elementary School,Douglas,Converse County,1102.0,1899.0,7514.0
+Davis Middle School,Evanston,Uinta County,1121.0,1292.0,1412.0
+Platte River School,Torrington,Goshen County,1128.0,15898.0,20845.0
+Cathedral Home for Children,Laramie,Albany County,1149.0,6203.0,3240.0
+Saddle Ridge Elementary,Cheyenne,Laramie County,1190.0,2810.0,20022.0
+Douglas Middle School,Douglas,Converse County,1195.0,3070.0,6561.0
+Spring Creek Elementary,Laramie,Albany County,1206.0,1277.0,990.0
+Campbell County High School,Gillette,Campbell County,1208.0,12222.0,2243.0
+Hillcrest Elementary,Gillette,Campbell County,1226.0,11844.0,2295.0
+Laura Irwin Elementary,Basin,Big Horn County,1229.0,1908.0,1611.0
+Slade Elementary,Laramie,Albany County,1234.0,3330.0,2979.0
+Uinta Meadows Elementary,Evanston,Uinta County,1237.0,744.0,2308.0
+Henry A. Coffeen Elementary,Sheridan,Sheridan County,1272.0,6701.0,10781.0
+Natrona County High School,Casper,Natrona County,1288.0,758.0,52079.0
+Westside Elementary,Powell,Park County,1288.0,10107.0,3428.0
+Riverside Middle/High School,Basin,Big Horn County,1294.0,1872.0,1578.0
+Glenrock Jr/Sr High School,Glenrock,Converse County,1295.0,1091.0,22699.0
+Johnson Junior High School,Cheyenne,Laramie County,1310.0,255.0,11135.0
+Park Elementary,Casper,Natrona County,1330.0,706.0,51856.0
+Arp Elementary,Cheyenne,Laramie County,1334.0,108.0,14129.0
+Black Butte High School,Rock Springs,Sweetwater County,1354.0,313.0,313.0
+Cottonwood Elementary,Casper,Natrona County,1372.0,1473.0,53132.0
+Rocky Mountain High School,Cowley,Big Horn County,1373.0,3208.0,5124.0
+Rocky Mountain Middle School,Cowley,Big Horn County,1373.0,3208.0,5124.0
+Shoshoni Junior High School,Shoshoni,Fremont County,1377.0,31285.0,2434.0
+Shoshoni Elementary,Shoshoni,Fremont County,1377.0,31285.0,2434.0
+Shoshoni High School,Shoshoni,Fremont County,1377.0,31285.0,2434.0
+Youth Emergency Services Inc.,Gillette,Campbell County,1382.0,11091.0,389.0
+South High School,Cheyenne,Laramie County,1398.0,57.0,11095.0
+Woods Learning Center,Casper,Natrona County,1405.0,46.0,48952.0
+Eastside Elementary,Cody,Park County,1410.0,4509.0,21734.0
+UW Laboratory School,Laramie,Albany County,1424.0,2500.0,2257.0
+Deming Elementary,Cheyenne,Laramie County,1426.0,19.0,11896.0
+Douglas High School,Douglas,Converse County,1437.0,3387.0,8385.0
+Thermopolis Middle School,Thermopolis,Hot Springs County,1439.0,18509.0,12999.0
+Douglas Primary School,Douglas,Converse County,1452.0,3413.0,8498.0
+Henderson Elementary,Cheyenne,Laramie County,1483.0,1047.0,15385.0
+Casper Classical Academy,Casper,Natrona County,1539.0,472.0,50395.0
+Grant Elementary,Glenrock,Converse County,1542.0,1359.0,22370.0
+Pineview Elementary,Casper,Natrona County,1543.0,251.0,49614.0
+Miller Elementary,Cheyenne,Laramie County,1543.0,968.0,12714.0
+Rawlins Middle School,Rawlins,Carbon County,1556.0,1609.0,5.0
+West Elementary,Wheatland,Platte County,1560.0,2240.0,468.0
+Cody High School,Cody,Park County,1573.0,5362.0,21668.0
+Natural Bridge Academy,Glenrock,Converse County,1591.0,1289.0,24492.0
+Rawlins High School,Rawlins,Carbon County,1594.0,1636.0,49.0
+Truman Elementary,Green River,Sweetwater County,1619.0,2476.0,3393.0
+Lincoln Middle School,Green River,Sweetwater County,1627.0,2247.0,3279.0
+Rocky Mountain Elementary,Cowley,Big Horn County,1663.0,3284.0,5376.0
+White Hawk Academy,Worland,Washakie County,1668.0,3223.0,2311.0
+Worland High School,Worland,Washakie County,1668.0,3223.0,2311.0
+Heart Mountain Academy,Cody,Park County,1683.0,5352.0,21579.0
+Triumph High School,Cheyenne,Laramie County,1691.0,657.0,11145.0
+Verda James Elementary,Casper,Natrona County,1697.0,99.0,48582.0
+Laramie Plains Academy,Cheyenne,Laramie County,1699.0,314.0,16114.0
+Horizon Alternative School,Evanston,Uinta County,1728.0,511.0,1875.0
+Monroe Elementary School,Green River,Sweetwater County,1755.0,2125.0,3242.0
+Evanston High School,Evanston,Uinta County,1790.0,601.0,1618.0
+Worland Middle School,Worland,Washakie County,1809.0,2956.0,2066.0
+Dean Morgan Middle School,Casper,Natrona County,1819.0,1414.0,52585.0
+Beitel Elementary,Laramie,Albany County,1853.0,1857.0,1475.0
+East High School,Cheyenne,Laramie County,1897.0,649.0,15828.0
+Glenrock Intermediate School,Glenrock,Converse County,1953.0,1651.0,24477.0
+Kelly Walsh High School,Casper,Natrona County,1977.0,519.0,49368.0
+Baggs Elementary,Cheyenne,Laramie County,2006.0,439.0,16876.0
+Cody Middle School,Cody,Park County,2011.0,2978.0,21269.0
+Wheatland Middle School,Wheatland,Platte County,2029.0,1724.0,47.0
+Carey Junior High School,Cheyenne,Laramie County,2044.0,254.0,16225.0
+Sagebrush Elementary,Sheridan,Sheridan County,2159.0,6769.0,13310.0
+Rossman Elementary,Cheyenne,Laramie County,2160.0,663.0,11601.0
+Meadowlark Elementary,Sheridan,Sheridan County,2201.0,5431.0,10101.0
+Journey Elementary,Casper,Natrona County,2236.0,2680.0,54512.0
+Harrison Elementary,Green River,Sweetwater County,2326.0,2085.0,2757.0
+Rock Springs Junior High,Rock Springs,Sweetwater County,2334.0,225.0,358.0
+Sheridan Day Program,Sheridan,Sheridan County,2379.0,6251.0,12780.0
+Laramie Middle School,Laramie,Albany County,2417.0,3965.0,3621.0
+Green River High School,Green River,Sweetwater County,2432.0,1609.0,3699.0
+Wyoming Behavioral Institute,Casper,Natrona County,2443.0,1281.0,50757.0
+Glenn Livingston Elementary,Cody,Park County,2455.0,4851.0,20768.0
+Manor Heights Elementary,Casper,Natrona County,2518.0,1185.0,50220.0
+Velma Linford Elementary,Laramie,Albany County,2533.0,329.0,736.0
+Sheridan High School,Sheridan,Sheridan County,2557.0,6313.0,13057.0
+Sunset Elementary,Cody,Park County,2561.0,2402.0,20721.0
+Sunflower Elementary,Gillette,Campbell County,2576.0,14032.0,3842.0
+Dildine Elementary,Cheyenne,Laramie County,2633.0,1949.0,18504.0
+Centennial Middle School,Casper,Natrona County,2686.0,56.0,49214.0
+Southridge Elementary,Casper,Natrona County,2715.0,3038.0,54490.0
+Expedition Academy,Green River,Sweetwater County,2805.0,1449.0,3109.0
+Sage Valley Junior High School,Gillette,Campbell County,2859.0,14950.0,4528.0
+Highland Park Elementary,Sheridan,Sheridan County,2874.0,5144.0,11607.0
+Whiting High School,Laramie,Albany County,2922.0,2337.0,1677.0
+Rawlins Elementary,Rawlins,Carbon County,2928.0,2981.0,1465.0
+Roosevelt Learning Center,Rock Springs,Sweetwater County,2942.0,1775.0,2055.0
+Desert View Elementary,Rock Springs,Sweetwater County,2959.0,2064.0,1826.0
+Indian Paintbrush  Elementary,Laramie,Albany County,2988.0,4488.0,4047.0
+Central High School,Cheyenne,Laramie County,3006.0,523.0,12088.0
+Gilchrist Elementary,Cheyenne,Laramie County,3011.0,8516.0,7212.0
+Afflerbach Elementary,Cheyenne,Laramie County,3033.0,1682.0,11622.0
+Little Snake River Valley School,Baggs,Carbon County,3044.0,3097.0,1542.0
+Paintbrush Elementary,Gillette,Campbell County,3072.0,15086.0,4707.0
+Summit Elementary School,Casper,Natrona County,3333.0,12.0,49970.0
+Laramie High School,Laramie,Albany County,3337.0,2251.0,1050.0
+McCormick Junior High School,Cheyenne,Laramie County,3363.0,414.0,12303.0
+Spirit Mountain Academy,Cody,Park County,3392.0,7109.0,21787.0
+Westwood High School,Gillette,Campbell County,3402.0,14549.0,4598.0
+Sage Elementary,Rock Springs,Sweetwater County,3543.0,1498.0,1708.0
+Sagewood Elementary,Casper,Natrona County,3552.0,2183.0,52225.0
+Jessup Elementary,Cheyenne,Laramie County,3554.0,745.0,12148.0
+C Y Middle School,Casper,Natrona County,3559.0,4078.0,55054.0
+Pronghorn Elementary,Gillette,Campbell County,3634.0,15210.0,5567.0
+Pilot Butte Elementary,Rock Springs,Sweetwater County,3677.0,1627.0,1830.0
+Ft. Caspar Academy,Casper,Natrona County,3870.0,4269.0,53806.0
+Roosevelt High School,Casper,Natrona County,3872.0,4393.0,54880.0
+Stagecoach Elementary,Rock Springs,Sweetwater County,3906.0,1811.0,1949.0
+Paradise Valley Elementary,Casper,Natrona County,3921.0,3347.0,52034.0
+John C. Schiffer Collaborative School,Sheridan,Sheridan County,3939.0,5003.0,8097.0
+Coyote Ridge,Cheyenne,Laramie County,3972.0,257.0,14396.0
+Thunder Basin High School,Gillette,Campbell County,4016.0,15278.0,5304.0
+Davis Elementary,Cheyenne,Laramie County,4090.0,270.0,13073.0
+Hobbs Elementary,Cheyenne,Laramie County,4098.0,848.0,13852.0
+Buffalo Ridge Elementary,Cheyenne,Laramie County,4108.0,209.0,16599.0
+Anderson Elementary,Cheyenne,Laramie County,4141.0,924.0,15968.0
+Cheyenne Classical Academy,Cheyenne,Laramie County,4154.0,410.0,17184.0
+Snowy Range Academy,Laramie,Albany County,4275.0,3275.0,1929.0
+Crest Hill Elementary,Casper,Natrona County,4415.0,3981.0,55763.0
+Buffalo Ridge Elementary,Gillette,Campbell County,4586.0,14967.0,5638.0
+Wyoming Girls School,Sheridan,Sheridan County,4606.0,3433.0,7617.0
+Meadowlark Elementary,Cheyenne,Laramie County,4993.0,144.0,16820.0
+Oregon Trail Elementary,Casper,Natrona County,5510.0,3210.0,50350.0
+Conestoga Elementary,Gillette,Campbell County,5651.0,13571.0,7316.0
+Woodland Park Elementary,Sheridan,Sheridan County,5687.0,3759.0,6460.0
+Bar Nunn Elementary,Casper,Natrona County,5846.0,779.0,47533.0
+Northpark Elementary,Rock Springs,Sweetwater County,5934.0,4576.0,4565.0
+The Bridge School,Dayton,Sheridan County,7747.0,5522.0,27159.0
+Tongue River High School,Dayton,Sheridan County,7747.0,5522.0,27159.0
+Prairie Wind Elementary,Cheyenne,Laramie County,7837.0,151.0,14521.0
+Rawhide Elementary,Gillette,Campbell County,7884.0,10447.0,576.0
+Wright Jr. & Sr. High School,Wright,Campbell County,10449.0,2432.0,3993.0
+Cottonwood Elementary,Wright,Campbell County,10555.0,2097.0,4042.0
+Walker Creek Elementary,Douglas,Converse County,11339.0,9177.0,36563.0
+Big Horn Middle School,Big Horn,Sheridan County,13576.0,4173.0,1190.0
+Big Horn Elementary,Big Horn,Sheridan County,13584.0,4113.0,1246.0
+Big Horn High School,Big Horn,Sheridan County,13690.0,4253.0,1313.0
+Poison Spider Elementary,Casper,Natrona County,13953.0,1881.0,38288.0
+Urie Elementary,Lyman,Uinta County,15059.0,5347.0,1473.0
+Carpenter Elementary,Carpenter,Laramie County,16102.0,4420.0,20082.0
+Lyman Intermediate School,Lyman,Uinta County,16596.0,6579.0,1957.0
+White Elementary,Douglas,Converse County,17253.0,10047.0,9792.0
+Lyman High School,Lyman,Uinta County,17355.0,7318.0,3652.0
+Mountain View High School,Mountain View,Uinta County,19814.0,9810.0,1803.0
+Mountain View K-8,Mountain View,Uinta County,20610.0,10697.0,2837.0
+Moss Agate Elementary,Douglas,Converse County,20875.0,11797.0,871.0
+Elk Mountain Elementary,Elk Mountain,Carbon County,22226.0,1020.0,82.0
+Red Creek Elementary,Casper,Natrona County,23060.0,60.0,52913.0
+Harmony Elementary,Laramie,Albany County,23805.0,23042.0,21931.0
+Story Elementary,Story,Sheridan County,24885.0,1938.0,6830.0
+Thoman Ranch Elementary,Kemmerer,Sweetwater County,26475.0,8685.0,136.0
+Recluse School,Recluse,Campbell County,27961.0,12068.0,1704.0
+Burlington Middle School,Burlington,Big Horn County,28216.0,21882.0,2449.0
+Burlington High School,Burlington,Big Horn County,28216.0,21882.0,2449.0
+Burlington Elementary,Burlington,Big Horn County,28216.0,21882.0,2449.0
+Lance Creek Elementary,Lance Creek,Niobrara County,29271.0,1228.0,67215.0
+Aspen Early Learning Center,Riverton,Fremont County,30067.0,61622.0,3790.0
+Wapiti Elementary,Cody,Park County,30637.0,33529.0,41465.0
+4-J Elementary School,Gillette,Campbell County,30769.0,2335.0,10642.0
+Ashgrove Elementary,Riverton,Fremont County,31767.0,63406.0,4766.0
+Clark Elementary,Powell,Park County,32019.0,25358.0,22778.0
+Rendezvous Elementary,Riverton,Fremont County,32130.0,63789.0,5008.0
+Jackson Elementary,Riverton,Fremont County,32337.0,64020.0,5260.0
+Riverton Middle School,Riverton,Fremont County,32715.0,64498.0,6326.0
+Frontier Academy,Riverton,Fremont County,32867.0,64648.0,6331.0
+Riverton High School,Riverton,Fremont County,32987.0,64789.0,6594.0
+Willow Creek Elementary,Riverton,Fremont County,33383.0,65035.0,5186.0
+Saratoga Elementary,Saratoga,Carbon County,34392.0,27696.0,29936.0
+Saratoga Middle/High School,Saratoga,Carbon County,34507.0,28073.0,30225.0
+Notch Peak Elementary,Wheatland,Albany County,35177.0,4772.0,29446.0
+New West High School,Buffalo,Johnson County,35267.0,5325.0,10836.0
+Clear Creek Middle School,Buffalo,Johnson County,35628.0,5991.0,11191.0
+Meadowlark Elementary,Buffalo,Johnson County,35719.0,5995.0,11159.0
+Cloud Peak Elementary,Buffalo,Johnson County,35848.0,6158.0,11231.0
+Buffalo High School,Buffalo,Johnson County,36264.0,6703.0,11126.0
+St. Stephens Indian School,St. Stephens,Fremont County,36992.0,68398.0,3751.0
+Ten Sleep K-12,Ten Sleep,Washakie County,38365.0,36492.0,37368.0
+Sundance Secondary School,Sundance,Crook County,39637.0,6197.0,39479.0
+Sundance Elementary,Sundance,Crook County,39872.0,5996.0,39720.0
+Hulett School,Hulett,Crook County,40176.0,14075.0,28661.0
+Arapahoe Elementary,Arapahoe,Fremont County,42572.0,74215.0,6836.0
+Arapahoe Charter High School,Arapahoe,Fremont County,42601.0,74243.0,6824.0
+Wind River Middle School,Pavillion,Fremont County,43483.0,73675.0,13123.0
+Wind River High School,Pavillion,Fremont County,43483.0,73675.0,13123.0
+Wind River Learning Academy,Pavillion,Fremont County,43639.0,73771.0,13217.0
+Wind River Elementary,Pavillion,Fremont County,43639.0,73771.0,13217.0
+Centennial Elementary,Centennial,Albany County,45091.0,20418.0,20604.0
+Meeteetse School,Meeteetse,Park County,45626.0,1112.0,22175.0
+Midwest School,Midwest,Natrona County,48627.0,430.0,39753.0
+Little Powder Elementary,Weston,Campbell County,51475.0,1190.0,10769.0
+Sunrise School,Lander,Fremont County,52452.0,83243.0,11270.0
+Valley Elementary,Cody,Park County,52885.0,49729.0,50676.0
+La Barge Elementary,LaBarge,Lincoln County,53819.0,2455.0,370.0
+Osmond Elementary,Afton,Lincoln County,56054.0,74671.0,59065.0
+Wyoming Indian Middle School,Ethete,Fremont County,57740.0,89562.0,23669.0
+Wyoming Indian High School,Ethete,Fremont County,58419.0,90299.0,24704.0
+Wyoming Indian Elementary,Ethete,Fremont County,59708.0,91709.0,27118.0
+Farson-Eden Elementary,Farson,Sweetwater County,60302.0,31288.0,25492.0
+Farson-Eden Middle School,Farson,Sweetwater County,60302.0,31288.0,25492.0
+Farson-Eden High School,Farson,Sweetwater County,60302.0,31288.0,25492.0
+Swift Creek High School,Afton,Lincoln County,61424.0,77870.0,61440.0
+McKinnon Elementary,McKinnon,Sweetwater County,61488.0,51463.0,26602.0
+Encampment K-12 School,Encampment,Carbon County,61709.0,53943.0,56663.0
+Afton Elementary,Afton,Lincoln County,62336.0,78314.0,61721.0
+Star Valley High School,Afton,Lincoln County,62731.0,79991.0,63495.0
+Star Valley Middle School,Afton,Lincoln County,63970.0,80650.0,63934.0
+Ft. Washakie Middle School,Ft. Washakie,Fremont County,65191.0,96996.0,30744.0
+Ft. Washakie High School,Ft. Washakie,Fremont County,65191.0,96996.0,30744.0
+Ft. Washakie Elementary,Ft. Washakie,Fremont County,65191.0,96996.0,30744.0
+Lander Middle School,Lander,Fremont County,66663.0,84018.0,25333.0
+Lander Valley High School,Lander,Fremont County,67465.0,84487.0,26312.0
+Gannett Peak Elementary,Lander,Fremont County,67484.0,82939.0,25724.0
+Baldwin Creek Elementary,Lander,Fremont County,67545.0,84036.0,26209.0
+Pathfinder High School,Lander,Fremont County,67590.0,83311.0,25972.0
+Kaycee School,Kaycee,Johnson County,75941.0,6565.0,24552.0
+Thayne Elementary,Thayne,Lincoln County,82553.0,97523.0,78883.0
+Big Piney High School,Big Piney,Sublette County,83039.0,33241.0,16266.0
+Big Piney Elementary,Big Piney,Sublette County,83186.0,33133.0,16380.0
+Big Piney Middle School,Big Piney,Sublette County,83197.0,33098.0,16385.0
+Jeffrey City Elementary,Jeffrey City,Fremont County,83504.0,12478.0,38386.0
+Crowheart Elementary,Crowheart,Fremont County,83749.0,87037.0,54948.0
+Etna Elementary,Etna,Lincoln County,94552.0,107670.0,88131.0
+Dubois Elementary,Dubois,Fremont County,113809.0,92281.0,95776.0
+Dubois Middle School,Dubois,Fremont County,113809.0,92281.0,95776.0
+Dubois High School,Dubois,Fremont County,113809.0,92281.0,95776.0
+Pinedale Elementary,Pinedale,Sublette County,121071.0,74998.0,57329.0
+Pinedale High School,Pinedale,Sublette County,122281.0,75264.0,58044.0
+Pinedale Middle School,Pinedale,Sublette County,122417.0,75344.0,58153.0
+Skyline High School,Pinedale,Sublette County,122446.0,75521.0,58263.0
+Bondurant Elementary,Bondurant,Sublette County,124944.0,106607.0,84341.0
+Red Top Meadows,Wilson,Teton County,133385.0,134276.0,112507.0
+Munger Mountain Elementary School,Jackson,Teton County,135030.0,131759.0,109727.0
+Moran Elementary,Moran,Teton County,138474.0,135719.0,136969.0
+Jackson Hole High School,Jackson,Teton County,143832.0,142477.0,120477.0
+Colter Elementary,Jackson,Teton County,144060.0,142698.0,120697.0
+Summit Innovations School,Jackson,Teton County,144145.0,142805.0,120804.0
+Jackson Hole Middle School,Jackson,Teton County,144457.0,143137.0,121135.0
+Jackson Elementary,Jackson,Teton County,147194.0,144088.0,121983.0
+Wilson Elementary,Wilson,Teton County,147828.0,148623.0,126716.0
+C-V Ranch,Wilson,Teton County,152210.0,151513.0,129493.0
+Kelly Elementary,Kelly,Teton County,161003.0,153646.0,134186.0
+Alta Elementary,Alta,Teton County,175622.0,178852.0,158341.0
