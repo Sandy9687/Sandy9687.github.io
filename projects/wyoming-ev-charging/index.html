@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EV fast charging gaps on Wyoming highways | Sandip Pantha</title>
+<meta name="description" content="How far every half mile of Wyoming's Interstates and U.S. highways is from a public DC fast charger, and where the Interstates fall short of the federal 50-mile spacing standard.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>EV fast charging gaps on Wyoming highways</h1>
+    <div class="subhero-meta"><span>Interactive map</span><span>Python · GeoPandas · Leaflet</span><span>DOE Alternative Fuels Data Center · Census TIGER roads</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">Wyoming has long empty stretches between towns, winters that cut battery range, and heavy through traffic on I-80. The federal NEVI program asks states to put a strong fast charging site at least every 50 miles along their main highways. This map measures how far each half mile of Wyoming's Interstates and U.S. highways is from a public DC fast charger today, counting chargers just across the state line.</p>
+
+    <div class="dash-controls no-print">
+      <label>Which chargers count</label>
+      <div class="seg" id="net"><button data-n="ccs">CCS (most EVs)</button><button data-n="any">CCS or Tesla</button><button data-n="nevi">NEVI-style only</button></div>
+      <label class="chk"><input type="checkbox" id="show-l2" style="min-width:0"> Level 2 chargers</label>
+    </div>
+
+    <div class="stat-row" style="margin-top:14px;">
+      <div class="stat"><b id="k-far">–</b><span>of highway miles are over 25 miles from a site</span></div>
+      <div class="stat"><b id="k-farmi">–</b><span>miles of highway over 25 miles from a site</span></div>
+      <div class="stat"><b id="k-gap">–</b><span id="k-gap-s">longest Interstate gap</span></div>
+      <div class="stat"><b id="k-over">–</b><span>Interstate gaps longer than 50 miles</span></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label">Distance from the highway to the nearest fast charging site</p><div id="map"></div>
+      <div class="legend"><span><i style="background:#257de0"></i>under 10 mi</span><span><i style="background:#9cc3ee"></i>10 to 25 mi</span><span><i style="background:#f9c9a3"></i>25 to 50 mi</span><span><i style="background:#f47230"></i>over 50 mi</span><span><i class="dot" style="background:#257de0"></i>CCS site</span><span><i class="dot" style="background:#f47230"></i>Tesla-only site</span><span><i class="dot" style="background:#fff;border:2px solid #1f2328"></i>NEVI-style site</span><span><i class="dot" style="background:#5b6470"></i>Level 2 only</span></div>
+      <p class="note">Distances are straight-line from the road to the charger, so the drive is longer. Station data from AFDC, last updated <span id="updated"></span>.</p>
+    </div>
+
+    <div class="pair">
+      <div class="dash-card"><p class="panel-label">Gaps between sites within 1 mile of the Interstates</p>
+        <div class="table-scroll" style="max-height:380px;"><table id="gap-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Bold rows are longer than the 50-mile standard. Hops between sites in the same town are left out. Measured along the road, west to east (I-80, I-90) or south to north (I-25). Gaps at a state line are measured from the border.</p></div>
+      <div class="dash-card"><p class="panel-label">Highway routes, most miles far from a site first</p>
+        <div class="table-scroll" style="max-height:380px;"><table id="route-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Stretches a U.S. highway shares with an Interstate are counted under the Interstate.</p></div>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2000/840;border-style:solid;"><img src="outputs/fig_miles_by_distance.webp" alt="Stacked bars of highway miles by distance to the nearest fast charger. Counting CCS sites, 1,882 of 3,270 miles are more than 25 miles away; counting Tesla too, 1,519; counting only NEVI-style sites, 2,640."></div>
+      <div class="map-slot" style="aspect-ratio:2000/960;border-style:solid;"><img src="outputs/fig_sites_by_year.webp" alt="Bar chart of Wyoming fast charging sites by year opened. Early sites from 2013 to 2018 were all Tesla; most CCS sites opened from 2022 on."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>A young, thin network.</b> Wyoming has 49 public fast charging sites: 33 with the CCS plug most EVs use and 16 Tesla Superchargers with Tesla plugs only. Every site still open from before 2019 is a Tesla, and 36 of the 49 opened in 2022 or later. Thirteen sites, all Electrify America or EVgo, meet the core of the federal NEVI test (four or more CCS ports at 150 kW or more). AFDC lists no planned stations in Wyoming.</p>
+      <p style="margin:0 0 10px;"><b>Most highway miles are far from a charger.</b> Of about 3,270 miles of Interstate and U.S. highway, 58% are more than 25 miles in a straight line from a CCS site and 412 miles are more than 50. Counting Tesla sites, which most brands can now use with an adapter, cuts the share to 46% and the miles beyond 50 to 92. Counting only NEVI-style sites, 81% of the miles are more than 25 miles away.</p>
+      <p style="margin:0 0 10px;"><b>The Interstates have long holes.</b> On I-80, there is no CCS site within a mile of the road for 144 miles between Rawlins and Cheyenne; in Laramie, the only fast charger within a mile of I-80 is a Tesla Supercharger. Evanston to Rock Springs is 97 miles. On I-25, Cheyenne to Casper is 175 miles with no CCS site by the road; Tesla sites in Wheatland and Evansville break it into 71 and 102 miles. Casper to Buffalo is another 116. On I-90, Sheridan to Gillette is 106 miles. Every Interstate has at least two gaps longer than 50 miles in all three versions of the network.</p>
+      <p style="margin:0;"><b>Away from the Interstates.</b> The longest stretches far from any charger are on the two-lane U.S. highways of the Bighorn Basin and the eastern plains: all 198 miles of U.S. 16 in Wyoming are more than 25 miles from a CCS site, and parts of U.S. 18, 20 and 85 are more than 70.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0;">A Jupyter notebook (<a href="https://github.com/Sandy9687/wyoming-ev-charging/blob/main/ev_charging.ipynb" style="color:var(--teal);">ev_charging.ipynb</a>), split into explained sections, downloads every open, public electric charging station in Wyoming and the six neighboring states from the Department of Energy's Alternative Fuels Data Center, and reads each site's connector types, port counts and power. It samples the Interstates and U.S. highways from Census TIGER every half mile, drops the second carriageway of divided highways and stretches shared by two routes, and finds the nearest site in three versions of the network. Along each Interstate it places the sites within 1 mile of the road at their position along it and measures the gaps. NEVI also sets rules on uptime, payment and power sharing that this data cannot check, so "NEVI-style" is a floor, not a compliance test.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/wyoming-ev-charging/blob/main/ev_charging.ipynb">ev_charging.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/interstate_gaps.csv">Interstate gaps (CSV)</a>
+      <a href="https://github.com/Sandy9687/wyoming-ev-charging">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

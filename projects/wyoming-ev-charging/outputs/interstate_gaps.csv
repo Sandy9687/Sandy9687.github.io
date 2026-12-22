@@ -1,0 +1,76 @@
+route,from,to,start_mi,gap_mi,net
+I-80,Utah line,Flying J EV Charging Station (Evanston),0.0,3.8,ccs
+I-80,Flying J EV Charging Station (Evanston),"Kroger Smiths 86 (Evanston, WY) (Evanston)",3.8,0.6,ccs
+I-80,"Kroger Smiths 86 (Evanston, WY) (Evanston)","Kroger Smiths 182 (Rock Springs, WY) (Rock Springs)",4.4,97.3,ccs
+I-80,"Kroger Smiths 182 (Rock Springs, WY) (Rock Springs)",Flying J EV Charging Station (Rock Springs),101.7,2.6,ccs
+I-80,Flying J EV Charging Station (Rock Springs),One9 EV Charging Station (Wamsutter),104.3,68.2,ccs
+I-80,One9 EV Charging Station (Wamsutter),Flying J EV Charging Station (Rawlins),172.5,35.8,ccs
+I-80,Flying J EV Charging Station (Rawlins),"Kroger-City Market 412 (Rawlins, WY) (Rawlins)",208.3,5.5,ccs
+I-80,"Kroger-City Market 412 (Rawlins, WY) (Rawlins)",Flying J EV Charging Station (Cheyenne),213.8,143.6,ccs
+I-80,Flying J EV Charging Station (Cheyenne),Tyrrell Chevrolet (Cheyenne),357.4,0.8,ccs
+I-80,Tyrrell Chevrolet (Cheyenne),Halladay Motors Inc (Cheyenne),358.2,0.0,ccs
+I-80,Halladay Motors Inc (Cheyenne),Cobblestone Inn Pine Bluffs (Pine Bluffs),358.3,41.0,ccs
+I-80,Cobblestone Inn Pine Bluffs (Pine Bluffs),Nebraska line,399.2,1.3,ccs
+I-80,Utah line,"Evanston, WY - Tesla Supercharger (Evanston)",0.0,3.5,any
+I-80,"Evanston, WY - Tesla Supercharger (Evanston)",Flying J EV Charging Station (Evanston),3.5,0.3,any
+I-80,Flying J EV Charging Station (Evanston),"Kroger Smiths 86 (Evanston, WY) (Evanston)",3.8,0.6,any
+I-80,"Kroger Smiths 86 (Evanston, WY) (Evanston)","Rock Springs, WY - Tesla Supercharger (Rock Springs)",4.4,97.2,any
+I-80,"Rock Springs, WY - Tesla Supercharger (Rock Springs)","Kroger Smiths 182 (Rock Springs, WY) (Rock Springs)",101.6,0.1,any
+I-80,"Kroger Smiths 182 (Rock Springs, WY) (Rock Springs)",Flying J EV Charging Station (Rock Springs),101.7,2.6,any
+I-80,Flying J EV Charging Station (Rock Springs),One9 EV Charging Station (Wamsutter),104.3,68.2,any
+I-80,One9 EV Charging Station (Wamsutter),Flying J EV Charging Station (Rawlins),172.5,35.8,any
+I-80,Flying J EV Charging Station (Rawlins),"Kroger-City Market 412 (Rawlins, WY) (Rawlins)",208.3,5.5,any
+I-80,"Kroger-City Market 412 (Rawlins, WY) (Rawlins)","Rawlins, WY - Tesla Supercharger (Rawlins)",213.8,0.1,any
+I-80,"Rawlins, WY - Tesla Supercharger (Rawlins)","Laramie, WY - Tesla Supercharger (Laramie)",213.9,95.0,any
+I-80,"Laramie, WY - Tesla Supercharger (Laramie)",Flying J EV Charging Station (Cheyenne),308.9,48.5,any
+I-80,Flying J EV Charging Station (Cheyenne),Tyrrell Chevrolet (Cheyenne),357.4,0.8,any
+I-80,Tyrrell Chevrolet (Cheyenne),Halladay Motors Inc (Cheyenne),358.2,0.0,any
+I-80,Halladay Motors Inc (Cheyenne),Cobblestone Inn Pine Bluffs (Pine Bluffs),358.3,41.0,any
+I-80,Cobblestone Inn Pine Bluffs (Pine Bluffs),Nebraska line,399.2,1.3,any
+I-80,Utah line,Flying J EV Charging Station (Evanston),0.0,3.8,nevi
+I-80,Flying J EV Charging Station (Evanston),"Kroger Smiths 86 (Evanston, WY) (Evanston)",3.8,0.6,nevi
+I-80,"Kroger Smiths 86 (Evanston, WY) (Evanston)","Kroger Smiths 182 (Rock Springs, WY) (Rock Springs)",4.4,97.3,nevi
+I-80,"Kroger Smiths 182 (Rock Springs, WY) (Rock Springs)",Flying J EV Charging Station (Rock Springs),101.7,2.6,nevi
+I-80,Flying J EV Charging Station (Rock Springs),One9 EV Charging Station (Wamsutter),104.3,68.2,nevi
+I-80,One9 EV Charging Station (Wamsutter),Flying J EV Charging Station (Rawlins),172.5,35.8,nevi
+I-80,Flying J EV Charging Station (Rawlins),"Kroger-City Market 412 (Rawlins, WY) (Rawlins)",208.3,5.5,nevi
+I-80,"Kroger-City Market 412 (Rawlins, WY) (Rawlins)",Flying J EV Charging Station (Cheyenne),213.8,143.6,nevi
+I-80,Flying J EV Charging Station (Cheyenne),Nebraska line,357.4,43.1,nevi
+I-25,Colorado line,Flying J EV Charging Station (Cheyenne),0.0,7.9,ccs
+I-25,Flying J EV Charging Station (Cheyenne),Tyrrell Chevrolet (Cheyenne),7.9,2.0,ccs
+I-25,Tyrrell Chevrolet (Cheyenne),Halladay Motors Inc (Cheyenne),9.9,0.3,ccs
+I-25,Halladay Motors Inc (Cheyenne),KG FORD CHEY POWER LINK 2 (Cheyenne),10.2,0.1,ccs
+I-25,KG FORD CHEY POWER LINK 2 (Cheyenne),KG FORD CHEY POWER LINK 1 (Cheyenne),10.3,0.0,ccs
+I-25,KG FORD CHEY POWER LINK 1 (Cheyenne),"Target T0164 (Casper, WY) (Casper)",10.3,174.7,ccs
+I-25,"Target T0164 (Casper, WY) (Casper)",Flying J EV Charging Station (Casper),185.0,0.5,ccs
+I-25,Flying J EV Charging Station (Casper),I-90 at Buffalo,185.5,115.9,ccs
+I-25,Colorado line,Flying J EV Charging Station (Cheyenne),0.0,7.9,any
+I-25,Flying J EV Charging Station (Cheyenne),Tyrrell Chevrolet (Cheyenne),7.9,2.0,any
+I-25,Tyrrell Chevrolet (Cheyenne),Halladay Motors Inc (Cheyenne),9.9,0.3,any
+I-25,Halladay Motors Inc (Cheyenne),KG FORD CHEY POWER LINK 2 (Cheyenne),10.2,0.1,any
+I-25,KG FORD CHEY POWER LINK 2 (Cheyenne),KG FORD CHEY POWER LINK 1 (Cheyenne),10.3,0.0,any
+I-25,KG FORD CHEY POWER LINK 1 (Cheyenne),"Wheatland, WY - Tesla Supercharger (Wheatland)",10.3,70.8,any
+I-25,"Wheatland, WY - Tesla Supercharger (Wheatland)","Evansville, WY - Tesla Supercharger (Evansville)",81.1,101.6,any
+I-25,"Evansville, WY - Tesla Supercharger (Evansville)","Target T0164 (Casper, WY) (Casper)",182.6,2.4,any
+I-25,"Target T0164 (Casper, WY) (Casper)",Flying J EV Charging Station (Casper),185.0,0.5,any
+I-25,Flying J EV Charging Station (Casper),Sinclair - Tesla Supercharger (Buffalo),185.5,114.8,any
+I-25,Sinclair - Tesla Supercharger (Buffalo),I-90 at Buffalo,300.3,1.0,any
+I-25,Colorado line,Flying J EV Charging Station (Cheyenne),0.0,7.9,nevi
+I-25,Flying J EV Charging Station (Cheyenne),"Target T0164 (Casper, WY) (Casper)",7.9,177.1,nevi
+I-25,"Target T0164 (Casper, WY) (Casper)",Flying J EV Charging Station (Casper),185.0,0.5,nevi
+I-25,Flying J EV Charging Station (Casper),I-90 at Buffalo,185.5,115.9,nevi
+I-90,Montana line,SHERIDAN MOTORS CPE250 (Sheridan),0.0,22.0,ccs
+I-90,SHERIDAN MOTORS CPE250 (Sheridan),Flying J EV Charging Station (Gillette),22.0,105.9,ccs
+I-90,Flying J EV Charging Station (Gillette),"Kroger Smiths 180 (Gillette, WY) (Gillette)",127.8,0.2,ccs
+I-90,"Kroger Smiths 180 (Gillette, WY) (Gillette)",South Dakota line,128.0,80.5,ccs
+I-90,Montana line,SHERIDAN MOTORS CPE250 (Sheridan),0.0,22.0,any
+I-90,SHERIDAN MOTORS CPE250 (Sheridan),"Sheridan, WY - Tesla Supercharger (Sheridan)",22.0,2.8,any
+I-90,"Sheridan, WY - Tesla Supercharger (Sheridan)",Sinclair - Tesla Supercharger (Buffalo),24.7,34.6,any
+I-90,Sinclair - Tesla Supercharger (Buffalo),"Gillette, WY - Tesla Supercharger (Gillette)",59.4,66.6,any
+I-90,"Gillette, WY - Tesla Supercharger (Gillette)","Gillette, WY - South Douglas Highway - Tesla Supercharger (Gillette)",125.9,1.9,any
+I-90,"Gillette, WY - South Douglas Highway - Tesla Supercharger (Gillette)",Flying J EV Charging Station (Gillette),127.8,0.0,any
+I-90,Flying J EV Charging Station (Gillette),"Kroger Smiths 180 (Gillette, WY) (Gillette)",127.8,0.2,any
+I-90,"Kroger Smiths 180 (Gillette, WY) (Gillette)",South Dakota line,128.0,80.5,any
+I-90,Montana line,Flying J EV Charging Station (Gillette),0.0,127.8,nevi
+I-90,Flying J EV Charging Station (Gillette),"Kroger Smiths 180 (Gillette, WY) (Gillette)",127.8,0.2,nevi
+I-90,"Kroger Smiths 180 (Gillette, WY) (Gillette)",South Dakota line,128.0,80.5,nevi
