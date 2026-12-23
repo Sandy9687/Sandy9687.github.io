@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Powder River Basin coal mines from space: bare land against coal output, 2017 to 2024 | Sandip Pantha</title>
+<meta name="description" content="Eight summers of Sentinel-2 imagery map the open ground at nine Powder River Basin coal mines and compare it with MSHA production. Output fell 39% while bare land stayed about the same.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Powder River Basin coal mines from space, 2017 to 2024">
+<meta property="og:description" content="Coal output from the basin fell 39% from 2017 to 2024, but the bare ground at its mines stayed at about 44,000 acres. Sentinel-2 against MSHA production.">
+<meta property="og:url" content="https://sandy9687.github.io/projects/gillette-mine-expansion/">
+<meta property="og:image" content="https://sandy9687.github.io/projects/gillette-mine-expansion/figures/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Powder River Basin coal mines from space: bare land against coal output, 2017 to 2024</h1>
+    <div class="subhero-meta"><span>Remote sensing · Change detection · Web map</span><span>Python · Sentinel-2 STAC · rasterio · Leaflet</span><span>Sentinel-2 L2A 2017-2024, MSHA production, OpenStreetMap mine outlines</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 14px;">The mines south of Gillette, Wyoming produce more coal than any other region in the country. Their output has fallen fast since 2017. This project asks whether the land they keep open fell with it. Eight early summers of Sentinel-2 imagery show which ground was bare at each mine, and the result is set against each mine's yearly production from the Mine Safety and Health Administration.</p>
+    <p class="note" style="max-width:820px;margin:0 0 22px;">"Bare" means bare in at least half of the clear satellite views from mid-May to mid-July. It covers pits, spoil, haul roads and new ground being reclaimed before plants take hold. It is not a permit boundary or a regulator's figure.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b id="s-mt"></b><span id="s-mt-t"></span></div>
+      <div class="stat"><b id="s-bare"></b><span id="s-bare-t"></span></div>
+      <div class="stat"><b id="s-tpa"></b><span id="s-tpa-t"></span></div>
+      <div class="stat"><b id="s-flow"></b><span id="s-flow-t"></span></div>
+    </div>
+
+    <div class="dash-controls no-print" style="margin-top:14px;">
+      <label>Base map</label>
+      <div class="seg" id="bsel"><button data-k="img" class="on">Imagery</button><button data-k="topo">Topographic</button></div>
+      <label style="margin-left:auto;">Bare ground layer</label>
+      <div class="seg" id="osel"><button data-k="on" class="on">Show</button><button data-k="off">Hide</button></div>
+    </div>
+    <div class="dash-grid">
+      <div class="dash-card"><p class="panel-label" id="map-label">Map</p><div id="map"></div>
+        <div class="slider-row no-print"><button class="btn-plain" id="play" style="margin-left:0;">▶ Play</button><input type="range" id="yr" min="0" max="7" value="7"><span class="yr-big" id="yr-l"></span></div>
+        <div class="legend"><span><i style="background:#d9d9d9"></i>Bare in 25 to 50% of clear views</span><span><i style="background:#6b6b6b"></i>Bare in 50 to 75%</span><span><i style="background:#111"></i>Bare in 75% or more</span><span><i style="background:transparent;border:2px solid #f28c28"></i>Mine area</span></div>
+        <p class="note">Click a mine for its bare acres and coal each year. Base maps from the USGS National Map; the imagery base is a single recent date, not the year shown.</p></div>
+      <div class="dash-card"><p class="panel-label">Mine selected</p>
+        <h3 id="m-title" style="margin:0 0 6px;font-size:20px;"></h3>
+        <p id="m-sub" class="note" style="margin:0 0 10px;"></p>
+        <div id="m-chart" class="chart"></div>
+        <p class="note">Top: bare acres in the mine area each summer. Bottom: the mine's coal output (MSHA). Each chart has its own scale; the year on the slider is darker.</p>
+      </div>
+    </div>
+
+    <div class="pair" style="margin-top:20px;">
+      <div class="dash-card"><p class="panel-label">Each mine, 2017 against 2024</p><div style="overflow-x:auto"><table id="mine-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Coal in million short tons. Click a row to show the mine on the map.</p></div>
+      <div class="dash-card"><p class="panel-label">All nine mines, each summer</p><div style="overflow-x:auto"><table id="yr-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">"Opened" is ground green the summer before and bare this summer; "turned green" is the reverse. "Map noise" is the rate of false openings in open rangeland away from the mines, scaled to the size of the mine areas.</p></div>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2030/640;border-style:solid;grid-column:1/-1;"><img src="figures/fig_land_coal.webp" alt="Two charts. Left: bare acres in the nine mine areas each summer from 2017 to 2024, between about 40,000 and 54,000 acres, labelled with coal output that falls from 305 to 185 million tons. Right: acres newly opened and acres turned green each year; more ground opened than turned green from 2018 to 2020, and more turned green from 2022 to 2024. A dashed line shows map noise far below both."></div>
+      <div class="map-slot" style="aspect-ratio:750/1100;border-style:solid;max-width:560px;"><img src="figures/map_complexes.webp" alt="Map of the nine mine areas from Buckskin in the north to Antelope in the south, shaded by how often each 30 m cell was bare in summer 2024, with ground opened from 2018 to 2024 in orange along the active pit edges."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;" id="t1"></p>
+      <p style="margin:0 0 10px;" id="t2"></p>
+      <p style="margin:0;" id="t3"></p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0 0 10px;">A Jupyter notebook (<a href="https://github.com/Sandy9687/gillette-mine-expansion/blob/main/mine_expansion.ipynb" style="color:var(--teal);">mine_expansion.ipynb</a>), split into explained sections, searches Microsoft Planetary Computer for Sentinel-2 Level-2A scenes over a 30 m grid around the mines. For each summer it takes the eight clearest scenes from each of the six tiles, reads red and near-infrared at 20 m, masks cloud, shadow and snow with the scene classification layer, and counts how often each cell had a vegetation index (NDVI) below 0.15.</p>
+      <p style="margin:0 0 10px;">A cell is part of a mine area only if it was bare in at least three of the eight summers and sits in a large bare patch that touches a mine outline in OpenStreetMap. Mines that touch through the rail line are split by giving each bare cell to the nearest outline within 3 km. Unnamed outlines take the name of the nearest MSHA mine within 5 km. Coal production comes from MSHA's quarterly open data, summed by year.</p>
+      <p style="margin:0;"><b>Limits.</b> The window starts in mid-May to avoid snow and dry late summers, but a dry spring still makes more ground look bare: 2020 and 2021 show both more bare land and more noise in open rangeland. Two other NDVI cutoffs (0.12 and 0.18) give the same flat trend. Bare acres include land being reclaimed but not yet green, so they are not the same as the disturbed area in a mine permit. The Coal Creek and Antelope names come from MSHA points near unnamed outlines and should be read as approximate. The correlation of 0.82 between bare acres and output is mostly about mine size: big mines keep more land open, but within a mine the land did not fall with output.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code and data</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/gillette-mine-expansion/blob/main/mine_expansion.ipynb">mine_expansion.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/mines_land_vs_coal.csv">Mines, land against coal (CSV)</a>
+      <a href="outputs/basin_by_year.csv">All mines by year (CSV)</a>
+      <a href="outputs/complex_flows.csv">Each mine, each year (CSV)</a>
+      <a href="outputs/summary.json">Summary (JSON)</a>
+      <a href="https://github.com/Sandy9687/gillette-mine-expansion">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

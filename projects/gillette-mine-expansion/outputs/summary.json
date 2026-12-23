@@ -1,0 +1,430 @@
+{
+ "years": [
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "bounds": [
+  43.39539970878284,
+  -105.59426420419624,
+  44.50476472146784,
+  -105.15139182884897
+ ],
+ "basin": [
+  {
+   "year": 2017,
+   "bare_ac": 44795.4,
+   "new_ac": 0.0,
+   "reclaimed_ac": 0.0,
+   "flicker_outside_ac": null,
+   "noise_at_mine_size_ac": null,
+   "bare_ac_ndvi_012": 36556.2,
+   "bare_ac_ndvi_018": 50086.2,
+   "mt": 305.3,
+   "tons_per_bare_ac": 6814.9
+  },
+  {
+   "year": 2018,
+   "bare_ac": 39529.7,
+   "new_ac": 2052.9,
+   "reclaimed_ac": 1355.9,
+   "flicker_outside_ac": 2121.4,
+   "noise_at_mine_size_ac": 62.4,
+   "bare_ac_ndvi_012": 32127.0,
+   "bare_ac_ndvi_018": 45465.3,
+   "mt": 293.5,
+   "tons_per_bare_ac": 7423.9
+  },
+  {
+   "year": 2019,
+   "bare_ac": 44505.1,
+   "new_ac": 2672.3,
+   "reclaimed_ac": 736.3,
+   "flicker_outside_ac": 3302.6,
+   "noise_at_mine_size_ac": 97.1,
+   "bare_ac_ndvi_012": 37984.1,
+   "bare_ac_ndvi_018": 48748.1,
+   "mt": 267.0,
+   "tons_per_bare_ac": 5999.7
+  },
+  {
+   "year": 2020,
+   "bare_ac": 53389.5,
+   "new_ac": 3895.9,
+   "reclaimed_ac": 460.8,
+   "flicker_outside_ac": 12911.6,
+   "noise_at_mine_size_ac": 379.8,
+   "bare_ac_ndvi_012": 45265.1,
+   "bare_ac_ndvi_018": 57804.6,
+   "mt": 210.0,
+   "tons_per_bare_ac": 3933.1
+  },
+  {
+   "year": 2021,
+   "bare_ac": 53902.0,
+   "new_ac": 713.7,
+   "reclaimed_ac": 910.0,
+   "flicker_outside_ac": 3367.5,
+   "noise_at_mine_size_ac": 99.0,
+   "bare_ac_ndvi_012": 44121.2,
+   "bare_ac_ndvi_018": 58837.1,
+   "mt": 230.1,
+   "tons_per_bare_ac": 4268.7
+  },
+  {
+   "year": 2022,
+   "bare_ac": 43927.5,
+   "new_ac": 729.2,
+   "reclaimed_ac": 3238.3,
+   "flicker_outside_ac": 560.7,
+   "noise_at_mine_size_ac": 16.5,
+   "bare_ac_ndvi_012": 33972.4,
+   "bare_ac_ndvi_018": 51308.2,
+   "mt": 237.7,
+   "tons_per_bare_ac": 5411.7
+  },
+  {
+   "year": 2023,
+   "bare_ac": 41951.8,
+   "new_ac": 543.1,
+   "reclaimed_ac": 1633.3,
+   "flicker_outside_ac": 1895.5,
+   "noise_at_mine_size_ac": 55.7,
+   "bare_ac_ndvi_012": 32005.4,
+   "bare_ac_ndvi_018": 48045.8,
+   "mt": 230.5,
+   "tons_per_bare_ac": 5493.4
+  },
+  {
+   "year": 2024,
+   "bare_ac": 44444.1,
+   "new_ac": 849.5,
+   "reclaimed_ac": 2612.2,
+   "flicker_outside_ac": 5366.2,
+   "noise_at_mine_size_ac": 157.8,
+   "bare_ac_ndvi_012": 34803.0,
+   "bare_ac_ndvi_018": 50323.8,
+   "mt": 185.0,
+   "tons_per_bare_ac": 4163.2
+  }
+ ],
+ "mines": [
+  {
+   "name": "North Antelope Rochelle Mine",
+   "bare_2017": 10598.7,
+   "bare_2024": 10257.9,
+   "mt_2017": 101.6,
+   "mt_2024": 59.8,
+   "bare_change_pct": -3.2,
+   "mt_change_pct": -41.1
+  },
+  {
+   "name": "Black Thunder Mine",
+   "bare_2017": 14779.0,
+   "bare_2024": 15854.5,
+   "mt_2017": 70.5,
+   "mt_2024": 44.5,
+   "bare_change_pct": 7.3,
+   "mt_change_pct": -36.9
+  },
+  {
+   "name": "Antelope Coal Mine",
+   "bare_2017": 5457.6,
+   "bare_2024": 5263.9,
+   "mt_2017": 28.5,
+   "mt_2024": 15.0,
+   "bare_change_pct": -3.5,
+   "mt_change_pct": -47.4
+  },
+  {
+   "name": "Belle Ayr Mine",
+   "bare_2017": 6401.2,
+   "bare_2024": 6239.5,
+   "mt_2017": 15.8,
+   "mt_2024": 14.6,
+   "bare_change_pct": -2.5,
+   "mt_change_pct": -7.6
+  },
+  {
+   "name": "Eagle Butte Mine",
+   "bare_2017": 1878.4,
+   "bare_2024": 1938.1,
+   "mt_2017": 17.3,
+   "mt_2024": 11.0,
+   "bare_change_pct": 3.2,
+   "mt_change_pct": -36.1
+  },
+  {
+   "name": "Caballo Mine",
+   "bare_2017": 1978.7,
+   "bare_2024": 1709.7,
+   "mt_2017": 11.1,
+   "mt_2024": 10.8,
+   "bare_change_pct": -13.6,
+   "mt_change_pct": -3.0
+  },
+  {
+   "name": "Rawhide Mine",
+   "bare_2017": 786.5,
+   "bare_2024": 1046.2,
+   "mt_2017": 10.3,
+   "mt_2024": 9.0,
+   "bare_change_pct": 33.0,
+   "mt_change_pct": -12.5
+  },
+  {
+   "name": "Buckskin Mine",
+   "bare_2017": 944.5,
+   "bare_2024": 1132.3,
+   "mt_2017": 14.5,
+   "mt_2024": 6.8,
+   "bare_change_pct": 19.9,
+   "mt_change_pct": -53.5
+  },
+  {
+   "name": "Coal Creek Mine",
+   "bare_2017": 1970.8,
+   "bare_2024": 1002.0,
+   "mt_2017": 9.0,
+   "mt_2024": 1.6,
+   "bare_change_pct": -49.2,
+   "mt_change_pct": -82.7
+  }
+ ],
+ "scene_n": {
+  "2017": {
+   "scenes_found": 31,
+   "tiles": 6,
+   "scenes": 31,
+   "used": 21,
+   "errors": 0,
+   "median_clear_views": 6
+  },
+  "2018": {
+   "scenes_found": 75,
+   "tiles": 6,
+   "scenes": 48,
+   "used": 25,
+   "errors": 1,
+   "median_clear_views": 7
+  },
+  "2019": {
+   "scenes_found": 54,
+   "tiles": 6,
+   "scenes": 39,
+   "used": 24,
+   "errors": 0,
+   "median_clear_views": 8
+  },
+  "2020": {
+   "scenes_found": 69,
+   "tiles": 6,
+   "scenes": 48,
+   "used": 25,
+   "errors": 1,
+   "median_clear_views": 7
+  },
+  "2021": {
+   "scenes_found": 75,
+   "tiles": 6,
+   "scenes": 48,
+   "used": 29,
+   "errors": 0,
+   "median_clear_views": 8
+  },
+  "2022": {
+   "scenes_found": 104,
+   "tiles": 6,
+   "scenes": 48,
+   "used": 29,
+   "errors": 0,
+   "median_clear_views": 8
+  },
+  "2023": {
+   "scenes_found": 94,
+   "tiles": 6,
+   "scenes": 48,
+   "used": 31,
+   "errors": 0,
+   "median_clear_views": 8
+  },
+  "2024": {
+   "scenes_found": 54,
+   "tiles": 6,
+   "scenes": 42,
+   "used": 25,
+   "errors": 0,
+   "median_clear_views": 8
+  }
+ },
+ "r_mine_years": 0.8212089985914879,
+ "io_check": {
+  "2017": {
+   "water": 0.9,
+   "crops": 1.1,
+   "built": 1.3,
+   "bare ground": 24.7,
+   "rangeland": 72.0
+  },
+  "2019": {
+   "water": 1.1,
+   "crops": 0.0,
+   "built": 1.6,
+   "bare ground": 17.3,
+   "rangeland": 80.0
+  },
+  "2021": {
+   "water": 1.0,
+   "crops": 1.9,
+   "built": 1.5,
+   "bare ground": 14.0,
+   "rangeland": 81.7
+  },
+  "2023": {
+   "water": 0.9,
+   "crops": 0.6,
+   "built": 1.4,
+   "bare ground": 8.9,
+   "rangeland": 88.3
+  }
+ },
+ "production": [
+  {
+   "2017": 4.18,
+   "2018": 4.09,
+   "2019": 3.72,
+   "2020": 3.74,
+   "2021": 3.5,
+   "2022": 3.74,
+   "2023": 3.75,
+   "2024": 3.69,
+   "CURRENT_MINE_NAME": "Wyodak Mine"
+  },
+  {
+   "2017": 15.83,
+   "2018": 18.47,
+   "2019": 10.22,
+   "2020": 11.17,
+   "2021": 14.45,
+   "2022": 14.26,
+   "2023": 15.16,
+   "2024": 14.63,
+   "CURRENT_MINE_NAME": "Belle Ayr Mine"
+  },
+  {
+   "2017": 70.51,
+   "2018": 71.13,
+   "2019": 71.98,
+   "2020": 50.19,
+   "2021": 59.36,
+   "2022": 62.18,
+   "2023": 60.57,
+   "2024": 44.48,
+   "CURRENT_MINE_NAME": "Black Thunder"
+  },
+  {
+   "2017": 16.39,
+   "2018": 12.61,
+   "2019": 11.91,
+   "2020": 9.77,
+   "2021": 12.87,
+   "2022": 12.46,
+   "2023": 9.41,
+   "2024": 4.31,
+   "CURRENT_MINE_NAME": "Cordero Rojo Mine"
+  },
+  {
+   "2017": 10.35,
+   "2018": 9.5,
+   "2019": 10.09,
+   "2020": 9.49,
+   "2021": 11.6,
+   "2022": 10.34,
+   "2023": 9.79,
+   "2024": 9.05,
+   "CURRENT_MINE_NAME": "Rawhide Mine"
+  },
+  {
+   "2017": 11.13,
+   "2018": 11.33,
+   "2019": 12.6,
+   "2020": 11.63,
+   "2021": 13.86,
+   "2022": 12.06,
+   "2023": 15.3,
+   "2024": 10.79,
+   "CURRENT_MINE_NAME": "Caballo Mine"
+  },
+  {
+   "2017": 17.26,
+   "2018": 17.06,
+   "2019": 11.64,
+   "2020": 12.3,
+   "2021": 13.55,
+   "2022": 15.06,
+   "2023": 16.3,
+   "2024": 11.04,
+   "CURRENT_MINE_NAME": "Eagle Butte Mine"
+  },
+  {
+   "2017": 14.52,
+   "2018": 13.51,
+   "2019": 17.63,
+   "2020": 9.7,
+   "2021": 10.64,
+   "2022": 18.23,
+   "2023": 12.46,
+   "2024": 6.75,
+   "CURRENT_MINE_NAME": "Buckskin Mine"
+  },
+  {
+   "2017": 8.96,
+   "2018": 7.99,
+   "2019": 2.55,
+   "2020": 2.14,
+   "2021": 1.99,
+   "2022": 3.77,
+   "2023": 2.26,
+   "2024": 1.55,
+   "CURRENT_MINE_NAME": "Coal Creek Mine"
+  },
+  {
+   "2017": 28.5,
+   "2018": 23.16,
+   "2019": 23.24,
+   "2020": 19.81,
+   "2021": 21.74,
+   "2022": 21.66,
+   "2023": 19.25,
+   "2024": 14.98,
+   "CURRENT_MINE_NAME": "Antelope Coal Mine"
+  },
+  {
+   "2017": 101.6,
+   "2018": 98.32,
+   "2019": 85.34,
+   "2020": 66.11,
+   "2021": 62.8,
+   "2022": 60.39,
+   "2023": 62.02,
+   "2024": 59.79,
+   "CURRENT_MINE_NAME": "North Antelope Rochelle Mine"
+  },
+  {
+   "2017": 6.05,
+   "2018": 6.3,
+   "2019": 6.1,
+   "2020": 3.92,
+   "2021": 3.73,
+   "2022": 3.57,
+   "2023": 4.19,
+   "2024": 3.96,
+   "CURRENT_MINE_NAME": "Dry Fork Mine"
+  }
+ ]
+}
