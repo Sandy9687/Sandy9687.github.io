@@ -1,0 +1,15 @@
+name,survey,flown,images,usable,survey_offset_low_m,survey_offset_high_m,lidar_blank_pct,fitted_offset_m,level_mae_m,level_rmse_m,level_range_m,storage_mae_pct,gauge_curve_mae_pct,offset_within_survey
+Alcova,WY_SouthCentral_2020_D20,2020-06-02 to 2020-10-13,375,0,0.7,9.37,0.0,,,,,,,False
+Big Sandy,WY_Southwest_2020_D20,2020-07-04 to 2020-08-25,285,75,-0.22,3.07,51.5,,,,,,,False
+Boysen,WY_FEMA_East_2019_D19,2019-07-15 to 2019-09-22,267,53,0.04,1.71,0.0,0.75,0.22,0.27,2.17,1.74,2.08,True
+Buffalo Bill,WY_North_Converse_2020_D20,2021-05-29 to 2021-09-15,148,73,0.1,7.16,0.0,3.32,0.42,0.59,4.46,1.68,2.86,True
+Bull Lake,WY_FEMA_East_2019_D19,2019-07-26 to 2019-09-22,283,107,-0.18,6.14,0.0,3.48,0.62,0.85,4.69,4.1,7.82,True
+Fontenelle,WY_Southwest_2020_D20,2020-07-04 to 2020-08-25,176,0,0.99,2.07,0.0,,,,,,,False
+Glendo,WY_FEMA_East_2019_D19,2019-06-15 to 2019-07-10,149,0,0.08,0.89,3.8,,,,,,,False
+Guernsey,WY_FEMA_East_2019_D19,2019-06-15 to 2019-07-10,124,5,-0.53,4.03,0.0,,,,,,,False
+Jackson Lake,WY_GrandTetonNP_D22,2022-09-19 to 2023-10-20,253,243,-6.87,1.72,0.0,1.03,0.68,1.0,9.73,5.7,5.11,True
+Keyhole,WY_FEMA_East_2019_D19,2019-07-05 to 2019-07-23,140,2,0.57,0.7,0.0,,,,,,,False
+Meeks Cabin,WY_Southwest_2020_D20,2020-07-04 to 2020-08-25,112,52,-6.69,8.51,0.5,-0.51,0.3,0.44,10.63,1.81,3.06,True
+Pathfinder,WY_SouthCentral_2020_D20,2020-06-02 to 2020-10-13,131,58,-0.13,5.04,0.0,2.15,1.28,1.51,5.88,7.65,3.76,True
+Pilot Butte,WY_FEMA_East_2019_D19,2019-07-26 to 2019-09-22,384,343,-2.24,4.47,0.0,3.2,0.31,0.48,6.21,2.63,2.65,True
+Seminoe,WY_Southeast_D24,2024-07-19 to 2025-05-22,293,118,-0.81,5.35,0.0,0.19,0.49,0.66,4.89,2.95,3.16,True

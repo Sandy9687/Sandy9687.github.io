@@ -4,7 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wyoming reservoirs from space: satellite water area against reported storage | Sandip Pantha</title>
-<meta name="description" content="Sentinel-2 water area for 15 large Wyoming reservoirs, 2017 to 2026, matched to Bureau of Reclamation storage, with an area-to-storage curve tested year by year.">
+<meta name="description" content="Sentinel-2 water area for 15 large Wyoming reservoirs, 2017 to 2026, matched to Bureau of Reclamation storage, then four ways to measure water level without a gauge: lidar, Sentinel-1 radar, SWOT and ICESat-2.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Wyoming reservoirs from space: area, storage and water level">
+<meta property="og:description" content="Satellite water area predicts storage within 3.3% of record on a typical reservoir. ICESat-2 follows the water level within 8 cm and SWOT within 13 cm.">
+<meta property="og:url" content="https://sandy9687.github.io/projects/wyoming-reservoir-area/">
+<meta property="og:image" content="https://sandy9687.github.io/projects/wyoming-reservoir-area/outputs/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
 <link rel="stylesheet" href="app.css">
@@ -88,12 +94,62 @@
       <p style="margin:0;">A Jupyter notebook (<a href="https://github.com/Sandy9687/wyoming-reservoir-area/blob/main/reservoir_area.ipynb" style="color:var(--teal);">reservoir_area.ipynb</a>), split into explained sections, takes each reservoir's outline from the National Hydrography Dataset with a 400 m margin, searches Sentinel-2 Level-2A images through the Planetary Computer STAC API, and reads only the window around the reservoir. An image counts only if at least 98% of the area is clear of cloud, shadow and snow in ESA's scene classification; otherwise it is skipped, not scaled up. Water is mapped with the modified normalized difference water index (green against shortwave infrared) at 20 m. Boysen, Pathfinder and Flaming Gorge cross the edge of two image tiles, so no single tile ever saw them whole; for those, all tiles from the same day are reprojected onto one grid and combined before the clear-sky test. Images whose area is under half the reservoir's median (smoke, haze or ice the cloud mask missed) are set aside: 165 of 3,397. Daily storage comes from Reclamation's RISE API. The curve is a power law fitted on logs, tested by leaving out one year at a time.</p>
     </div>
 
+    <h2 style="margin:64px 0 10px;font-size:28px;">Part 2. Water level without a gauge: lidar, radar and two altimeters</h2>
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 14px;">Part 1 needs years of gauge records to fit its curve. A reservoir with no gauge needs another way in. This part tests four: a USGS lidar survey that turns any satellite water area into a water level and storage; Sentinel-1 radar, which sees through cloud; and two satellites that measure the water surface height directly, SWOT and ICESat-2. Each is checked against the daily elevation Reclamation reports at the same 15 reservoirs.</p>
+    <p class="note" style="max-width:820px;margin:0 0 22px;">Every error below is measured after removing one constant per reservoir and method, because each source uses its own height datum. What remains is how well the method follows the level up and down.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b id="w-ice"></b><span id="w-ice-t"></span></div>
+      <div class="stat"><b id="w-swot"></b><span id="w-swot-t"></span></div>
+      <div class="stat"><b id="w-lidar"></b><span id="w-lidar-t"></span></div>
+      <div class="stat"><b id="w-radar"></b><span id="w-radar-t"></span></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label">Water-level error against the gauge, by reservoir and method (meters)</p>
+      <div style="overflow-x:auto"><table id="lv-tbl" class="data-table" style="width:100%"></table></div>
+      <p class="note">Mean absolute difference from Reclamation's daily elevation after removing one constant; n = matched days. A blank means fewer than 5 matched days. SWOT is shown for its best quality flag; all usable flags are in the CSV.</p>
+    </div>
+
+    <div class="pair" style="margin-top:16px;">
+      <div class="dash-card"><p class="panel-label">Lidar survey + Sentinel-2 area: storage without the gauge curve</p><div style="overflow-x:auto"><table id="lidar-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Storage error as a share of record storage, on the same images, for the lidar curve and for Part 1's gauge-trained curve. Reservoirs not shown had too few usable images (most images below the survey's water line) or too much blank lidar.</p></div>
+      <div class="dash-card"><p class="panel-label">Radar against optical: does area track storage?</p><div style="overflow-x:auto"><table id="radar-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Rank correlation of area with reported storage. Radar uses only dates when water and land are clearly different in the image, April to November; the share of dates where that holds is shown.</p></div>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2200/880;border-style:solid;grid-column:1/-1;"><img src="outputs/fig_level_series.webp" alt="Pathfinder Reservoir water level from 2017 to 2026: the daily gauge line falls from about 1,780 m to 1,764 m with seasonal swings. SWOT diamonds from 2023 on and ICESat-2 triangles throughout sit on the gauge line. Lidar-based points stay near 1,780 m even when the gauge is lower, because the survey was flown at a high level."></div>
+      <div class="map-slot" style="aspect-ratio:2000/1440;border-style:solid;"><img src="outputs/fig_level_errors.webp" alt="Dot chart of typical water-level error by reservoir on a log scale. ICESat-2 triangles mostly fall between 0.03 and 0.2 m, SWOT diamonds between 0.08 and 0.3 m, and lidar dots between 0.2 and 1.3 m. Guernsey is the worst case for ICESat-2 at 0.8 m and Flaming Gorge for SWOT."></div>
+      <div class="map-slot" style="aspect-ratio:1440/2480;border-style:solid;max-width:420px;"><img src="outputs/map_lidar_boysen.webp" alt="Boysen Reservoir from 2019 lidar: the flattened lake at the survey water line of 1,440.4 m covers 74 square kilometers, with lighter blue bands showing the shoreline 2 m higher at 84 and 4 m higher at 90 square kilometers."></div>
+      <div class="map-slot" style="aspect-ratio:2000/680;border-style:solid;grid-column:1/-1;"><img src="outputs/fig_obs_per_year.webp" alt="Bar chart of usable observations per reservoir per year: SWOT about 20, Sentinel-2 17, Sentinel-1 radar 11 and ICESat-2 4."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the four methods show</div>
+      <p style="margin:0 0 10px;" id="w1"></p>
+      <p style="margin:0 0 10px;" id="w2"></p>
+      <p style="margin:0 0 10px;" id="w3"></p>
+      <p style="margin:0;" id="w4"></p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How Part 2 works</div>
+      <p style="margin:0 0 10px;">A second notebook (<a href="https://github.com/Sandy9687/wyoming-reservoir-area/blob/main/water_level_methods.ipynb" style="color:var(--teal);">water_level_methods.ipynb</a>) does each test in its own section. <b>Lidar:</b> for each reservoir it picks the USGS 3DEP survey that covers the whole shore and was flown at the lowest water, reads its 1 m elevation tiles from Amazon S3 at 8 m, and builds the area and storage at every level above the flattened lake surface. Each Sentinel-2 area from Part 1 is then read off that curve. <b>Radar:</b> terrain-corrected Sentinel-1 scenes from one orbit track per reservoir are read at 40 m in both polarizations (VV and VH). Wind often makes the water as bright as the land, so a date is measured only if its brightness histogram has two clear peaks; the water threshold is the low point between them. <b>SWOT:</b> each reservoir is matched to its lake in SWOT's Prior Lake Database, and its heights come from NASA PO.DAAC's Hydrocron service. <b>ICESat-2:</b> the inland water product (ATL13, version 7) is read for every pass since 2018 with HTTP range requests, keeping points at least 150 m from shore that are not flagged as ice, and passes with at least 10 points and a tight spread.</p>
+      <p style="margin:0;"><b>Limits.</b> Lidar cannot see below the water line of the day it was flown, so it only measures levels above that line; where the survey was flown high, as at Pathfinder and Alcova, most images cannot be used. Radar loses the water edge in winter ice and when wind roughens the surface. SWOT data begins in 2023, so it covers only two full years. ICESat-2 crosses a given reservoir only a few times a year, and narrow reservoirs such as Guernsey give it few clean water segments. One constant per reservoir is removed for every method, so these tests show how well each follows the level, not its absolute height.</p>
+    </div>
+
     <p class="eyebrow-label" style="margin-top:40px;">Code</p>
     <div class="code-links">
       <a href="https://github.com/Sandy9687/wyoming-reservoir-area/blob/main/reservoir_area.ipynb">reservoir_area.ipynb</a>
       <a href="app.js">app.js</a>
       <a href="outputs/area_storage_fit.csv">Fit statistics (CSV)</a>
       <a href="outputs/matched_images.csv">Every matched image (CSV)</a>
+      <a href="https://github.com/Sandy9687/wyoming-reservoir-area/blob/main/water_level_methods.ipynb">water_level_methods.ipynb</a>
+      <a href="methods_app.js">methods_app.js</a>
+      <a href="outputs/level_methods_vs_gauge.csv">Level error by method (CSV)</a>
+      <a href="outputs/lidar_level_test.csv">Lidar test (CSV)</a>
+      <a href="outputs/radar_vs_optical.csv">Radar against optical (CSV)</a>
       <a href="https://github.com/Sandy9687/wyoming-reservoir-area">GitHub repository</a>
     </div>
   </div>
@@ -103,5 +159,7 @@
 <script src="../../explorer/leaflet/leaflet.js"></script>
 <script src="data/data.js"></script>
 <script src="app.js"></script>
+<script src="data/methods.js"></script>
+<script src="methods_app.js"></script>
 </body>
 </html>
