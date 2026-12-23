@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_50149c65aa7486150b60b20ba5ac2384 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    <div style="position:fixed;bottom:24px;left:12px;z-index:9999;background:white;padding:8px 10px;border:1px solid #ccc;font:12px sans-serif;line-height:1.6">Calls per day, Oct 2023 to Sep 2024 vs 2019 to Feb 2022<br><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#1f63b4;margin-right:5px"></span>more than 2×<br><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#6aa7ea;margin-right:5px"></span>1.25× to 2×<br><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#9c9c9c;margin-right:5px"></span>within 20%, or small port<br><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#f6a27a;margin-right:5px"></span>0.5× to 0.8×<br><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#c4501b;margin-right:5px"></span>less than half<br>Circle size: calls per day</div>
+    
+            <div class="folium-map" id="map_50149c65aa7486150b60b20ba5ac2384" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_50149c65aa7486150b60b20ba5ac2384 = L.map(
+                "map_50149c65aa7486150b60b20ba5ac2384",
+                {
+                    center: [44.2, 34.5],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_50149c65aa7486150b60b20ba5ac2384);
+
+            
+
+        
+    
+            var tile_layer_84992fdec3f8d4006b641191551d53b5 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 13,
+  "maxNativeZoom": 13,
+  "noWrap": false,
+  "attribution": "Esri, GEBCO, NOAA, Garmin, HERE",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_84992fdec3f8d4006b641191551d53b5.addTo(map_50149c65aa7486150b60b20ba5ac2384);
+        
+    
+            var tile_layer_52ae008c62b9e5413afb00f2b9e9f33d = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 17,
+  "maxNativeZoom": 17,
+  "noWrap": false,
+  "attribution": "Esri, Maxar, Earthstar Geographics",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var feature_group_7645c47a69ac649691504346214bb05f = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_09b30b85236d0de472e730845d715ea9 = L.circleMarker(
+                [44.72345598, 37.8087215],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.715621053002494, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_09b30b85236d0de472e730845d715ea9.bindTooltip(
+                `<div>
+                     <b>Novorossiysk</b> (Russia)<br>11.76 calls a day in 2019 to Feb 2022<br>11.78 calls a day in Oct 2023 to Sep 2024<br>1.00× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3fd15ed03075e5c19a89b81af8ce131e = L.circleMarker(
+                [44.13174253, 28.64843862],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.866503825621018, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_3fd15ed03075e5c19a89b81af8ce131e.bindTooltip(
+                `<div>
+                     <b>Constantza</b> (Romania)<br>8.80 calls a day in 2019 to Feb 2022<br>10.16 calls a day in Oct 2023 to Sep 2024<br>1.15× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8fbee1caf362fd566a04829a74425646 = L.circleMarker(
+                [41.26087063, 36.41526479],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.47597665883815, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_8fbee1caf362fd566a04829a74425646.bindTooltip(
+                `<div>
+                     <b>Samsun</b> (Turkey)<br>6.86 calls a day in 2019 to Feb 2022<br>6.93 calls a day in Oct 2023 to Sep 2024<br>1.01× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_df34419c060f0323881bfc619054e7b1 = L.circleMarker(
+                [42.46948481, 27.48226628],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.355576112627604, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_df34419c060f0323881bfc619054e7b1.bindTooltip(
+                `<div>
+                     <b>Burgas</b> (Bulgaria)<br>4.36 calls a day in 2019 to Feb 2022<br>4.19 calls a day in Oct 2023 to Sep 2024<br>0.96× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fc48763c7a72c179e0c95b369910b7cb = L.circleMarker(
+                [44.09933265, 39.08508651],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.511151130442512, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_fc48763c7a72c179e0c95b369910b7cb.bindTooltip(
+                `<div>
+                     <b>Tuapse</b> (Russia)<br>3.53 calls a day in 2019 to Feb 2022<br>3.19 calls a day in Oct 2023 to Sep 2024<br>0.91× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_99494765e587f5153ca813134772c4e6 = L.circleMarker(
+                [47.1194455879615, 39.3816632115377],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.389292146452895, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_99494765e587f5153ca813134772c4e6.bindTooltip(
+                `<div>
+                     <b>Azov</b> (Russia)<br>6.75 calls a day in 2019 to Feb 2022<br>2.79 calls a day in Oct 2023 to Sep 2024<br>0.42× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_54aa56b2b5dd53d5feadaf49827aaf10 = L.circleMarker(
+                [45.3361036815363, 28.809837102212],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.320419752132565, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_54aa56b2b5dd53d5feadaf49827aaf10.bindTooltip(
+                `<div>
+                     <b>Izmail</b> (Ukraine)<br>0.34 calls a day in 2019 to Feb 2022<br>2.68 calls a day in Oct 2023 to Sep 2024<br>7.06× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_146cecf80aa0f621f98923e0341fe6bd = L.circleMarker(
+                [46.33159947, 30.65656622],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.027894730844087, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_146cecf80aa0f621f98923e0341fe6bd.bindTooltip(
+                `<div>
+                     <b>Chornomorsk</b> (Ukraine)<br>3.09 calls a day in 2019 to Feb 2022<br>2.67 calls a day in Oct 2023 to Sep 2024<br>0.87× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f2c5e980e3f6368f4195bf59539bb664 = L.circleMarker(
+                [47.19478382, 39.67937527],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 19.02129018307935, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_f2c5e980e3f6368f4195bf59539bb664.bindTooltip(
+                `<div>
+                     <b>Rostov-Na-Donu</b> (Russia)<br>16.04 calls a day in 2019 to Feb 2022<br>2.47 calls a day in Oct 2023 to Sep 2024<br>0.16× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_77b2f428397db351d952ab9b781308a3 = L.circleMarker(
+                [46.72761087, 38.27383154],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.406518419615256, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_77b2f428397db351d952ab9b781308a3.bindTooltip(
+                `<div>
+                     <b>Yeysk</b> (Russia)<br>2.57 calls a day in 2019 to Feb 2022<br>2.45 calls a day in Oct 2023 to Sep 2024<br>0.96× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5319c6f4c0722e588f58993ff69f9dc2 = L.circleMarker(
+                [42.15927035, 41.65710885],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.027184792400107, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_5319c6f4c0722e588f58993ff69f9dc2.bindTooltip(
+                `<div>
+                     <b>Poti</b> (Georgia)<br>2.27 calls a day in 2019 to Feb 2022<br>2.25 calls a day in Oct 2023 to Sep 2024<br>0.99× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a1fe595b75a319605bc195002ef38538 = L.circleMarker(
+                [46.50128328, 30.73807121],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.15055485837349, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_a1fe595b75a319605bc195002ef38538.bindTooltip(
+                `<div>
+                     <b>Odessa</b> (Ukraine)<br>3.20 calls a day in 2019 to Feb 2022<br>2.23 calls a day in Oct 2023 to Sep 2024<br>0.70× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fb826c8d1b9d22dee1c934d071641553 = L.circleMarker(
+                [41.26435669, 31.41680907],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.88114156324744, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_fb826c8d1b9d22dee1c934d071641553.bindTooltip(
+                `<div>
+                     <b>Eregli</b> (Turkey)<br>2.16 calls a day in 2019 to Feb 2022<br>1.69 calls a day in Oct 2023 to Sep 2024<br>0.79× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_02fa015ffeeec3da8d27fa4bc9854f22 = L.circleMarker(
+                [41.50089364, 31.87063822],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.695974224060805, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_02fa015ffeeec3da8d27fa4bc9854f22.bindTooltip(
+                `<div>
+                     <b>Zonguldak</b> (Turkey)<br>1.38 calls a day in 2019 to Feb 2022<br>1.51 calls a day in Oct 2023 to Sep 2024<br>1.09× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f010555d08acf5c6cb68f4142c883c78 = L.circleMarker(
+                [46.63334721, 31.01805742],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.804602023311295, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_f010555d08acf5c6cb68f4142c883c78.bindTooltip(
+                `<div>
+                     <b>Pivdennyi</b> (Ukraine)<br>2.89 calls a day in 2019 to Feb 2022<br>1.47 calls a day in Oct 2023 to Sep 2024<br>0.52× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a91572ab224d15e18ff3f174b1ca7c06 = L.circleMarker(
+                [43.19226667, 27.90808003],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.096631453608651, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_a91572ab224d15e18ff3f174b1ca7c06.bindTooltip(
+                `<div>
+                     <b>Varna</b> (Bulgaria)<br>1.62 calls a day in 2019 to Feb 2022<br>1.46 calls a day in Oct 2023 to Sep 2024<br>0.90× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_01e41834b1deb49f55da20850bc31409 = L.circleMarker(
+                [41.64860022, 41.66863523],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.449523667716042, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_01e41834b1deb49f55da20850bc31409.bindTooltip(
+                `<div>
+                     <b>Batumi</b> (Georgia)<br>1.24 calls a day in 2019 to Feb 2022<br>1.39 calls a day in Oct 2023 to Sep 2024<br>1.11× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dcce4ee9a9274fc65091603e2494e591 = L.circleMarker(
+                [44.3416871, 28.65923939],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.154989140966086, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_dcce4ee9a9274fc65091603e2494e591.bindTooltip(
+                `<div>
+                     <b>Midia</b> (Romania)<br>1.66 calls a day in 2019 to Feb 2022<br>1.34 calls a day in Oct 2023 to Sep 2024<br>0.81× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d66e01274056c19538cfb72377e39b70 = L.circleMarker(
+                [41.00369412, 39.74137416],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.575929461298831, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_d66e01274056c19538cfb72377e39b70.bindTooltip(
+                `<div>
+                     <b>Trabzon</b> (Turkey)<br>1.31 calls a day in 2019 to Feb 2022<br>1.25 calls a day in Oct 2023 to Sep 2024<br>0.95× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_509e45f4135e2ca99c045b98c3153ea7 = L.circleMarker(
+                [45.4240515296119, 28.2901221207608],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.984015386369004, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_509e45f4135e2ca99c045b98c3153ea7.bindTooltip(
+                `<div>
+                     <b>Reni</b> (Ukraine)<br>0.56 calls a day in 2019 to Feb 2022<br>1.25 calls a day in Oct 2023 to Sep 2024<br>2.14× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5459e9b95d4c0ade64c9c444a8725247 = L.circleMarker(
+                [45.32418556, 37.3761941],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.74917064148078, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_5459e9b95d4c0ade64c9c444a8725247.bindTooltip(
+                `<div>
+                     <b>Temryuk</b> (Russia)<br>2.85 calls a day in 2019 to Feb 2022<br>1.20 calls a day in Oct 2023 to Sep 2024<br>0.43× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3e0cc27c09e0c7e8ff9c8c045be7e518 = L.circleMarker(
+                [45.14006257, 36.67567465],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.020999380861214, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_3e0cc27c09e0c7e8ff9c8c045be7e518.bindTooltip(
+                `<div>
+                     <b>Taman</b> (Russia)<br>1.58 calls a day in 2019 to Feb 2022<br>1.14 calls a day in Oct 2023 to Sep 2024<br>0.73× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_968267ab9c5570666118b00271ac5038 = L.circleMarker(
+                [45.4707205964173, 28.206595262686],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.715494990508777, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_968267ab9c5570666118b00271ac5038.bindTooltip(
+                `<div>
+                     <b>Giurgiulesti Port</b> (Moldova)<br>0.46 calls a day in 2019 to Feb 2022<br>0.90 calls a day in Oct 2023 to Sep 2024<br>1.86× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b322377d5461f3bda29b2b26c07e0b9a = L.circleMarker(
+                [47.20266132, 38.95006857],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.24462457727164, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_b322377d5461f3bda29b2b26c07e0b9a.bindTooltip(
+                `<div>
+                     <b>Taganrog</b> (Russia)<br>1.72 calls a day in 2019 to Feb 2022<br>0.73 calls a day in Oct 2023 to Sep 2024<br>0.44× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_47cd5ff38c632ba8ed1d02865d284488 = L.circleMarker(
+                [41.1211641927301, 30.6791589865019],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.420204806281449, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_47cd5ff38c632ba8ed1d02865d284488.bindTooltip(
+                `<div>
+                     <b>Sakarya (Karasu)</b> (Turkey)<br>0.37 calls a day in 2019 to Feb 2022<br>0.52 calls a day in Oct 2023 to Sep 2024<br>1.36× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7b8370ba30a431b95dad05bd16bee816 = L.circleMarker(
+                [43.8005305276448, 28.5799822807141],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.181343821951326, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_7b8370ba30a431b95dad05bd16bee816.bindTooltip(
+                `<div>
+                     <b>Mangalia</b> (Romania)<br>0.30 calls a day in 2019 to Feb 2022<br>0.30 calls a day in Oct 2023 to Sep 2024<br>1.00× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f7fc9db680b79f7c489f9d12a629825a = L.circleMarker(
+                [42.26971683, 41.63981523],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.53805814165767, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_f7fc9db680b79f7c489f9d12a629825a.bindTooltip(
+                `<div>
+                     <b>Kulevi Oil Terminal</b> (Georgia)<br>0.40 calls a day in 2019 to Feb 2022<br>0.28 calls a day in Oct 2023 to Sep 2024<br>0.73× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a36b611c6196a859ce083270562fe11f = L.circleMarker(
+                [41.41066171, 41.43080033],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.197231459577376, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_a36b611c6196a859ce083270562fe11f.bindTooltip(
+                `<div>
+                     <b>Hopa</b> (Turkey)<br>0.30 calls a day in 2019 to Feb 2022<br>0.20 calls a day in Oct 2023 to Sep 2024<br>0.70× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_62c8e2020c05c5f1d6c191a788765a0c = L.circleMarker(
+                [45.3953256724457, 28.0203945312693],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.843911051769154, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_62c8e2020c05c5f1d6c191a788765a0c.bindTooltip(
+                `<div>
+                     <b>Romportmet</b> (Romania)<br>0.92 calls a day in 2019 to Feb 2022<br>0.19 calls a day in Oct 2023 to Sep 2024<br>0.25× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a1c2acaa3ca59664c2355fd979d4c27c = L.circleMarker(
+                [45.2824621701414, 27.9871222166606],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.783804091058009, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_a1c2acaa3ca59664c2355fd979d4c27c.bindTooltip(
+                `<div>
+                     <b>Braila</b> (Romania)<br>0.48 calls a day in 2019 to Feb 2022<br>0.18 calls a day in Oct 2023 to Sep 2024<br>0.43× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a4a423162fe35210904fa759f27ac95d = L.circleMarker(
+                [45.33614508, 36.66778576],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.512357658617749, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_a4a423162fe35210904fa759f27ac95d.bindTooltip(
+                `<div>
+                     <b>Kavkaz</b> (Russia)<br>1.90 calls a day in 2019 to Feb 2022<br>0.10 calls a day in Oct 2023 to Sep 2024<br>0.08× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6580edc9eb2739232cf19b6914101420 = L.circleMarker(
+                [45.4379403448606, 28.0734618468282],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.070076663146645, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_6580edc9eb2739232cf19b6914101420.bindTooltip(
+                `<div>
+                     <b>Galati</b> (Romania)<br>0.27 calls a day in 2019 to Feb 2022<br>0.09 calls a day in Oct 2023 to Sep 2024<br>0.45× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_76140ebc7c9c4c2470309a423c327f51 = L.circleMarker(
+                [46.93947485, 32.01556028],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.93295878967653, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_76140ebc7c9c4c2470309a423c327f51.bindTooltip(
+                `<div>
+                     <b>Mykolaiv</b> (Ukraine)<br>2.20 calls a day in 2019 to Feb 2022<br>0.07 calls a day in Oct 2023 to Sep 2024<br>0.05× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_53f36d652bd056047f47cf24346c7359 = L.circleMarker(
+                [45.1920103931536, 28.7886705598508],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.275862879370868, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_53f36d652bd056047f47cf24346c7359.bindTooltip(
+                `<div>
+                     <b>Tulcea</b> (Romania)<br>0.10 calls a day in 2019 to Feb 2022<br>0.04 calls a day in Oct 2023 to Sep 2024
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1919b3d07f7bbf4a871ac8b0ee472f6d = L.circleMarker(
+                [46.8100467793335, 31.9543977064548],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.368400249601969, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_1919b3d07f7bbf4a871ac8b0ee472f6d.bindTooltip(
+                `<div>
+                     <b>Olvia</b> (Ukraine)<br>2.53 calls a day in 2019 to Feb 2022<br>0.04 calls a day in Oct 2023 to Sep 2024<br>0.03× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bff335cc386e5f98fc3ab318c2e15bb7 = L.circleMarker(
+                [45.33753599, 36.46393399],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.473239553707643, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_bff335cc386e5f98fc3ab318c2e15bb7.bindTooltip(
+                `<div>
+                     <b>Kerch</b> (Crimea)<br>0.14 calls a day in 2019 to Feb 2022<br>0.04 calls a day in Oct 2023 to Sep 2024
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_903c4787f2a0b044442a28a4d957e2a2 = L.circleMarker(
+                [44.5773089036378, 33.4212522751167],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.297489214163095, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_903c4787f2a0b044442a28a4d957e2a2.bindTooltip(
+                `<div>
+                     <b>Sebastopol</b> (Crimea)<br>0.11 calls a day in 2019 to Feb 2022<br>0.01 calls a day in Oct 2023 to Sep 2024
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e66120e49391330687e893f8c246a31d = L.circleMarker(
+                [47.05435393, 37.50507939],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.015454377092434, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_e66120e49391330687e893f8c246a31d.bindTooltip(
+                `<div>
+                     <b>Mariupol</b> (Ukraine, Azov (occupied 2022))<br>1.57 calls a day in 2019 to Feb 2022<br>0.01 calls a day in Oct 2023 to Sep 2024<br>0.04× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0202215b3e0bc9202c3e35c44c58b892 = L.circleMarker(
+                [46.75247146, 36.77656918],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.361159220320845, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_0202215b3e0bc9202c3e35c44c58b892.bindTooltip(
+                `<div>
+                     <b>Berdyansk</b> (Ukraine, Azov (occupied 2022))<br>0.71 calls a day in 2019 to Feb 2022<br>0.01 calls a day in Oct 2023 to Sep 2024<br>0.08× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_94d647e43eeaf01bbb219c0bacd631a2 = L.circleMarker(
+                [42.0240988103469, 41.7295724208667],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.4637652460870125, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_94d647e43eeaf01bbb219c0bacd631a2.bindTooltip(
+                `<div>
+                     <b>Supsa</b> (Georgia)<br>0.13 calls a day in 2019 to Feb 2022<br>0.01 calls a day in Oct 2023 to Sep 2024
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_030167458584ecd2cafecfa76243b2ef = L.circleMarker(
+                [45.4662009182142, 29.7064870208289],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_030167458584ecd2cafecfa76243b2ef.bindTooltip(
+                `<div>
+                     <b>Ust-Danube</b> (Ukraine)<br>0.00 calls a day in 2019 to Feb 2022<br>0.00 calls a day in Oct 2023 to Sep 2024
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f473e2e349c5dc3e4c8e692b3f4d351d = L.circleMarker(
+                [46.6179021362684, 32.5989873359488],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.753184373438991, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_f473e2e349c5dc3e4c8e692b3f4d351d.bindTooltip(
+                `<div>
+                     <b>Kherson</b> (Ukraine)<br>2.07 calls a day in 2019 to Feb 2022<br>0.00 calls a day in Oct 2023 to Sep 2024<br>0.02× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_09b240c964161348c79fba032d3f91b3 = L.circleMarker(
+                [46.1058683253467, 32.9115025917419],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.408603134764199, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_09b240c964161348c79fba032d3f91b3.bindTooltip(
+                `<div>
+                     <b>Port of Skadovsk</b> (Ukraine)<br>0.01 calls a day in 2019 to Feb 2022<br>0.00 calls a day in Oct 2023 to Sep 2024
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_26107780739b5daa8155ed6bbfa07d9b = L.circleMarker(
+                [46.1804036974437, 30.3750211015391],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.858714914478505, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_26107780739b5daa8155ed6bbfa07d9b.bindTooltip(
+                `<div>
+                     <b>Bilhorod-Dnistrovskyi</b> (Ukraine)<br>0.05 calls a day in 2019 to Feb 2022<br>0.00 calls a day in Oct 2023 to Sep 2024
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_823f621f7f0cb5c31ae3955d4884632f = L.circleMarker(
+                [45.0293823831506, 35.3924866301352],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.353860694771753, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_823f621f7f0cb5c31ae3955d4884632f.bindTooltip(
+                `<div>
+                     <b>Feodosiya</b> (Crimea)<br>0.01 calls a day in 2019 to Feb 2022<br>0.00 calls a day in Oct 2023 to Sep 2024
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f3c947730c153fdb48e188c6fb135487 = L.circleMarker(
+                [43.5785614747432, 39.7157606940602],
+                {"bubblingMouseEvents": true, "color": "#191919", "dashArray": "3", "dashOffset": null, "fill": false, "fillColor": "#191919", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.117953564923918, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7645c47a69ac649691504346214bb05f);
+        
+    
+            circle_marker_f3c947730c153fdb48e188c6fb135487.bindTooltip(
+                `<div>
+                     <b>Sochi</b> (Russia)<br>0.00 calls a day in 2019 to Feb 2022<br>0.00 calls a day in Oct 2023 to Sep 2024
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_09521730fd32f2e6cfe19bdbc2f04252 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_80de07049c4ff926fcb34bdfd4f27d13 = L.circleMarker(
+                [44.72345598, 37.8087215],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.726445299000325, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_80de07049c4ff926fcb34bdfd4f27d13.bindTooltip(
+                `<div>
+                     <b>Novorossiysk</b> (Russia)<br>11.76 calls a day in 2019 to Feb 2022<br>11.78 calls a day in Oct 2023 to Sep 2024<br>1.00× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e201b7dd28e8f463a74def78a96018b6 = L.circleMarker(
+                [44.13174253, 28.64843862],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.750656256549213, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_e201b7dd28e8f463a74def78a96018b6.bindTooltip(
+                `<div>
+                     <b>Constantza</b> (Romania)<br>8.80 calls a day in 2019 to Feb 2022<br>10.16 calls a day in Oct 2023 to Sep 2024<br>1.15× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0998fec04b047565aa856efcd0668653 = L.circleMarker(
+                [41.26087063, 36.41526479],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.529168437162646, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_0998fec04b047565aa856efcd0668653.bindTooltip(
+                `<div>
+                     <b>Samsun</b> (Turkey)<br>6.86 calls a day in 2019 to Feb 2022<br>6.93 calls a day in Oct 2023 to Sep 2024<br>1.01× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5dd77631cc32648548a23295af34e2ec = L.circleMarker(
+                [42.46948481, 27.48226628],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.191692446412524, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_5dd77631cc32648548a23295af34e2ec.bindTooltip(
+                `<div>
+                     <b>Burgas</b> (Bulgaria)<br>4.36 calls a day in 2019 to Feb 2022<br>4.19 calls a day in Oct 2023 to Sep 2024<br>0.96× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c304e958685d9c816eb0badfb726204b = L.circleMarker(
+                [44.09933265, 39.08508651],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.148693946212274, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_c304e958685d9c816eb0badfb726204b.bindTooltip(
+                `<div>
+                     <b>Tuapse</b> (Russia)<br>3.53 calls a day in 2019 to Feb 2022<br>3.19 calls a day in Oct 2023 to Sep 2024<br>0.91× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ef98f457245fca836141c6635facde9e = L.circleMarker(
+                [47.1194455879615, 39.3816632115377],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4501b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.677586684905425, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_ef98f457245fca836141c6635facde9e.bindTooltip(
+                `<div>
+                     <b>Azov</b> (Russia)<br>6.75 calls a day in 2019 to Feb 2022<br>2.79 calls a day in Oct 2023 to Sep 2024<br>0.42× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e6e7a7014af34fedb41835f7e655ee0f = L.circleMarker(
+                [45.3361036815363, 28.809837102212],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f63b4", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.548682760803072, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_e6e7a7014af34fedb41835f7e655ee0f.bindTooltip(
+                `<div>
+                     <b>Izmail</b> (Ukraine)<br>0.34 calls a day in 2019 to Feb 2022<br>2.68 calls a day in Oct 2023 to Sep 2024<br>7.06× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d5d677d366a6225c7b094ba2c8ab8fdc = L.circleMarker(
+                [46.33159947, 30.65656622],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.53866181727238, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_d5d677d366a6225c7b094ba2c8ab8fdc.bindTooltip(
+                `<div>
+                     <b>Chornomorsk</b> (Ukraine)<br>3.09 calls a day in 2019 to Feb 2022<br>2.67 calls a day in Oct 2023 to Sep 2024<br>0.87× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cc9cb1217c0bda97d454f46957979582 = L.circleMarker(
+                [47.19478382, 39.67937527],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4501b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.28642391849771, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_cc9cb1217c0bda97d454f46957979582.bindTooltip(
+                `<div>
+                     <b>Rostov-Na-Donu</b> (Russia)<br>16.04 calls a day in 2019 to Feb 2022<br>2.47 calls a day in Oct 2023 to Sep 2024<br>0.16× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_52bbe73fa09d50d3d50b8b6eb11a4b3f = L.circleMarker(
+                [46.72761087, 38.27383154],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.25854606974366, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_52bbe73fa09d50d3d50b8b6eb11a4b3f.bindTooltip(
+                `<div>
+                     <b>Yeysk</b> (Russia)<br>2.57 calls a day in 2019 to Feb 2022<br>2.45 calls a day in Oct 2023 to Sep 2024<br>0.96× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5a478e8775bd7ced8d52b4b05bbd3f4c = L.circleMarker(
+                [42.15927035, 41.65710885],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.994533028477548, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_5a478e8775bd7ced8d52b4b05bbd3f4c.bindTooltip(
+                `<div>
+                     <b>Poti</b> (Georgia)<br>2.27 calls a day in 2019 to Feb 2022<br>2.25 calls a day in Oct 2023 to Sep 2024<br>0.99× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c1d5695e24093452b2bac41f9e3993c7 = L.circleMarker(
+                [46.50128328, 30.73807121],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f6a27a", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.968954288696342, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_c1d5695e24093452b2bac41f9e3993c7.bindTooltip(
+                `<div>
+                     <b>Odessa</b> (Ukraine)<br>3.20 calls a day in 2019 to Feb 2022<br>2.23 calls a day in Oct 2023 to Sep 2024<br>0.70× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a34fe14c00a5aa1dd83cc30258cc55ff = L.circleMarker(
+                [41.26435669, 31.41680907],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f6a27a", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.201933226178273, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_a34fe14c00a5aa1dd83cc30258cc55ff.bindTooltip(
+                `<div>
+                     <b>Eregli</b> (Turkey)<br>2.16 calls a day in 2019 to Feb 2022<br>1.69 calls a day in Oct 2023 to Sep 2024<br>0.79× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3f5c0302da1b683f14341faaed1c4b93 = L.circleMarker(
+                [41.50089364, 31.87063822],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.921237571482673, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_3f5c0302da1b683f14341faaed1c4b93.bindTooltip(
+                `<div>
+                     <b>Zonguldak</b> (Turkey)<br>1.38 calls a day in 2019 to Feb 2022<br>1.51 calls a day in Oct 2023 to Sep 2024<br>1.09× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_89784a140e0e9067097ec4ec7618134a = L.circleMarker(
+                [46.63334721, 31.01805742],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f6a27a", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.849652119797884, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_89784a140e0e9067097ec4ec7618134a.bindTooltip(
+                `<div>
+                     <b>Pivdennyi</b> (Ukraine)<br>2.89 calls a day in 2019 to Feb 2022<br>1.47 calls a day in Oct 2023 to Sep 2024<br>0.52× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_425e541352c9da678193a4500593ea65 = L.circleMarker(
+                [43.19226667, 27.90808003],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.840629503388071, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_425e541352c9da678193a4500593ea65.bindTooltip(
+                `<div>
+                     <b>Varna</b> (Bulgaria)<br>1.62 calls a day in 2019 to Feb 2022<br>1.46 calls a day in Oct 2023 to Sep 2024<br>0.90× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_10bef25a180ec1a8f629df26ad822add = L.circleMarker(
+                [41.64860022, 41.66863523],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.7078587942109635, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_10bef25a180ec1a8f629df26ad822add.bindTooltip(
+                `<div>
+                     <b>Batumi</b> (Georgia)<br>1.24 calls a day in 2019 to Feb 2022<br>1.39 calls a day in Oct 2023 to Sep 2024<br>1.11× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2b8e7ce0c1cf4e5e4e8d41ca31fb545a = L.circleMarker(
+                [44.3416871, 28.65923939],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.6329775387235514, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_2b8e7ce0c1cf4e5e4e8d41ca31fb545a.bindTooltip(
+                `<div>
+                     <b>Midia</b> (Romania)<br>1.66 calls a day in 2019 to Feb 2022<br>1.34 calls a day in Oct 2023 to Sep 2024<br>0.81× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ebd315e9c097da9a389f60dd5f8eee8c = L.circleMarker(
+                [41.00369412, 39.74137416],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.4647985653899545, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_ebd315e9c097da9a389f60dd5f8eee8c.bindTooltip(
+                `<div>
+                     <b>Trabzon</b> (Turkey)<br>1.31 calls a day in 2019 to Feb 2022<br>1.25 calls a day in Oct 2023 to Sep 2024<br>0.95× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_87adf6ee015a6a8070bfc081b359e79c = L.circleMarker(
+                [45.4240515296119, 28.2901221207608],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f63b4", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.4647985653899545, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_87adf6ee015a6a8070bfc081b359e79c.bindTooltip(
+                `<div>
+                     <b>Reni</b> (Ukraine)<br>0.56 calls a day in 2019 to Feb 2022<br>1.25 calls a day in Oct 2023 to Sep 2024<br>2.14× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_592948e9c8f0e0d6b3037f1de548d91d = L.circleMarker(
+                [45.32418556, 37.3761941],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4501b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.380782673290367, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_592948e9c8f0e0d6b3037f1de548d91d.bindTooltip(
+                `<div>
+                     <b>Temryuk</b> (Russia)<br>2.85 calls a day in 2019 to Feb 2022<br>1.20 calls a day in Oct 2023 to Sep 2024<br>0.43× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3af0aad5d7bf4b004e54dcd97263c0d2 = L.circleMarker(
+                [45.14006257, 36.67567465],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f6a27a", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.269602814867129, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_3af0aad5d7bf4b004e54dcd97263c0d2.bindTooltip(
+                `<div>
+                     <b>Taman</b> (Russia)<br>1.58 calls a day in 2019 to Feb 2022<br>1.14 calls a day in Oct 2023 to Sep 2024<br>0.73× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5e7ac36cb921d4c85c921d7b039587d5 = L.circleMarker(
+                [45.4707205964173, 28.206595262686],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6aa7ea", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.79242846487606, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_5e7ac36cb921d4c85c921d7b039587d5.bindTooltip(
+                `<div>
+                     <b>Giurgiulesti Port</b> (Moldova)<br>0.46 calls a day in 2019 to Feb 2022<br>0.90 calls a day in Oct 2023 to Sep 2024<br>1.86× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2a8d35c976a57566ed6ea541be73e4ae = L.circleMarker(
+                [47.20266132, 38.95006857],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4501b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.422841947057375, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_2a8d35c976a57566ed6ea541be73e4ae.bindTooltip(
+                `<div>
+                     <b>Taganrog</b> (Russia)<br>1.72 calls a day in 2019 to Feb 2022<br>0.73 calls a day in Oct 2023 to Sep 2024<br>0.44× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fbb0c826c2e4014da860ff1e190b4567 = L.circleMarker(
+                [41.1211641927301, 30.6791589865019],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6aa7ea", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.874420825482451, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_fbb0c826c2e4014da860ff1e190b4567.bindTooltip(
+                `<div>
+                     <b>Sakarya (Karasu)</b> (Turkey)<br>0.37 calls a day in 2019 to Feb 2022<br>0.52 calls a day in Oct 2023 to Sep 2024<br>1.36× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_effcd2b556bd0c8f3d1530ee3341de3b = L.circleMarker(
+                [43.8005305276448, 28.5799822807141],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.182894253601024, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_effcd2b556bd0c8f3d1530ee3341de3b.bindTooltip(
+                `<div>
+                     <b>Mangalia</b> (Romania)<br>0.30 calls a day in 2019 to Feb 2022<br>0.30 calls a day in Oct 2023 to Sep 2024<br>1.00× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a0c4347e6fac1607eeb59b5a8cd7bf04 = L.circleMarker(
+                [42.26971683, 41.63981523],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f6a27a", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.1116383197514255, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_a0c4347e6fac1607eeb59b5a8cd7bf04.bindTooltip(
+                `<div>
+                     <b>Kulevi Oil Terminal</b> (Georgia)<br>0.40 calls a day in 2019 to Feb 2022<br>0.28 calls a day in Oct 2023 to Sep 2024<br>0.73× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cb483d0f0322bf64d17a930292596dd3 = L.circleMarker(
+                [41.41066171, 41.43080033],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f6a27a", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.774131050290975, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_cb483d0f0322bf64d17a930292596dd3.bindTooltip(
+                `<div>
+                     <b>Hopa</b> (Turkey)<br>0.30 calls a day in 2019 to Feb 2022<br>0.20 calls a day in Oct 2023 to Sep 2024<br>0.70× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_547897f08c3ceef119b8c2962c4113b6 = L.circleMarker(
+                [45.3953256724457, 28.0203945312693],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4501b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.736776739429381, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_547897f08c3ceef119b8c2962c4113b6.bindTooltip(
+                `<div>
+                     <b>Romportmet</b> (Romania)<br>0.92 calls a day in 2019 to Feb 2022<br>0.19 calls a day in Oct 2023 to Sep 2024<br>0.25× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e82b0a655360956d2323cb9bb0e35b85 = L.circleMarker(
+                [45.2824621701414, 27.9871222166606],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4501b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.6856838537059105, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_e82b0a655360956d2323cb9bb0e35b85.bindTooltip(
+                `<div>
+                     <b>Braila</b> (Romania)<br>0.48 calls a day in 2019 to Feb 2022<br>0.18 calls a day in Oct 2023 to Sep 2024<br>0.43× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_200e3ceb4d331a6b5ac5b1148e7342da = L.circleMarker(
+                [45.33614508, 36.66778576],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4501b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.271804363413577, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_200e3ceb4d331a6b5ac5b1148e7342da.bindTooltip(
+                `<div>
+                     <b>Kavkaz</b> (Russia)<br>1.90 calls a day in 2019 to Feb 2022<br>0.10 calls a day in Oct 2023 to Sep 2024<br>0.08× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3254d05a24992997575de67350af9633 = L.circleMarker(
+                [45.4379403448606, 28.0734618468282],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4501b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.219154952339615, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_3254d05a24992997575de67350af9633.bindTooltip(
+                `<div>
+                     <b>Galati</b> (Romania)<br>0.27 calls a day in 2019 to Feb 2022<br>0.09 calls a day in Oct 2023 to Sep 2024<br>0.45× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9d02967cfc2f767335d66e1310ef4e31 = L.circleMarker(
+                [46.93947485, 32.01556028],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4501b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.066120078536148, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_9d02967cfc2f767335d66e1310ef4e31.bindTooltip(
+                `<div>
+                     <b>Mykolaiv</b> (Ukraine)<br>2.20 calls a day in 2019 to Feb 2022<br>0.07 calls a day in Oct 2023 to Sep 2024<br>0.05× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c6950454bd9a6c5d1d3284febfbcb70a = L.circleMarker(
+                [45.1920103931536, 28.7886705598508],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.836333397582907, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_c6950454bd9a6c5d1d3284febfbcb70a.bindTooltip(
+                `<div>
+                     <b>Tulcea</b> (Romania)<br>0.10 calls a day in 2019 to Feb 2022<br>0.04 calls a day in Oct 2023 to Sep 2024
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f49e6e890b1e20c2d3d1b9f3e95b2174 = L.circleMarker(
+                [46.8100467793335, 31.9543977064548],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4501b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.753860737092045, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_f49e6e890b1e20c2d3d1b9f3e95b2174.bindTooltip(
+                `<div>
+                     <b>Olvia</b> (Ukraine)<br>2.53 calls a day in 2019 to Feb 2022<br>0.04 calls a day in Oct 2023 to Sep 2024<br>0.03× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d3028335aa17eb760b22d11294ca0501 = L.circleMarker(
+                [45.33753599, 36.46393399],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.753860737092045, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_d3028335aa17eb760b22d11294ca0501.bindTooltip(
+                `<div>
+                     <b>Kerch</b> (Crimea)<br>0.14 calls a day in 2019 to Feb 2022<br>0.04 calls a day in Oct 2023 to Sep 2024
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_99c4df2bf0963c201ab83122f0568d13 = L.circleMarker(
+                [44.5773089036378, 33.4212522751167],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.4181666987914534, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_99c4df2bf0963c201ab83122f0568d13.bindTooltip(
+                `<div>
+                     <b>Sebastopol</b> (Crimea)<br>0.11 calls a day in 2019 to Feb 2022<br>0.01 calls a day in Oct 2023 to Sep 2024
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bb0dbd04f22aadce9ed29c6ddcbf7dd9 = L.circleMarker(
+                [47.05435393, 37.50507939],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4501b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.4181666987914534, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_bb0dbd04f22aadce9ed29c6ddcbf7dd9.bindTooltip(
+                `<div>
+                     <b>Mariupol</b> (Ukraine, Azov (occupied 2022))<br>1.57 calls a day in 2019 to Feb 2022<br>0.01 calls a day in Oct 2023 to Sep 2024<br>0.04× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ecf90a5769195fe5fce637d941679449 = L.circleMarker(
+                [46.75247146, 36.77656918],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4501b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.3621429841700743, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_ecf90a5769195fe5fce637d941679449.bindTooltip(
+                `<div>
+                     <b>Berdyansk</b> (Ukraine, Azov (occupied 2022))<br>0.71 calls a day in 2019 to Feb 2022<br>0.01 calls a day in Oct 2023 to Sep 2024<br>0.08× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cb1045608c1b54e9397f17774228c1b3 = L.circleMarker(
+                [42.0240988103469, 41.7295724208667],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.2956885083818293, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_cb1045608c1b54e9397f17774228c1b3.bindTooltip(
+                `<div>
+                     <b>Supsa</b> (Georgia)<br>0.13 calls a day in 2019 to Feb 2022<br>0.01 calls a day in Oct 2023 to Sep 2024
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5fdf1971ef2b80aef7f37c95aadd4fc2 = L.circleMarker(
+                [45.4662009182142, 29.7064870208289],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_5fdf1971ef2b80aef7f37c95aadd4fc2.bindTooltip(
+                `<div>
+                     <b>Ust-Danube</b> (Ukraine)<br>0.00 calls a day in 2019 to Feb 2022<br>0.00 calls a day in Oct 2023 to Sep 2024
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9c3634950e65f11e9eddd3ffc8a4d3ca = L.circleMarker(
+                [46.6179021362684, 32.5989873359488],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4501b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_9c3634950e65f11e9eddd3ffc8a4d3ca.bindTooltip(
+                `<div>
+                     <b>Kherson</b> (Ukraine)<br>2.07 calls a day in 2019 to Feb 2022<br>0.00 calls a day in Oct 2023 to Sep 2024<br>0.02× before
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aab92a8c286f429fcf52d8258bee66d0 = L.circleMarker(
+                [46.1058683253467, 32.9115025917419],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_aab92a8c286f429fcf52d8258bee66d0.bindTooltip(
+                `<div>
+                     <b>Port of Skadovsk</b> (Ukraine)<br>0.01 calls a day in 2019 to Feb 2022<br>0.00 calls a day in Oct 2023 to Sep 2024
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0847c0adc3ebcdb555cbe10c204dd16b = L.circleMarker(
+                [46.1804036974437, 30.3750211015391],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_0847c0adc3ebcdb555cbe10c204dd16b.bindTooltip(
+                `<div>
+                     <b>Bilhorod-Dnistrovskyi</b> (Ukraine)<br>0.05 calls a day in 2019 to Feb 2022<br>0.00 calls a day in Oct 2023 to Sep 2024
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b570f13ca067d07e3aa449fb4f7bdd12 = L.circleMarker(
+                [45.0293823831506, 35.3924866301352],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_b570f13ca067d07e3aa449fb4f7bdd12.bindTooltip(
+                `<div>
+                     <b>Feodosiya</b> (Crimea)<br>0.01 calls a day in 2019 to Feb 2022<br>0.00 calls a day in Oct 2023 to Sep 2024
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1a08f955384216079a6d02a768eb832d = L.circleMarker(
+                [43.5785614747432, 39.7157606940602],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9c9c9c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_09521730fd32f2e6cfe19bdbc2f04252);
+        
+    
+            circle_marker_1a08f955384216079a6d02a768eb832d.bindTooltip(
+                `<div>
+                     <b>Sochi</b> (Russia)<br>0.00 calls a day in 2019 to Feb 2022<br>0.00 calls a day in Oct 2023 to Sep 2024
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_09521730fd32f2e6cfe19bdbc2f04252.addTo(map_50149c65aa7486150b60b20ba5ac2384);
+        
+    
+            var layer_control_def35c4ae548c8637fa5a9bd7ceb2a4d_layers = {
+                base_layers : {
+                    "Esri Ocean" : tile_layer_84992fdec3f8d4006b641191551d53b5,
+                    "Esri Imagery" : tile_layer_52ae008c62b9e5413afb00f2b9e9f33d,
+                },
+                overlays :  {
+                    "Size before the invasion (2019 to Feb 2022)" : feature_group_7645c47a69ac649691504346214bb05f,
+                    "Oct 2023 to Sep 2024, colored by change" : feature_group_09521730fd32f2e6cfe19bdbc2f04252,
+                },
+            };
+            let layer_control_def35c4ae548c8637fa5a9bd7ceb2a4d = L.control.layers(
+                layer_control_def35c4ae548c8637fa5a9bd7ceb2a4d_layers.base_layers,
+                layer_control_def35c4ae548c8637fa5a9bd7ceb2a4d_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_50149c65aa7486150b60b20ba5ac2384);
+
+        
+</script>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Sea shipping since 2019: what the war changed at each port | Sandip Pantha</title>
+<meta name="description" content="IMF PortWatch daily port calls and strait transits for 46 Black Sea and Sea of Azov ports: how Ukraine's seaborne exports came back under the Grain Initiative and its own corridor, which ports gained and lost traffic, and where the AIS record goes dark.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Black Sea shipping since 2019: what the war changed at each port">
+<meta property="og:description" content="Ukraine's sea exports recovered to 61% of their prewar level under its own corridor, Izmail on the Danube saw seven times its prewar traffic, and from November 2024 the Odesa ports vanish from public AIS data.">
+<meta property="og:image" content="https://sandy9687.github.io/research/images/black-sea-shipping/share.jpg">
+<meta property="og:url" content="https://sandy9687.github.io/research/black-sea-shipping.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../projects.html">Projects</a></li><li><a href="../index.html#research">All research</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../projects.html">← Back to projects</a>
+    <h1>Black Sea shipping since 2019: what the war changed at each port</h1>
+    <div class="subhero-meta"><span>Independent project · 2026</span><span>Black Sea and Sea of Azov</span><span>Python · IMF PortWatch · Folium</span></div>
+  </div>
+</section>
+
+<section style="padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Overview</p>
+    <p style="font-size:16.5px;max-width:760px;color:var(--text);">Before 2022 the Black Sea carried a large share of the world's wheat, corn and sunflower oil, plus Russian and Kazakh oil. This project counts commercial ship calls at 46 ports around the Black Sea and the Sea of Azov every day from January 2019 to December 2026. It asks how much of Ukraine's sea trade came back, first under the UN-brokered Black Sea Grain Initiative and then through Ukraine's own shipping corridor; which ports gained and lost traffic; and how many ships still pass the Bosporus and the Kerch Strait. It also found where the public record stops being reliable.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b>61%</b><span>of Ukraine's prewar sea exports moved through its own corridor from October 2023 to September 2024, against 40% under the Grain Initiative</span></div>
+      <div class="stat"><b>7×</b><span>as many ship calls a day at Izmail on the Danube in October 2023 to September 2024 as before the invasion</span></div>
+      <div class="stat"><b>−46%</b><span>port calls a day at Russia's Black Sea and Azov ports in the corridor period, compared with before the invasion</span></div>
+      <div class="stat"><b>228 → 1</b><span>visible calls a month at the three Odesa ports: December 2023 to September 2024, then from November 2024, while ships kept sailing there</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-faint);margin:0;">Data: IMF PortWatch daily port calls and estimated trade (1 January 2019 to 18 December 2026) and daily strait transits (to 13 December 2026). PortWatch builds these counts from ships' AIS position broadcasts. Only commercial cargo ships and tankers are counted, as published aggregates by port and day. No individual ships and no naval or other military vessels are tracked.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">1. Port calls, country by country</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:900px;">
+      <div class="map-slot" style="aspect-ratio:2000/1018;border-style:solid;"><img src="images/black-sea-shipping/calls-by-country.webp" alt="Six line charts of port calls per day by month, 2019 to 2026, for Ukraine, Russia, Romania, Turkey, Bulgaria and Georgia. Ukraine falls from about 17 a day to almost zero in March 2022, recovers to about 9 under the Grain Initiative and 10 to 13 in 2024, then drops again from October 2024 when the Odesa ports leave the data. Russia falls from about 49 a day to about 20 and then to near zero in late 2026. Romania, Bulgaria and Georgia stay close to their prewar levels."></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Each panel has its own scale. Light band: Grain Initiative, 1 August 2022 to 17 July 2023. Darker band: Ukraine's corridor, from 16 August 2023 to the end of September 2024, when its ports could still be seen.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Ukraine lost most of its shipping overnight, then won part of it back.</b> Ukraine's mainland and Danube ports averaged 16.9 ship calls a day from 2019 to February 2022. Calls fell to almost nothing in March 2022. Under the Grain Initiative they averaged 9.0 a day, and through Ukraine's own corridor 10.0 a day, 41% below the prewar level. The corridor was busier than the Grain Initiative even though it had no Russian agreement behind it.</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Russia's ports lost more than Ukraine's.</b> Russia's Black Sea and Azov ports averaged 48.7 calls a day before the invasion and 26.1 in the corridor period, a fall of 46%. Most of the loss was in the small ports of the Sea of Azov: Rostov-on-Don fell from 16.0 calls a day to 2.5. Novorossiysk, Russia's main oil and grain port, kept the same 11.8 calls a day as before.</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Ukraine's neighbors held steady.</b> Romania averaged 12.5 calls a day before the invasion and 12.6 in the corridor period; Bulgaria and Georgia stayed within 5% of their prewar levels. Romania's main port, Constanța, rose from 8.8 to 10.2 calls a day.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">2. Ukraine's exports: the Grain Initiative and the corridor</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:900px;">
+      <div class="map-slot" style="aspect-ratio:2000/920;border-style:solid;"><img src="images/black-sea-shipping/ukraine-exports.webp" alt="Stacked bar chart of Ukraine's estimated seaborne exports by month and ship type, 2019 to September 2024. Exports run between 5 and 10 million tonnes a month before 2022, mostly dry bulk, fall to almost zero from March to July 2022, recover to 3 to 4 million under the Grain Initiative, fall again in mid 2023, and recover to 4.5 to 6.7 million a month in the corridor period."></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Estimated tonnes leaving Ukraine's mainland Black Sea and Danube ports. PortWatch estimates cargo from each ship's size and how deep it sits in the water; it is a model, not customs data. Months after September 2024 are not shown (section 4).</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Under the Grain Initiative, 40% came back.</b> From 2019 to 2021 Ukraine's ports shipped an estimated 7.8 million tonnes a month. From August 2022 to June 2023, under the Grain Initiative, they shipped 3.2 million tonnes a month. Exports fell from the spring of 2023 and almost stopped after Russia left the deal on 17 July 2023.</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Through its own corridor, 61%.</b> Ukraine opened a route along its own coast in August 2023. From October 2023 to September 2024 its ports shipped 4.7 million tonnes a month, with a peak of 6.7 million in March 2024. Dry bulk ships, which carry grain, carried 87% of it.</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>The Danube was the bridge.</b> When the large ports near Odesa were closed in 2022, Ukraine's Danube ports at Izmail and Reni took the cargo they could. Their calls rose from 27 a month before the invasion to 184 a month under the Grain Initiative, peaking at 258 in May 2023, and stayed at 120 a month in the corridor period. Izmail alone had 7 times its prewar traffic.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">3. Port by port</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0 0 18px;">Each port is drawn at its size from October 2023 to September 2024, the last 12 months in which every port was visible, and colored by how that compares with 2019 to February 2022. Turn on the second layer to see each port's prewar size. Hover over a port for its numbers.</p>
+    <iframe class="map-frame" src="../maps/black-sea-ports.html" title="Map of Black Sea and Sea of Azov ports sized by ship calls per day and colored by change since before the invasion" loading="lazy"></iframe>
+    <p style="font-size:13px;color:var(--text-faint);margin:8px 0 28px;"><a href="../maps/black-sea-ports.html" style="color:var(--teal);">Open the map in its own tab →</a></p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:640px;">
+      <div class="map-slot" style="aspect-ratio:1531/2000;border-style:solid;"><img src="images/black-sea-shipping/port-change.webp" alt="Horizontal bar chart of the ratio of port calls in October 2023 to September 2024 to calls in 2019 to February 2022, on a log scale, for 37 ports. Izmail and Reni on the Danube more than doubled. Kherson, Olvia, Mykolaiv, Mariupol, Berdyansk and the Russian port of Kavkaz fell to less than a tenth. Most Turkish, Bulgarian, Georgian and Romanian sea ports are close to unchanged."></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Ratio of calls per day, log scale, so halving and doubling look equally large. Ports with fewer than 0.2 calls a day in both periods are left out.</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>The front line emptied whole ports.</b> Ukraine's ports nearest the fighting, Kherson, Mykolaiv and Olvia, had 2 to 2.5 calls a day before the invasion and almost none in the corridor period. Mariupol and Berdyansk on the Sea of Azov, occupied in 2022, fell to almost none. On the Russian side, Kavkaz, the ferry and rail port at the Kerch Strait, fell to less than a tenth of its prewar traffic.</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>The Odesa ports came back most of the way.</b> In October 2023 to September 2024, Chornomorsk had 87% of its prewar calls, Odesa 70% and Pivdennyi 52%. Away from Ukraine, most sea ports in Turkey, Bulgaria, Georgia and Romania stayed within 20% of their prewar traffic.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">4. Where the record goes dark</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>The Odesa ports disappear from the data.</b> The three Greater Odesa ports averaged 228 visible calls a month from December 2023 to September 2024. In October 2024 there were 71, and from November 2024 to December 2026 an average of less than one a month. The ports did not close: <a href="https://www.lloydslist.com/LL1152575/Ukraine%E2%80%99s-Black-Sea-traffic-stabilises-in-2024-as-Danube-calls-tumble" style="color:var(--teal);">Lloyd's List</a> counted 226 ships calling at the Odesa ports in November 2024 and 216 in December. Ship tracking services report that vessels bound for Odesa, Chornomorsk and Pivdennyi are told to switch off AIS (<a href="https://www.vesseltracker.com/en/Port/odessa/Dashboard.html" style="color:var(--teal);">Vesseltracker</a>), so they stop appearing in counts built from it.</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Positions cannot always be trusted either.</b> In the same month that the Odesa ports went dark, calls at Kerch in occupied Crimea jumped from almost none to between 113 and 424 a month, and stayed there until March 2026. GPS jamming and spoofing that moves ships' reported positions is well documented around the Black Sea and Crimea (<a href="https://spire.com/blog/space-reconnaissance/gnss-interference-report-crimea-and-the-black-sea-region/" style="color:var(--teal);">Spire</a>, <a href="https://www.skuld.com/maritime-security-in-the-northern-black-sea-operational-realities-and-emerging-risks" style="color:var(--teal);">Skuld</a>). This data alone cannot tell whether the Kerch calls are real, so the project does not use them.</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>What this means for the analysis.</b> Every comparison above stops at the end of September 2024, the last month in which all ports were visible. After that, the data still counts ships at ports that did not go dark, but only as ships that chose to be seen.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">5. The straits, and 2026</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:900px;">
+      <div class="map-slot" style="aspect-ratio:2000/764;border-style:solid;"><img src="images/black-sea-shipping/straits.webp" alt="Two line charts of ships crossing per day by month, 2019 to 2026. The Bosporus stays between about 80 and 115 a day until mid 2026, then falls to about 45 by the end of 2026. The Kerch Strait falls from 40 to 70 a day before 2022 to under 10 in 2023 and 2024, rises to about 20 in 2025 and falls to almost zero in late 2026."></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Commercial ships crossing each strait, monthly average of PortWatch daily counts. December 2026 is incomplete and not shown.</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>The Bosporus barely changed, until 2026.</b> Every ship entering or leaving the Black Sea passes the Bosporus. It averaged 101 crossings a day before the invasion and 97 in the corridor period, only 4% fewer: traffic moved between Black Sea ports more than it left the sea. The Kerch Strait, the only way into the Sea of Azov, fell from 50 crossings a day to 4.</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>In the second half of 2026, visible traffic fell across the sea.</b> Bosporus crossings fell from 92 a day in April 2026 to 45 in November and December. Visible calls at Russia's ports fell from 15.6 a day in the first half of 2026 to 3.3 in the second; Novorossiysk went from about 300 calls a month to 1 in December. Turkey's visible calls also fell, from 10.3 to 6.9 a day. This data shows only ships broadcasting AIS, so it cannot say how much of this is fewer ships sailing and how much is ships switching AIS off or being spoofed. The project reports it as visible traffic only.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <p class="eyebrow-label">Method</p>
+    <ul class="method-list">
+      <li><span class="method-num">01</span><span><b>Ports.</b> From PortWatch's port database, keep the 46 ports inside the Black Sea, the Sea of Azov and the lower Danube. Ports in Crimea and on Ukraine's Azov coast are grouped apart from Ukraine's mainland ports, because they came under Russian control and did not take part in the corridors.</span></li>
+      <li><span class="method-num">02</span><span><b>Daily calls.</b> Download every daily record for these ports from PortWatch's public feature service, port by port and 2,000 rows at a time, waiting and retrying when the shared service is busy. A day with no record counts as zero calls.</span></li>
+      <li><span class="method-num">03</span><span><b>Periods.</b> Average daily calls and estimated exports for each country group before the invasion (January 2019 to 23 February 2022), under the Grain Initiative (1 August 2022 to 17 July 2023) and in Ukraine's corridor (16 August 2023 to 30 September 2024).</span></li>
+      <li><span class="method-num">04</span><span><b>Data check.</b> Find the month when the Odesa ports drop out of the data, compare it with independent port call counts from Lloyd's List, and end every comparison before it.</span></li>
+      <li><span class="method-num">05</span><span><b>Ports and straits.</b> Compare each port's calls in October 2023 to September 2024 with before the invasion, and take daily Bosporus and Kerch Strait crossings from PortWatch's chokepoint data.</span></li>
+    </ul>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">Limits</div>
+      <p style="margin:0 0 10px;">Every count depends on AIS. Ships that switch it off, are jammed, or report false positions are missed or misplaced, so counts in the Black Sea since 2022 are a lower bound, and some ports' numbers are not usable at all after September 2024. Export tonnages are model estimates from ship size and draught, not customs records.</p>
+      <p style="margin:0;">A port call shows that a ship stopped at a port, not what it carried or where its cargo was sold. The corridor period here ends in September 2024 because of the data gap, not because the corridor closed.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:44px;">Code</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0;">One Jupyter notebook, split into short sections that each explain what they do and why, produces every number, the map and the charts. IMF PortWatch data is public and needs no account.</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/black-sea-shipping/blob/main/black_sea_shipping.ipynb">black_sea_shipping.ipynb</a>
+      <a href="https://github.com/Sandy9687/black-sea-shipping">GitHub repository</a>
+      <a href="../projects/black-sea-shipping/outputs/calls_by_group_period.csv">Calls by country and period (CSV)</a>
+      <a href="../projects/black-sea-shipping/outputs/port_change.csv">Change by port (CSV)</a>
+      <a href="../projects/black-sea-shipping/outputs/odesa_kerch_monthly.csv">Odesa and Kerch by month (CSV)</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+</body>
+</html>
