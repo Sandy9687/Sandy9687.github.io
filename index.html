@@ -20,13 +20,6 @@
 </head>
 <body>
 
-<div class="rail" id="rail">
-  <svg viewBox="0 0 34 1000" preserveAspectRatio="none">
-    <path id="ridge" d="M17,0 L26,55 L9,120 L24,190 L6,260 L22,330 L11,400 L27,470 L8,540 L23,610 L10,680 L25,750 L14,820 L20,890 L17,940 L17,1000"/>
-  </svg>
-  <div class="rail-marker" id="railMarker"></div>
-</div>
-
 <header class="nav">
   <div class="nav-inner">
     <a href="#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
@@ -37,6 +30,7 @@
       <li><a href="projects.html">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#publications">Publications</a></li>
+      <li><a href="#gallery">Gallery</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#certificates">Certificates</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -46,21 +40,21 @@
 
 <main id="top">
 
-  <section class="hero" style="background-image:url('https://images.pexels.com/photos/20759661/pexels-photo-20759661.jpeg?auto=compress&cs=tinysrgb&w=1920');">
-    <div class="hero-scrim"></div>
-    <span class="photo-credit">Photo: Robert Schrader / Pexels</span>
-    <div class="wrap hero-inner">
-      <p class="hero-eyebrow">Laramie, Wyoming</p>
-      <h1 class="hero-name">Sandip<br>Pantha</h1>
-      <p class="hero-tagline">Mapping who bears the risk — reading landscapes of wildfire, water, and social vulnerability through GIS.</p>
-      <div class="hero-meta">
-        <span>MS, dual major in GIST and ENRS, <b>University of Wyoming</b></span>
-        <span>Expected <b>May 2027</b></span>
+  <section class="hero hero-pro">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="hero-eyebrow">Graduate Research Assistant · University of Wyoming</p>
+        <h1 class="hero-name">Sandip Pantha</h1>
+        <p class="hero-tagline">Using GIS to show where wildfire, water and land change meet the communities least able to cope.</p>
+        <p class="hero-lede">M.S. candidate in Geographic Information Science and Technology and in Environment and Natural Resources (dual major), graduating May 2027. I work on social vulnerability, wildfire risk, watershed modeling and web mapping.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="projects.html">View projects</a>
+          <a class="btn" href="mailto:spantha@uwyo.edu">Email</a>
+          <a class="btn" href="https://www.linkedin.com/in/sandip-pantha-67a148295/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/Sandy9687" target="_blank" rel="noopener">GitHub</a>
+        </div>
       </div>
-      <div class="risk-bar">
-        <div class="risk-bar-label"><span>Water security</span><span>Social vulnerability</span><span>Wildfire risk</span></div>
-        <div class="risk-bar-track"></div>
-      </div>
+      <div class="hero-photo"><img src="images/portrait.webp" alt="Sandip Pantha at the AAG Annual Meeting 2026"></div>
     </div>
   </section>
 
@@ -75,9 +69,9 @@
           <img src="images/headshot-park.webp" alt="Sandip Pantha">
         </div>
         <div class="about-body reveal">
-          <p>I'm a graduate research assistant at the University of Wyoming, working at the intersection of geography, computing, and community resilience. My current research asks a deceptively simple question: as wildfire risk climbs across Wyoming, who is most exposed — and why does that exposure map onto existing patterns of social vulnerability?</p>
-          <p>My path here started in forestry. I earned my Bachelor of Science in Forestry Science from the Institute of Forestry at Tribhuvan University in Nepal, where I spent years in the field — running household surveys on flood-induced migration in the Chure-Terai region, assessing water security in Hindukush Himalayan mountain cities, and studying how buffer-zone community forests around Bardia National Park support local livelihoods and biodiversity.</p>
-          <p>That fieldwork left me convinced that good data and good geography are what turn community knowledge into policy that actually helps. It's what brought me to the <a href="https://jkhawes.github.io/" target="_blank" rel="noopener">Hawes Social-Environmental Systems Research Group</a> at UWyo, where I now work with Dr. Jake Hawes computing social vulnerability indices and connecting them to wildfire exposure across the state.</p>
+          <p>I'm a graduate research assistant at the University of Wyoming, working where geography, computing and community resilience meet. My thesis asks a simple question with a complicated answer: as wildfire risk rises across Wyoming, who is most exposed, and does that exposure fall hardest on communities that are already socially vulnerable?</p>
+          <p>I started in forestry. I earned a B.S. in Forestry Science from the Institute of Forestry at Tribhuvan University in Nepal and spent much of that time in the field: surveying households about flood-induced migration in the Chure-Terai, assessing water security in hill communities of the Hindu Kush Himalaya, and studying how buffer-zone community forests around Bardia National Park support local livelihoods and wildlife.</p>
+          <p>That fieldwork convinced me that careful data and sound geography are what turn community knowledge into policy that helps people. It led me to the <a href="https://jkhawes.github.io/" target="_blank" rel="noopener">Human-Environmental Systems Lab</a> at the University of Wyoming, where I work with Dr. Jake Hawes to build social vulnerability indices and connect them to wildfire exposure across the state.</p>
         </div>
         <dl class="fact-list reveal">
           <li><dt>Based in</dt><dd>Laramie, WY</dd></li>
@@ -154,7 +148,7 @@
       <div class="thesis-box reveal">
         <div class="tb-label">Current — Master's thesis</div>
         <h3>The geography of social vulnerability and wildfire risk across Wyoming</h3>
-        <p>With Dr. Jake Hawes at the Hawes Social-Environmental Systems Research Group. The project builds a Social Vulnerability Index for Wyoming and asks how exposure to wildfire tracks — or diverges from — existing social vulnerability, across scales and over time.</p>
+        <p>With Dr. Jake Hawes in the Human-Environmental Systems Lab. The project builds a Social Vulnerability Index for Wyoming and asks where exposure to wildfire follows existing social vulnerability and where it departs from it, across scales and over time.</p>
         <ul class="thesis-points">
           <li>SoVI built via Principal Component Analysis over 39 socioeconomic and demographic indicators</li>
           <li>Rural-urban pattern comparison across spatial and temporal scales</li>
@@ -165,9 +159,7 @@
     </div>
   </section>
 
-  <section id="experience" style="background-image:url('https://images.pexels.com/photos/18787171/pexels-photo-18787171.jpeg?auto=compress&cs=tinysrgb&w=1920');background-size:cover;background-position:center;position:relative;">
-    <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(234,243,250,0.94) 0%, rgba(234,243,250,0.97) 100%);"></div>
-    <span class="photo-credit" style="bottom:auto;top:16px;">Photo: Yunus Tuğ / Pexels</span>
+  <section id="experience" class="alt-band">
     <div class="wrap" style="position:relative;">
       <div class="section-head reveal">
         <span class="section-num">03</span>
@@ -178,13 +170,25 @@
         <div class="tl-item">
           <div class="tl-date">Aug 2025 — Present</div>
           <div>
-            <h3 class="tl-role">Research Assistant — Co-Designing Climate Change Vulnerability Indices</h3>
-            <p class="tl-org">University of Wyoming <span>· Advisor: Dr. Jake Hawes</span></p>
+            <h3 class="tl-role">Graduate Research Assistant — Co-Designing Climate Change Vulnerability Indices</h3>
+            <p class="tl-org">University of Wyoming <span>· Advisor: Dr. Jake Hawes · Funded by NSF WyACT (OIA-2149105)</span></p>
             <ul>
-              <li>Designed a methodological plan to compute a Social Vulnerability Index (SoVI) using PCA and socioeconomic-demographic indicators</li>
-              <li>Outlined spatial and temporal analyses to assess rural-urban patterns, multi-scale sensitivity, and change over time</li>
-              <li>Planned comparison of the computed SoVI against the CDC/ATSDR index, integrated with wildfire risk data</li>
-              <li>Performed preliminary analysis to compute SoVI for the state of Wyoming across 39 variables</li>
+              <li>Built and quality-checked a statewide dataset of 39 socioeconomic and demographic indicators from the American Community Survey (IPUMS NHGIS), and computed a Social Vulnerability Index (SoVI) with principal component analysis at tract and county levels</li>
+              <li>Developed alternative index configurations (urban, rural and reduced-variable versions) to test how indicator choice changes which places rank as most vulnerable</li>
+              <li>Correlated the index with FEMA National Risk Index wildfire risk and the CDC/ATSDR Social Vulnerability Index to identify priority areas</li>
+              <li>Conducting semi-structured interviews with county emergency managers, fire wardens and state homeland security stakeholders to test and refine the index</li>
+              <li>Built and deployed the <a href="https://sovi-wyoming-app-brfyj4nwsc5appfyczfxkmh.streamlit.app/" target="_blank" rel="noopener" style="color:var(--teal);">Wyoming SoVI Explorer</a>, an interactive Python (Streamlit) web app for exploring results by geography and index version</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">Fall 2026</div>
+          <div>
+            <h3 class="tl-role">Geovisualization Project Co-Lead — School Zone Safety</h3>
+            <p class="tl-org">Wyoming Department of Transportation <span>· University of Wyoming course project</span></p>
+            <ul>
+              <li>Co-led Phase 2 of a WYDOT school zone safety project: analyzed 32 years of Cheyenne crash data in R and built an interactive dashboard and story maps (<a href="https://github.com/Sandy9687/cheyenne-school-zone-safety" target="_blank" rel="noopener" style="color:var(--teal);">GitHub</a>, <a href="https://hosted.wygisc.org/school-safety/" target="_blank" rel="noopener" style="color:var(--teal);">web app</a>)</li>
             </ul>
           </div>
         </div>
@@ -206,7 +210,7 @@
         <div class="tl-item">
           <div class="tl-date">May — Jun 2025</div>
           <div>
-            <h3 class="tl-role">Environmental Consultant</h3>
+            <h3 class="tl-role">Environmental Consultant Intern</h3>
             <p class="tl-org">CARP Engineering Consultancy Pvt. Ltd., Nepal</p>
             <ul>
               <li>Conducted Initial Environmental Examinations (IEEs) and prepared assessment reports for two major road infrastructure projects</li>
@@ -226,6 +230,19 @@
               <li>Ran a preliminary household questionnaire survey across 30 households</li>
               <li>Surveyed 544 households across 10 buffer-zone community forests at 20% sampling intensity to assess forest product supply and demand</li>
               <li>Carried out data entry and hypothesis testing in SPSS 27</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">Jan — Dec 2024</div>
+          <div>
+            <h3 class="tl-role">Undergraduate Research Technician — Camera Trap and Spatial Data</h3>
+            <p class="tl-org">Institute of Forestry, Tribhuvan University, Nepal <span>· Supervisor: Dr. Dolraj Thanet</span></p>
+            <ul>
+              <li>Labelled and quality-checked more than 5,000 camera trap images in VoTT (Visual Object Tagging Tool) for species identification, supporting doctoral research on diel activity patterns of terrestrial mammals</li>
+              <li>Geocoded community forest boundaries used in the study's spatial analysis</li>
+              <li>Contributions acknowledged in Thanet, D.R., Lamichhane, S., Bevan, P.A. et al. (2026), Human pressure and protection gradients reshape diel activity patterns of terrestrial mammals, <i>BMC Ecology and Evolution</i> 26, 65</li>
             </ul>
           </div>
         </div>
@@ -284,26 +301,34 @@
         <li class="pub-item">
           <div></div>
           <div class="pub-main">
-            <p class="pub-authors"><b>Pantha, S.</b>, Pantha, S., Tripathi, S., Chhetri, T.B., Manjan, S. K., &amp; Maharjan, M. (2026)</p>
-            <p class="pub-journal">Sub-watershed prioritization of Marshyangdi river watershed using morphometric parameters. <i>Hydrology Research</i>.</p>
+            <p class="pub-authors"><b>Pantha, S.</b>, Pantha, S., Tripathi, S., Kshetri, T. B., Manjan, S. K., &amp; Maharjan, M. (2026)</p>
+            <p class="pub-journal">Sub-watershed prioritization of Marshyangdi river watershed using morphometric parameters. <i>Hydrology Research</i>, 100064.</p>
           </div>
           <div class="pub-status published"><a href="https://doi.org/10.1016/j.hydrch.2026.100064" target="_blank" rel="noopener">DOI ↗</a></div>
         </li>
         <li class="pub-item">
           <div></div>
           <div class="pub-main">
-            <p class="pub-authors"><b>Pantha, S.</b>, Yadav, D., Adhikari, M., Gelal, D., &amp; Maharjan, M. (2026)</p>
-            <p class="pub-journal">Soil erosion estimation in the Kandra River basin of Nepal using RUSLE modeling to assess priority areas for conservation. <i>H2Open Journal</i>.</p>
+            <p class="pub-authors"><b>Pantha, S.</b>, Yadav, D., Adhikari, M., Gelal, D., Pantha, S., &amp; Maharjan, M. (2026)</p>
+            <p class="pub-journal">Soil erosion estimation using RUSLE modeling to assess priority areas for conservation in the Kandra sub-river basin of Nepal. <i>H2Open Journal</i>, 9(3), 100018.</p>
+          </div>
+          <div class="pub-status published"><a href="https://doi.org/10.1016/j.htopen.2026.100018" target="_blank" rel="noopener">DOI ↗</a></div>
+        </li>
+        <li class="pub-item">
+          <div></div>
+          <div class="pub-main">
+            <p class="pub-authors">Chhetri, T. B., Chapagain, B., <b>Pantha, S.</b>, &amp; Maharjan, M.</p>
+            <p class="pub-journal">Assessment of hydrological responses to land use and land cover changes in the Bheri River Basin using the SWAT model. <i>Banko Janakari</i>.</p>
           </div>
           <div class="pub-status">Under review</div>
         </li>
         <li class="pub-item">
           <div></div>
           <div class="pub-main">
-            <p class="pub-authors">Chhetri, T.B., Chapagain, B., <b>Pantha, S.</b>, &amp; Maharjan, M. (2026)</p>
-            <p class="pub-journal">Assessment of hydrological responses to land use and land cover changes in Bheri River Basin using SWAT model. <i>Journal of Sedimentary Environments / Banko Janakari</i>.</p>
+            <p class="pub-authors"><b>Pantha, S.</b>, &amp; Hawes, J.</p>
+            <p class="pub-journal">The geography of social vulnerability and wildfire risk across Wyoming.</p>
           </div>
-          <div class="pub-status">Under review</div>
+          <div class="pub-status">In preparation</div>
         </li>
       </ul>
 
@@ -312,63 +337,97 @@
         <h2 class="section-title" style="font-size:24px;">Conference presentations</h2>
       </div>
       <ul class="conf-list reveal">
-        <li><b>The geography of social vulnerability and wildfire risk across Wyoming</b> — Pantha, S., Hawes, J., &amp; Huber, R.W. <br><span>AAG Annual Meeting 2026 · Mar 17–21, 2026</span></li>
-        <li><b>The geography of social vulnerability and wildfire risk across Wyoming</b> (Poster) — Pantha, S., Hawes, J., &amp; Huber, R.W. <br><span>Love Data Week 2026 · Feb 10, 2026</span></li>
+        <li><b>The geography of social vulnerability and wildfire risk across Wyoming</b> — Pantha, S., Hawes, J., &amp; Huber, R. W. <br><span>Wyoming Computing Symposium, Laramie, WY · Oct 2026</span><br><span>UW Science Institute Annual Spring Research Symposium, Laramie, WY · Apr 2026</span><br><span>American Association of Geographers (AAG) Annual Meeting, San Francisco · Mar 2026</span><br><span>Love Data Week, University of Wyoming · Feb 2026</span></li>
         <li><b>Sub-watershed prioritization of the Marshyangdi river watershed using morphometric parameters</b> — Pantha, S., Pantha, S., Tripathi, S., Chhetri, T.B., Manjan, S.K., &amp; Maharjan, M. <br><span>11th Graduate Conference — Himalayan Knowledge Conclave (HKC) 2025 · Apr 5–6, 2025</span></li>
       </ul>
+    </div>
+  </section>
+
+  <section id="gallery" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num">04c</span>
+        <h2 class="section-title" style="font-size:24px;">Talks, conferences &amp; field days</h2>
+      </div>
+      <p class="section-sub reveal">Presenting the thesis work, meeting people across the GIS community, and time in the field. Photos from Nepal fieldwork are on each <a href="#research" style="color:var(--teal);">research page</a>. Click a photo to see it full size.</p>
+      <div class="photo-grid reveal">
+        <figure><a class="ph tall" href="images/photos/aag-2026-talk.webp"><img src="images/photos/aag-2026-talk.webp" alt="Sandip Pantha standing beside a projected title slide reading The geography of social vulnerability and wildfire risk across Wyoming" loading="lazy"></a><figcaption>Presenting my thesis research at the AAG Annual Meeting, San Francisco, March 2026.</figcaption></figure>
+        <figure><a class="ph tall" href="images/photos/uw-poster.webp"><img src="images/photos/uw-poster.webp" alt="Sandip Pantha standing next to his research poster at the University of Wyoming" loading="lazy"></a><figcaption>With my poster on social vulnerability and wildfire risk at the University of Wyoming.</figcaption></figure>
+        <figure><a class="ph tall" href="images/photos/lightning-brief.webp"><img src="images/photos/lightning-brief.webp" alt="Sandip Pantha giving a short talk in front of a projected slide at Pokes Pub" loading="lazy"></a><figcaption>A lightning brief about our lab's work at Pokes Pub, University of Wyoming.</figcaption></figure>
+        <figure><a class="ph" href="images/photos/aag-2026-lab.webp"><img src="images/photos/aag-2026-lab.webp" alt="Sandip Pantha with his professor and a labmate in front of an AAG sign" loading="lazy"></a><figcaption>With my professor and labmate at AAG 2026, San Francisco.</figcaption></figure>
+        <figure><a class="ph" href="images/photos/esri-energy-2026.webp"><img src="images/photos/esri-energy-2026.webp" alt="A group of student assistants in front of an Esri banner at a conference" loading="lazy"></a><figcaption>With the student assistant team at the Esri Energy Resources GIS Conference, Houston, 2026.</figcaption></figure>
+        <figure><a class="ph tall" href="images/photos/geo-week-denver.webp"><img src="images/photos/geo-week-denver.webp" alt="Sandip Pantha in an exhibition hall at Geo Week" loading="lazy"></a><figcaption>At Geo Week in Denver, 2026.</figcaption></figure>
+        <figure><a class="ph tall" href="images/photos/uas-flight-school.mp4"><video src="images/photos/uas-flight-school.mp4" muted loop autoplay playsinline preload="metadata" aria-label="Short video of a drone flight practice on a grass field marked with orange cones"></video></a><figcaption>Drone (UAS) flight school class at the University of Wyoming.</figcaption></figure>
+      </div>
     </div>
   </section>
 
   <section id="skills">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="section-num">05</span>
-        <h2 class="section-title">Skills &amp; training</h2>
+        <h2 class="section-title">Skills</h2>
       </div>
+      <dl class="skill-table reveal">
+        <div><dt>Programming</dt><dd>Python (pandas, NumPy, GeoPandas, rasterio, Matplotlib, Streamlit), R (sf, terra, spdep, GWmodel, dplyr, ggplot2), SQL (DuckDB), Jupyter</dd></div>
+        <div><dt>GIS and web mapping</dt><dd>ArcGIS Pro, ArcGIS Online, ArcGIS StoryMaps, Dashboards and Experience Builder, QGIS, GeoDa, Leaflet and Folium web maps</dd></div>
+        <div><dt>Remote sensing</dt><dd>Google Earth Engine, Sentinel-1 and Sentinel-2, Landsat, USGS 3DEP lidar, satellite fire detections, drone (UAS) flights</dd></div>
+        <div><dt>Spatial statistics</dt><dd>Principal component analysis, geographically weighted regression, hot spot analysis (Getis-Ord Gi*), spatial autocorrelation (Moran's I), regression and hypothesis testing</dd></div>
+        <div><dt>Environmental modeling</dt><dd>RUSLE soil erosion, SWAT hydrology, morphometric watershed analysis, network analysis (routing and drive times)</dd></div>
+        <div><dt>Survey and qualitative methods</dt><dd>Household surveys, semi-structured interviews and focus groups; KoboToolbox, Qualtrics, SPSS, NVivo, MAXQDA</dd></div>
+        <div><dt>Development tools</dt><dd>Git, GitHub, GitLab, VS Code, Microsoft Office</dd></div>
+      </dl>
+    </div>
+  </section>
 
-      <div class="skills-grid reveal">
-        <div class="skill-group">
-          <h4>GIS software</h4>
-          <div class="chip-row"><span class="chip">ArcGIS Pro</span><span class="chip">QGIS</span></div>
-        </div>
-        <div class="skill-group">
-          <h4>Coding &amp; analysis</h4>
-          <div class="chip-row"><span class="chip">Google Earth Engine</span><span class="chip">Python</span><span class="chip">R</span><span class="chip">SPSS</span></div>
-        </div>
-        <div class="skill-group">
-          <h4>Field &amp; qualitative tools</h4>
-          <div class="chip-row"><span class="chip">Kobo Toolbox</span><span class="chip">MAXQDA</span></div>
-        </div>
-        <div class="skill-group">
-          <h4>Office &amp; reporting</h4>
-          <div class="chip-row"><span class="chip">MS Word</span><span class="chip">MS Excel</span><span class="chip">MS PowerPoint</span></div>
-        </div>
+  <section id="honors" class="alt-band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 class="section-title">Honors, service &amp; conferences</h2>
       </div>
-
-      <div class="two-col">
-        <div class="reveal">
-          <h4 class="eyebrow-label">Conferences &amp; seminars attended</h4>
-          <ul class="mini-list">
-            <li><b>AAG Annual Meeting</b><span>2026</span></li>
-            <li><b>Open Science Data Summit</b><span>2026</span></li>
-            <li><b>Nuclear Energy: An Emerging Issue Forum</b><span>2026</span></li>
-            <li><b>1st Ecuadorian Dendrochronology Conference</b><span>2025</span></li>
-            <li><b>Wyoming Water Quality Conference</b><span>2025</span></li>
-            <li><b>11th Graduate Conf. — Himalayan Knowledge Conclave</b><span>2025</span></li>
-            <li><b>International Youth Conference, 10th ed.</b><span>2024</span></li>
-            <li><b>7th National Youth Conference on Climate Change</b><span>2020</span></li>
+      <div class="three-col reveal">
+        <div>
+          <h4 class="eyebrow-label">Awards &amp; funding</h4>
+          <ul class="plain-list">
+            <li>Graduate Student Travel Funding Scholarship, University of Wyoming <span>2026, 2027</span></li>
+            <li>Full-tuition merit scholarship for the B.S. in Forestry, ranked 49th of about 3,300 applicants in Nepal's national entrance examination</li>
+          </ul>
+          <h4 class="eyebrow-label" style="margin-top:28px;">Mentoring</h4>
+          <ul class="plain-list">
+            <li>Co-mentor to final-year B.Sc. Forestry students, Institute of Forestry, Tribhuvan University <span>2024 to now</span></li>
           </ul>
         </div>
-        <div class="reveal">
-          <h4 class="eyebrow-label">The Round-One Assessment, Int'l Youth Summit</h4>
-          <ul class="mini-list">
-            <li><b>International Youth Summit</b><span>2020</span></li>
+        <div>
+          <h4 class="eyebrow-label">Service &amp; memberships</h4>
+          <ul class="plain-list">
+            <li>Executive Member, Friends of Nepal at the University of Wyoming <span>2026 to now</span></li>
+            <li>Student Assistant, Esri Energy Resources GIS Conference <span>2026</span></li>
+            <li>Member, American Association of Geographers <span>2025 to now</span></li>
+            <li>Member, ASPRS University of Wyoming Student Chapter <span>2025 to now</span></li>
+          </ul>
+          <h4 class="eyebrow-label" style="margin-top:28px;">Training</h4>
+          <ul class="plain-list">
+            <li>International Teaching Assistant Training Certificate, UW English Language Center <span>2026</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="eyebrow-label">Conferences attended</h4>
+          <ul class="plain-list">
+            <li>AAG Annual Meeting <span>2026</span></li>
+            <li>Geo Week, Denver <span>2026</span></li>
+            <li>Esri Energy Resources GIS Conference, Houston <span>2026</span></li>
+            <li>Open Science Data Summit <span>2026</span></li>
+            <li>Nuclear Energy: An Emerging Issue Forum <span>2026</span></li>
+            <li>Wyoming Water Quality Conference <span>2025</span></li>
+            <li>1st Ecuadorian Dendrochronology Conference <span>2025</span></li>
+            <li>11th Graduate Conference, Himalayan Knowledge Conclave <span>2025</span></li>
+            <li>International Youth Conference, 10th edition <span>2024</span></li>
+            <li>International Youth Summit, Round-One Assessment <span>2020</span></li>
+            <li>7th National Youth Conference on Climate Change <span>2020</span></li>
           </ul>
         </div>
       </div>
     </div>
   </section>
-
   <section id="certificates">
     <div class="wrap">
       <div class="section-head reveal">
@@ -460,7 +519,7 @@
       <h2 class="reveal">Working on vulnerability, water, or wildfire risk — or just want to talk GIS? I'd like to hear from you.</h2>
       <div class="contact-links reveal">
         <a href="mailto:spantha@uwyo.edu">spantha@uwyo.edu</a>
-        <a href="https://www.linkedin.com/in/sandippantha-67a148295/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://www.linkedin.com/in/sandip-pantha-67a148295/" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
       <div class="footer-bottom">
         <span>© 2026 Sandip Pantha</span>
@@ -482,26 +541,6 @@ const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
 }, {threshold:0.12});
 revealEls.forEach(el => io.observe(el));
-
-const ridge = document.getElementById('ridge');
-const marker = document.getElementById('railMarker');
-const railEl = document.getElementById('rail');
-function updateRail(){
-  const total = ridge.getTotalLength();
-  const doc = document.documentElement;
-  const scrollTop = doc.scrollTop || document.body.scrollTop;
-  const scrollHeight = (doc.scrollHeight - doc.clientHeight) || 1;
-  const progress = Math.min(Math.max(scrollTop/scrollHeight,0),1);
-  const pt = ridge.getPointAtLength(progress*total);
-  const railRect = railEl.getBoundingClientRect();
-  const scaleX = railRect.width/34;
-  const scaleY = railRect.height/1000;
-  marker.style.left = (pt.x*scaleX)+'px';
-  marker.style.top = (pt.y*scaleY)+'px';
-}
-window.addEventListener('scroll', updateRail, {passive:true});
-window.addEventListener('resize', updateRail);
-updateRail();
 </script>
 </body>
 </html>
