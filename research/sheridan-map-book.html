@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automated county map book: Sheridan County, Wyoming | Sandip Pantha</title>
+<meta name="description" content="A 27-page parcel map book for Sheridan County, Wyoming, built by one Python notebook from public data: a key map, 17 county sheets and 9 town detail sheets, each with a locator, legend, scale bar and neighbor-sheet tabs.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Automated county map book: Sheridan County, Wyoming">
+<meta property="og:description" content="27 print-ready pages from public data, rebuilt in about a minute: a key map, 17 county sheets at 1 inch = 2 miles and 9 town sheets at 1 inch = 2,000 feet.">
+<meta property="og:image" content="https://sandy9687.github.io/research/images/sheridan-map-book/share.jpg">
+<meta property="og:url" content="https://sandy9687.github.io/research/sheridan-map-book.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../projects.html">Projects</a></li><li><a href="../index.html#research">All research</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../projects.html">← Back to projects</a>
+    <h1>An automated parcel map book for Sheridan County</h1>
+    <div class="subhero-meta"><span>Independent project · 2026</span><span>Sheridan County, Wyoming · 27 pages</span><span>Python · GeoPandas · Matplotlib</span></div>
+  </div>
+</section>
+
+<section style="padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Overview</p>
+    <p style="font-size:16.5px;max-width:760px;color:var(--text);">Many county offices still keep a printed map book at the front counter, in fire trucks and in road graders, where there is no signal. Drawing one by hand takes days, and it is out of date as soon as the next subdivision is recorded. This project builds the whole book from public data with one notebook. It does the same job as ArcGIS Pro's Map Series or the QGIS Atlas, so the book can be rebuilt in about a minute whenever the parcel layer changes.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b>27</b><span>print-ready pages: a key map, 17 county sheets and 9 town sheets</span></div>
+      <div class="stat"><b>2</b><span>scales: 1 inch = 2 miles for the county, 1 inch = 2,000 feet for the towns</span></div>
+      <div class="stat"><b>64</b><span>neighbor-sheet links, all checked to point back</span></div>
+      <div class="stat"><b>~1 min</b><span>to rebuild the whole book once the data are cached</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-faint);margin:0;">Parcels downloaded from Sheridan County's public parcel service on 23 December 2026. The service also holds owner names, addresses and parcel numbers. The notebook never requests them, and none appear in the book.</p>
+    <div class="code-links" style="margin-top:22px;">
+      <a href="../projects/sheridan-map-book/outputs/sheridan-county-map-book.pdf">Download the map book (PDF, 12.5 MB)</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Pages from the book</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:900px;">
+      <div class="map-slot" style="aspect-ratio:1210/935;border-style:solid;"><img src="images/sheridan-map-book/page-key.webp" alt="Key map of Sheridan County with a grid of 17 county sheets named A1 to C6 and red boxes for the town detail sheets of Sheridan, Ranchester, Dayton and Clearmont, with a table of contents" loading="lazy"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Page 1, the key map. Find the area, read the sheet name, turn to the page.</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:900px;">
+      <div class="map-slot" style="aspect-ratio:1210/935;border-style:solid;"><img src="images/sheridan-map-book/page-b3.webp" alt="County sheet B3 at 1 inch to 2 miles, showing parcel lines, roads, streams, state and federal land, township lines and shaded relief west of Sheridan, with tabs naming sheets A3, C3, B2 and B4 on its edges" loading="lazy"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">County sheet B3, west of Sheridan. The tabs on each edge name the next sheet in that direction.</p>
+    <div class="map-gallery" style="grid-template-columns:1fr 1fr;max-width:900px;">
+      <div class="map-slot" style="aspect-ratio:1210/935;border-style:solid;"><img src="images/sheridan-map-book/page-sh-1.webp" alt="City of Sheridan detail sheet SH-1 at 1 inch to 2,000 feet with cased streets, parcel lines and street names" loading="lazy"></div>
+      <div class="map-slot" style="aspect-ratio:1210/935;border-style:solid;"><img src="images/sheridan-map-book/page-da-1.webp" alt="Town of Dayton detail sheet DA-1 at 1 inch to 2,000 feet with town limits, street names, the Tongue River and parcel lines" loading="lazy"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 0;">Town detail sheets for north Sheridan (SH-1) and Dayton (DA-1).</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">How it works</p>
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:0 0 12px;">Scale sets the grid</h3>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Each page is US Letter, landscape, with an 8 × 7.5 inch map frame. The ground size of a sheet follows from the scale: at 1:126,720 the frame covers 16 × 15 miles, and at 1:24,000 it covers 16,000 × 15,000 feet. A grid of those cells is laid over the county, and cells that miss the county are dropped. Each town gets its own grid around its limits plus a 400 m margin. Everything is drawn in Wyoming State Plane East Central, so the printed scale bar is true when the PDF is printed at 100%.</p>
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:36px 0 12px;">Labels without collisions</h3>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Labeling is the hard part of any map series. Road and stream pieces are merged by name, and each name is placed once on its longest piece in the frame, turned to follow the line. Each label's printed box is measured, and a label that would overlap another, the scale bar, the north arrow or an edge tab is dropped. Labels go down in order of importance (towns, highways, local roads, streams, townships), so when space runs out the least important label is the one lost.</p>
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:36px 0 12px;">Checking the book</h3>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">The notebook ends with checks a map editor would make before printing. Every part of the county falls on a county sheet, and each town falls entirely on its own detail sheets. Every sheet's ground width matches its series scale. Every neighbor link points back: if B3 names B4 as its east neighbor, B4 names B3 as its west neighbor. An early version passed that last check because it had no links at all, so the check now also requires every county sheet to have a neighbor.</p>
+    <h3 style="font-family:var(--font-display);font-weight:500;font-size:20px;margin:36px 0 12px;">A PDF small enough to email</h3>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">The first build was 33 MB. Four changes brought it to 12.5 MB, with no visible change on paper:</p>
+    <ul style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0;">
+      <li>clipping land status to each sheet instead of drawing the whole county on every page;</li>
+      <li>drawing each layer as one compound path;</li>
+      <li>simplifying the densified township lines and the locator's county outlines;</li>
+      <li>blending the shaded relief into a light gray image before embedding it.</li>
+    </ul>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <p class="eyebrow-label">Method</p>
+    <ul class="method-list">
+      <li><span class="method-num">01</span><span><b>Get the data.</b> Parcel shapes and two land-type fields from the county's public feature service, in pages of 2,000. Census TIGER/Line 2024 roads, water and places. BLM land status and PLSS townships for a box around the county. USGS 3DEP shaded relief for each sheet, requested in State Plane so it lines up with the frame.</span></li>
+      <li><span class="method-num">02</span><span><b>Prepare the layers.</b> Group land managers into six classes using the usual land status colors. Group TIGER road codes into interstate, highway, local and four-wheel-drive. Merge parcel outlines into unique linework, so shared edges are drawn once.</span></li>
+      <li><span class="method-num">03</span><span><b>Build the grids.</b> One county grid and one grid per town, with sheet names (A1, SH-1), page numbers and neighbor links.</span></li>
+      <li><span class="method-num">04</span><span><b>Draw each sheet.</b> Draw the layers in map order, add collision-checked labels, then add the scale bar, north arrow, locator map, legend, sources and page number.</span></li>
+      <li><span class="method-num">05</span><span><b>Write and check.</b> Write all pages to one PDF, plus a sheet index (CSV and GeoJSON), then run the coverage, scale and neighbor checks.</span></li>
+    </ul>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">Limits</div>
+      <p style="margin:0 0 10px;">TIGER roads and BLM land status are national and statewide layers. A county office would swap in its own road centerlines and land records, and the notebook keeps each source in one place so that swap is a small change. Rule-based labels get most names right, but a cartographer would still adjust a few by hand.</p>
+      <p style="margin:0;">Parcel lines are for reference only and are not a survey.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:44px;">Code</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0;">One Jupyter notebook, in short sections that each explain what they do and why, downloads the data and builds every page. It needs no login or key.</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/sheridan-map-book/blob/main/map_book.ipynb">map_book.ipynb</a>
+      <a href="https://github.com/Sandy9687/sheridan-map-book">GitHub repository</a>
+      <a href="../projects/sheridan-map-book/outputs/sheet_index.csv">Sheet index (CSV)</a>
+      <a href="../projects/sheridan-map-book/outputs/sheridan-county-map-book.pdf">Map book (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+</body>
+</html>
