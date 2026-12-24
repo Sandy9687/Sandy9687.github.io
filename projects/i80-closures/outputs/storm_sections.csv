@@ -1,0 +1,54 @@
+log,mp0,mp1,full_EB,full_WB,hp_EB,hp_WB,local_EB,local_WB,town,between,miles
+Feb 2020,6.26,18.29,52.18,0.0,0.0,0.0,0.0,0.0,Evanston,"Evanston and Exit 18, US 189",12.03
+Feb 2020,18.29,30.4,52.18,0.0,0.0,0.0,0.0,0.0,Evanston,"Exit 18, US 189 and Exit 30, Bigelow Rd",12.11
+Feb 2020,30.4,39.9,52.18,0.0,0.0,0.0,0.0,0.0,Lyman,"Exit 30, Bigelow Rd and Exit 39, WY 412/414",9.5
+Feb 2020,39.9,53.31,52.18,0.0,0.0,0.0,0.0,0.0,Lyman,"Exit 39, WY 412/414 and Exit 53, Church Butte Rd",13.41
+Feb 2020,53.31,66.17,52.18,0.0,0.0,0.0,0.0,0.0,Granger,"Exit 53, Church Butte Rd and Exit 66, Granger Jct",12.86
+Feb 2020,66.17,83.01,52.18,0.0,0.0,0.0,0.0,0.0,Granger,"Exit 66, Granger Jct and Exit 83, La Barge Rd",16.84
+Feb 2020,83.01,91.0,24.45,0.0,0.0,0.0,0.0,0.0,Rock Springs,"Exit 83, La Barge Rd and Exit 91, Flaming Gorge Way",7.99
+Feb 2020,91.0,104.83,24.45,0.0,0.0,0.0,0.0,0.0,Rock Springs,"Exit 91, Flaming Gorge Way and Exit 104, Rock Springs",13.83
+Feb 2020,104.83,111.16,24.45,0.0,0.0,0.0,0.0,0.0,Rock Springs,"Exit 104, Rock Springs and Exit 111, Airport and Baxter Roads",6.33
+Feb 2020,111.16,130.84,69.13,36.5,0.0,0.0,0.0,0.0,Rock Springs,"Exit 111, Airport and Baxter Roads and Point of Rocks",19.68
+Feb 2020,130.84,142.17,69.13,36.5,0.0,0.0,0.0,0.0,Patrick Draw,"Point of Rocks and Exit 142, Bitter Creek",11.33
+Feb 2020,142.17,158.55,69.13,36.5,0.0,0.0,0.0,0.0,Patrick Draw,"Exit 142, Bitter Creek and Exit 158, Tipton Rd",16.38
+Feb 2020,158.55,173.41,69.13,36.5,0.0,0.0,0.0,0.0,Wamsutter,"Exit 158, Tipton Rd and Wamsutter",14.86
+Feb 2020,173.41,187.2,69.13,36.5,0.0,0.0,0.0,0.0,Wamsutter,"Wamsutter and Exit 187, Creston Jct",13.79
+Feb 2020,187.2,209.5,69.23,36.48,0.0,0.0,0.0,0.0,Rawlins,"Exit 187, Creston Jct and Rawlins",22.3
+Feb 2020,221.2,235.23,24.43,32.8,0.05,0.05,0.0,0.0,Rawlins,"Rawlins and Exit 235, Walcott Jct",14.03
+Feb 2020,235.23,255.6,24.62,32.98,56.2,54.83,0.0,0.0,Elk Mountain,"Exit 235, Walcott Jct and Exit 255, WY 72",20.37
+Feb 2020,255.6,267.19,24.62,32.98,56.2,54.83,0.0,0.0,Elk Mountain,"Exit 255, WY 72 and Exit 267, Wagonhound Rd",11.59
+Feb 2020,267.19,272.06,24.62,32.98,56.2,54.83,0.0,0.0,Arlington,"Exit 267, Wagonhound Rd and Arlington",4.87
+Feb 2020,272.06,279.86,24.62,32.98,56.2,54.83,0.0,0.0,Arlington,"Arlington and Exit 279, Cooper Cove Rd",7.8
+Feb 2020,279.86,290.44,24.62,32.98,56.2,54.83,0.0,0.0,Laramie,"Exit 279, Cooper Cove Rd and Exit 290, Quealy Dome",10.58
+Feb 2020,290.44,313.19,24.62,32.98,56.2,54.83,0.0,0.0,Laramie,"Exit 290, Quealy Dome and Laramie",22.75
+Feb 2020,317.45,323.05,0.0,20.9,18.37,18.37,3.18,3.18,Laramie,"Laramie and Exit 323, Happy Jack Rd",5.6
+Feb 2020,323.05,335.11,0.0,20.9,18.37,18.37,3.18,3.18,Laramie,"Exit 323, Happy Jack Rd and Exit 335, Buford",12.06
+Feb 2020,335.11,348.36,0.0,20.9,18.37,18.37,3.0,3.0,Cheyenne,"Exit 335, Buford and Exit 348, Otto Rd",13.25
+Feb 2020,348.36,358.5,0.0,20.9,18.37,18.37,3.0,3.0,Cheyenne,"Exit 348, Otto Rd and Exit 359, Junction I-25",10.14
+Feb 2023,0.0,6.26,11.95,0.0,0.0,0.0,0.0,0.0,Evanston,the Utah State Line and Evanston,6.26
+Feb 2023,6.26,18.29,75.22,0.0,0.0,0.0,0.0,0.0,Evanston,"Evanston and Exit 18, US 189",12.03
+Feb 2023,18.29,30.4,75.22,0.0,0.0,0.0,0.0,0.0,Evanston,"Exit 18, US 189 and Exit 30, Bigelow Rd",12.11
+Feb 2023,30.4,39.9,75.23,0.0,0.0,0.0,0.0,0.0,Lyman,"Exit 30, Bigelow Rd and Exit 39, WY 412/414",9.5
+Feb 2023,39.9,57.0,75.23,0.0,0.0,0.0,0.0,0.0,Lyman,"Exit 39, WY 412/414 and MM 57, Sweetwater County Line",17.1
+Feb 2023,57.0,66.17,75.23,0.0,0.0,0.0,0.0,0.0,Granger,"MM 57, Uinta County Line and Exit 66, Granger Jct",9.17
+Feb 2023,66.17,83.01,75.23,0.0,0.0,0.0,0.0,0.0,Granger,"Exit 66, Granger Jct and Exit 83, La Barge Rd",16.84
+Feb 2023,83.01,91.0,11.98,0.0,0.0,0.0,0.0,0.0,Rock Springs,"Exit 83, La Barge Rd and Exit 91, Flaming Gorge Way",7.99
+Feb 2023,91.0,104.83,12.03,0.0,0.0,0.0,0.0,0.0,Rock Springs,"Exit 91, Flaming Gorge Way and Exit 104, Rock Springs",13.83
+Feb 2023,104.83,111.16,12.03,0.0,0.0,0.0,0.0,0.0,Rock Springs,"Exit 104, Rock Springs and Exit 111, Airport and Baxter Roads",6.33
+Feb 2023,111.16,130.84,155.3,63.75,0.0,0.0,0.0,0.0,Rock Springs,"Exit 111, Airport and Baxter Roads and Point of Rocks",19.68
+Feb 2023,130.84,142.17,155.43,63.75,0.0,0.0,0.0,0.0,Patrick Draw,"Point of Rocks and Exit 142, Bitter Creek",11.33
+Feb 2023,142.17,158.55,155.43,63.75,0.0,0.0,0.0,0.0,Patrick Draw,"Exit 142, Bitter Creek and Exit 158, Tipton Rd",16.38
+Feb 2023,158.55,173.41,155.43,63.75,0.0,0.0,0.0,0.0,Wamsutter,"Exit 158, Tipton Rd and Wamsutter",14.86
+Feb 2023,173.41,187.2,155.43,63.75,0.0,0.0,0.0,0.0,Wamsutter,"Wamsutter and Exit 187, Creston Jct",13.79
+Feb 2023,187.2,209.5,150.6,63.75,0.0,0.0,0.0,0.0,Rawlins,"Exit 187, Creston Jct and Rawlins",22.3
+Feb 2023,221.2,235.23,118.77,149.0,0.0,0.0,0.0,0.0,Rawlins,"Rawlins and Exit 235, Walcott Jct",14.03
+Feb 2023,235.23,255.6,118.77,149.0,50.78,50.4,0.0,0.0,Elk Mountain,"Exit 235, Walcott Jct and Exit 255, WY 72",20.37
+Feb 2023,255.6,267.19,118.77,149.0,50.78,50.4,0.0,0.0,Elk Mountain,"Exit 255, WY 72 and Exit 267, Wagonhound Rd",11.59
+Feb 2023,267.19,272.06,118.77,149.0,50.78,50.4,0.0,0.0,Arlington,"Exit 267, Wagonhound Rd and Arlington",4.87
+Feb 2023,272.06,279.86,118.77,149.0,50.78,50.4,0.0,0.0,Arlington,"Arlington and Exit 279, Cooper Cove Rd",7.8
+Feb 2023,279.86,290.44,118.77,149.0,50.78,50.4,0.0,0.0,Laramie,"Exit 279, Cooper Cove Rd and Exit 290, Quealy Dome",10.58
+Feb 2023,290.44,313.19,118.77,149.0,50.78,50.4,0.0,0.0,Laramie,"Exit 290, Quealy Dome and Laramie",22.75
+Feb 2023,317.45,323.05,2.32,133.9,15.08,6.48,0.0,0.0,Laramie,"Laramie and Exit 323, Happy Jack Rd",5.6
+Feb 2023,323.05,335.11,2.32,133.9,15.08,6.48,0.0,0.0,Laramie,"Exit 323, Happy Jack Rd and Exit 335, Buford",12.06
+Feb 2023,335.11,348.36,2.32,133.9,15.08,6.48,0.0,0.0,Cheyenne,"Exit 335, Buford and Exit 348, Otto Rd",13.25
+Feb 2023,348.36,358.5,2.32,133.9,15.08,6.48,0.0,0.0,Cheyenne,"Exit 348, Otto Rd and Exit 359, Junction I-25",10.14
