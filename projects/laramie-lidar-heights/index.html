@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building heights and tree canopy in Laramie from lidar | Sandip Pantha</title>
+<meta name="description" content="Public USGS lidar measures the height of every building in Laramie, Wyoming, and maps its tree canopy at 1 m, checked against Microsoft building heights and NLCD tree canopy.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Building heights and tree canopy in Laramie from public lidar">
+<meta property="og:description" content="428 million USGS lidar points give the height of 9,921 buildings and a 1 m tree canopy map for Laramie, checked against Microsoft and NLCD.">
+<meta property="og:image" content="https://sandy9687.github.io/projects/laramie-lidar-heights/share.jpg">
+<meta property="og:url" content="https://sandy9687.github.io/projects/laramie-lidar-heights/index.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Building heights and tree canopy in Laramie from public lidar</h1>
+    <div class="subhero-meta"><span>Interactive map and charts</span><span>Python · laspy · rasterio · GeoPandas · Leaflet</span><span>USGS 3DEP lidar · Microsoft building footprints · NLCD</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">Cities use lidar for two things all the time: how tall each building is, and where the trees are. This page makes both for the City of Laramie, Wyoming, from the public USGS lidar flown in the summer of 2020: 428 million laser points, about 5.5 for every square metre of the city. Each result is checked against an independent public dataset.</p>
+
+    <div class="stat-row" style="margin-top:6px;">
+      <div class="stat"><b>9,921</b><span>buildings measured; median roof height 4.1 m</span></div>
+      <div class="stat"><b>4.6%</b><span>of the city under tree canopy at least 3 m tall</span></div>
+      <div class="stat"><b>0.3 to 27.5%</b><span>canopy range across block groups</span></div>
+      <div class="stat"><b>1.8%</b><span>canopy in the national 30 m NLCD map for the same year</span></div>
+    </div>
+
+    <div class="dash-controls no-print">
+      <label for="view">Show</label><select id="view"><option value="bld">Building heights</option><option value="canopy">Tree canopy</option><option value="both">Buildings and canopy</option><option value="bg">Canopy by block group</option></select>
+      <label for="base">Base map</label><select id="base"><option value="topo">USGS topographic</option><option value="imagery">USGS aerial imagery</option></select>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label">Laramie from the 2020 lidar (zoom in and point at a building or block group)</p><div id="map"></div>
+      <div class="legend" id="legend"></div>
+      <p class="note">Building outlines are Microsoft's; heights are from the lidar. The canopy layer is drawn at 4 m, from a 1 m map. Aerial imagery is newer than the lidar, so some trees and buildings will not match.</p>
+    </div>
+
+    <div class="pair">
+      <div class="dash-card"><p class="panel-label">Buildings by median roof height</p><div id="c-hist" class="chart"></div><div class="chart"><div class="readout" id="hist-read">Point at a bar for its count.</div></div></div>
+      <div class="dash-card"><p class="panel-label">Telling trees from roofs</p><img class="fig" src="figures/fig_see_through.webp" alt="Histogram of the share of high lidar points that were not the last return of their pulse. Roof cells pile up near zero; tall cells outside building outlines mostly sit between 0.6 and 1. The threshold of 0.44 separates them.">
+        <p class="note">Roofs stop the laser, so most of their points are a pulse's only return. Crowns let part of each pulse through to the ground. The cutoff, 0.44, is set so that only 5% of roof cells would pass it.</p></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:20px;"><p class="panel-label">Lidar heights compared with Microsoft's modeled heights</p><img class="fig" src="figures/fig_building_heights.webp" alt="Left: histogram of building median roof heights, peaking at 3 to 5 metres. Right: hexbin of lidar height against Microsoft modeled height for 7,021 buildings; most fall near the 1 to 1 line below 6 metres, while taller buildings fall below it."></div>
+
+    <div class="dash-card" style="margin-top:20px;"><p class="panel-label">Tree canopy and buildings</p><img class="fig" src="figures/map_canopy.webp" alt="Map of the City of Laramie with tree canopy in four shades of green by height and buildings in gray. Canopy is densest east and southeast of downtown; the large western part of the city has almost none."></div>
+
+    <div class="pair">
+      <div class="dash-card"><p class="panel-label">Lidar canopy against NLCD, per 30 m pixel</p><img class="fig" src="figures/fig_nlcd_compare.webp" alt="Hexbin of lidar canopy share against NLCD tree canopy cover for 52,125 pixels inside Laramie. Many pixels with lidar canopy of 10 to 90% have NLCD values of 0 or about 10 to 20%."></div>
+      <div class="dash-card"><p class="panel-label">Tree canopy by census block group (part inside city limits)</p>
+        <div class="table-scroll" style="max-height:420px;"><table id="tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">24 block groups with at least 0.25 km² inside the city. Canopy is the share of the block group's city area, roofs and streets included.</p></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>A low city.</b> Of 10,156 building outlines inside city limits, 9,921 (98%) show a raised structure in the lidar. Their median roof sits 4.1 m above the ground, and 90% are under 6.4 m. 498 buildings reach 15 m or more at their highest part; the tallest reaches about 34 m.</p>
+      <p style="margin:0 0 10px;"><b>Microsoft's heights hold up for houses, not for tall buildings.</b> For the 7,021 buildings with both heights, Microsoft's estimate is a median 0.45 m below the lidar, within 1 m for 65% and within 3 m for 96%. But its estimates never go below 3 m, and they fall further behind as buildings get taller: 0.3 m low under 6 m, 2 m low at 6 to 10 m, 6 m low at 10 to 15 m and 9 m low above 15 m.</p>
+      <p style="margin:0 0 10px;"><b>Trees cover 4.6% of Laramie,</b> counting canopy at least 3 m tall, and the canopy surface has a median height of 8.9 m. It is concentrated east and southeast of downtown, just south of the university, where four block groups have 17 to 28% canopy. The western part of the city, mostly open land, has 0.3%. The 235 outlines with no raised structure were probably built after the 2020 flight, or are not buildings.</p>
+      <p style="margin:0;"><b>The national map sees less than half as much canopy.</b> NLCD Tree Canopy Cover for 2020 gives 1.8% for the city, against 4.6% from the lidar. The two agree on where the trees are only loosely (correlation 0.44 across 52,125 pixels of 30 m). Pixels where the lidar finds 30% or more canopy average 7.9% in NLCD, likely because scattered street and yard trees are hard to see in a 30 m satellite pixel.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0 0 10px;">A Jupyter notebook (<a href="https://github.com/Sandy9687/laramie-lidar-heights/blob/main/laramie_lidar_heights.ipynb" style="color:var(--teal);">laramie_lidar_heights.ipynb</a>), split into explained sections, reads the USGS point cloud for work unit WY_SouthCentral_3_2020 straight from the USGS public lidar bucket, node by node. The same data is offered by the WyGISC Wyoming lidar portal. The city is processed one square kilometre at a time, so the whole run needs only a few hundred megabytes of memory. Each point's height is its elevation minus the USGS 1 m ground model from the same survey. Points USGS classified as ground sit 0.002 m from that model on average, which confirms the two share a vertical datum.</p>
+      <p style="margin:0;">USGS classified this survey only into ground, noise and unclassified, so buildings and trees had to be separated here. Building outlines come from Microsoft; each building's height is the median of its 1 m surface heights, after shrinking the outline by 1 m to keep wall edges out. Trees are cells at least 3 m tall, outside every building outline, where at least 44% of the high points were not the last return of their laser pulse. Changing the choices moves the city's canopy figure between 4.0% and 5.4%. The lidar is from 2020, so newer buildings and trees are not measured.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/laramie-lidar-heights/blob/main/laramie_lidar_heights.ipynb">laramie_lidar_heights.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/building_heights.csv">Building heights (CSV)</a>
+      <a href="outputs/blockgroup_canopy.csv">Block group canopy (CSV)</a>
+      <a href="https://github.com/Sandy9687/laramie-lidar-heights">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
