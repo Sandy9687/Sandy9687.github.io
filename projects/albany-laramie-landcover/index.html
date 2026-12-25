@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Land cover of Albany and Laramie counties: machine learning and clustering compared | Sandip Pantha</title>
+<meta name="description" content="A 10 m land cover map of Albany and Laramie counties, Wyoming, from 2024 Sentinel-2 imagery, made with five machine learning algorithms and four clustering methods, and checked against NLCD and ESA WorldCover.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Land cover of Albany and Laramie counties at 10 m: machine learning and clustering compared">
+<meta property="og:description" content="181 million Sentinel-2 pixels, five machine learning algorithms, four clustering methods, and an honest comparison with NLCD 2021 and ESA WorldCover 2021.">
+<meta property="og:image" content="https://sandy9687.github.io/projects/albany-laramie-landcover/share.jpg">
+<meta property="og:url" content="https://sandy9687.github.io/projects/albany-laramie-landcover/index.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Land cover of Albany and Laramie counties: machine learning and clustering compared</h1>
+    <div class="subhero-meta"><span>Interactive map and charts</span><span>Python · scikit-learn · odc-stac · rasterio · Leaflet</span><span>Sentinel-2 · NLCD 2021 · ESA WorldCover 2021 · Census TIGERweb</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">This project maps land cover across Albany and Laramie counties in southeastern Wyoming, about 18,100 km², at 10 m from Sentinel-2 imagery taken in the summer of 2024. It does it two ways. Five machine learning algorithms learn from training pixels taken from the national NLCD map. Four clustering methods group pixels with no labels at all. Every map is then checked against two national products, NLCD 2021 and ESA WorldCover 2021, on the same 19,829 random points.</p>
+
+    <div class="stat-row" style="margin-top:6px;">
+      <div class="stat"><b>181 million</b><span>10 m pixels classified, from 55 clear summer dates</span></div>
+      <div class="stat"><b>76.1%</b><span>neural network agreement with held-out NLCD labels, in places it never saw</span></div>
+      <div class="stat"><b>63.2%</b><span>agreement between NLCD and WorldCover themselves</span></div>
+      <div class="stat"><b>5,555 vs 23</b><span>km² of shrubland in NLCD and in WorldCover</span></div>
+    </div>
+
+    <div class="dash-controls no-print">
+      <label for="layer">Map</label><select id="layer"></select>
+      <label for="opacity">Opacity</label><input type="range" id="opacity" min="20" max="100" value="85">
+      <label for="base">Base map</label><select id="base"><option value="topo">USGS topographic</option><option value="imagery">USGS aerial imagery</option></select>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label">Albany and Laramie counties, Wyoming (switch maps to compare)</p><div id="map"></div>
+      <div class="legend" id="legend"></div>
+      <p class="note">The web map is drawn at 50 m, each pixel showing the most common class of its 25 pixels at 10 m. The close-ups further down show full 10 m detail.</p>
+    </div>
+
+    <div class="dash-card" style="margin-top:20px;"><p class="panel-label">The four maps side by side</p><img class="fig" src="figures/fig_maps.webp" alt="Four maps of Albany and Laramie counties. The neural network, Gaussian mixture and NLCD maps show a mix of shrubland and grassland across Albany County, forest in the mountains, and cropland in eastern Laramie County. WorldCover shows almost the whole area as grassland, with forest in the mountains and cropland in the east."></div>
+
+    <div class="pair">
+      <div class="dash-card"><p class="panel-label">Five algorithms, two 70/30 splits</p><img class="fig" src="figures/fig_split.webp" alt="Bar chart of agreement with held-out NLCD labels. With a random split, gradient boosting scores 79.2% and random forest 78.6%. With a split by 10 km tiles every algorithm drops, to between 71.4% for k-nearest neighbors and 76.1% for the neural network.">
+        <p class="note">24,000 training pixels, 3,000 per class. The random split tests on pixels next to training pixels. The blocked split holds out whole 10 km tiles, so every test pixel is in a place the model never saw.</p></div>
+      <div class="dash-card"><p class="panel-label">Class areas by county (km²)</p>
+        <div class="seg no-print" id="area-seg"></div>
+        <div class="table-scroll"><table id="area-tbl" class="data-table" style="width:100%"></table></div>
+        <p class="note">Machine learning and clustering areas count every 10 m pixel. WorldCover has no hay or pasture class and almost no shrubland in this area.</p></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:20px;"><p class="panel-label">Agreement with the two national maps, on 19,829 random points</p><img class="fig" src="figures/fig_agreement.webp" alt="Four bar charts. Overall agreement with NLCD is 59 to 65% for every map. Overall agreement with WorldCover is 55 to 65% for the machine learning maps, but 74 to 80% for k-means, bisecting k-means and BIRCH, which call most land grassland. Macro F1, which counts every class equally, reverses that: the three clustering methods score lowest, 0.36 to 0.43."></div>
+
+    <div class="dash-card" style="margin-top:20px;"><p class="panel-label">All scores</p>
+      <div class="table-scroll"><table id="agree-tbl" class="data-table" style="width:100%"></table></div>
+      <p class="note">These are agreement scores, not accuracy: NLCD and WorldCover have errors of their own. In every comparison with WorldCover, grassland and hay/pasture/wetland are merged, because WorldCover has no pasture class. Bold rows are the two maps drawn in full. Macro F1 averages the F1 score of every class, so small classes count as much as grassland.</p>
+    </div>
+
+    <div class="dash-card" style="margin-top:20px;"><p class="panel-label">Three close-ups at 10 m (each 6 × 6 km)</p><img class="fig" src="figures/fig_closeups.webp" alt="Three rows of close-ups: the City of Laramie, foothills in southwestern Albany County, and farmland near Pine Bluffs. In town the neural network and WorldCover separate streets, parks and buildings more finely than NLCD. In the foothills WorldCover shows nearly solid tree cover where the image and the other maps show open slopes with trees in patches. Near Pine Bluffs all three maps find the center-pivot fields, and the neural network follows field edges most closely."></div>
+
+    <div class="pair">
+      <div class="dash-card"><p class="panel-label">Class areas, all four maps</p><img class="fig" src="figures/fig_areas.webp" alt="Bar charts of class area for each county. In Albany County WorldCover has about 9,400 km² of grassland and almost no shrubland, while NLCD and the neural network split that land between shrubland and grassland. In Laramie County grassland dominates in every map, and cropland is 770 to 1,120 km²."></div>
+      <div class="dash-card"><p class="panel-label">Where the neural network and the national maps differ</p><img class="fig" src="figures/fig_confusion.webp" alt="Two confusion matrices for the neural network. Against NLCD, cropland, barren, forest, water and hay/pasture agree 79 to 93% of the time, while 27% of NLCD shrubland is called grassland and 21% of NLCD grassland is called shrubland. Against WorldCover, cropland agrees 87% and developed 84%."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>The two national maps disagree with each other about as much as either disagrees with this project.</b> NLCD and WorldCover agree on 63.2% of the evaluation points, even with grassland and pasture merged. The biggest single difference is shrubland. NLCD puts 5,555 km² of the two counties in shrubland, mostly sagebrush in Albany County; WorldCover puts 23 km² there and calls the rest grassland. Sagebrush and grass mix at scales finer than a 10 m pixel here, and the two products drew the line in very different places.</p>
+      <p style="margin:0 0 10px;"><b>A spatially blocked test costs 1 to 4 points.</b> On a random 70/30 split of the NLCD training pixels, gradient boosting scores best at 79.2%. When whole 10 km tiles are held out, every algorithm drops, and the neural network comes out on top at 76.1% (macro F1 0.75). k-nearest neighbors drops the most, from 75.8% to 71.4%, as expected for a method that copies its nearest training pixels. The neural network was used for the full map.</p>
+      <p style="margin:0 0 10px;"><b>Clustering with no labels comes close, but only one method.</b> The Gaussian mixture, with its 40 clusters named afterwards by their most common NLCD class, agrees with NLCD on 63.7% of points (macro F1 0.52), against 65.3% (0.55) for the neural network. k-means, bisecting k-means and BIRCH reach macro F1 of only 0.41 to 0.43: they fold most towns, crops and shrubland into grassland.</p>
+      <p style="margin:0 0 10px;"><b>Overall agreement can reward a bad map.</b> BIRCH has the highest overall agreement with WorldCover of any map, 80.3%, because it calls 79% of the land grassland and WorldCover calls 84% grassland. It also maps 4 km² of developed land in two counties that include Laramie and Cheyenne. Macro F1, which gives each class equal weight, ranks it near the bottom. The best clustering method was therefore picked by macro F1, not overall agreement.</p>
+      <p style="margin:0;"><b>Where the neural network map is weaker.</b> It maps more water (142 km²) and developed land (366 km²) than either national map (77 to 82 km² and 117 to 298 km²), and twice NLCD's hay, pasture and wetland (1,471 against 744 km²). Some of that water falls in town, which suggests dark surfaces mistaken for water. In the farmland close-up it also calls some grass strips hay. Its clearest gains are crop field edges and the mix of trees, lawns and buildings in town, which a 10 m map shows and a 30 m map cannot.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0 0 10px;">A Jupyter notebook (<a href="https://github.com/Sandy9687/albany-laramie-landcover/blob/main/albany_laramie_landcover.ipynb" style="color:var(--teal);">albany_laramie_landcover.ipynb</a>), split into explained sections, does everything. County boundaries come from the Census Bureau's TIGERweb service. The two counties are split into 221 tiles of 10 × 10 km, processed two at a time and saved as each finishes, so the whole job runs on a laptop and can resume after an interruption. For each tile, the ten clearest Sentinel-2 dates of early summer (June and July 2024) and of late summer (August and September) are masked for cloud, shadow and snow and reduced to a median. Two seasons let the models see haying, crop harvest and the summer drying of rangeland.</p>
+      <p style="margin:0;">Each pixel gets 29 features: 20 band values plus vegetation, water, built-up and moisture indices for each season and the change in greenness between them. Training labels come only from the middle of uniform NLCD patches, where a 2021 30 m label is most likely to still fit a 2024 10 m pixel; developed open space is never used for training. The 19,829 evaluation points are a simple random sample of the two counties, kept apart from the training pixels. Because neither national map is ground truth, every number here is agreement, and the NLCD-to-WorldCover agreement is given as a yardstick.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/albany-laramie-landcover/blob/main/albany_laramie_landcover.ipynb">albany_laramie_landcover.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/agreement.csv">Agreement scores (CSV)</a>
+      <a href="outputs/class_area_km2.csv">Class areas (CSV)</a>
+      <a href="outputs/split_agreement.csv">70/30 split results (CSV)</a>
+      <a href="https://github.com/Sandy9687/albany-laramie-landcover">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

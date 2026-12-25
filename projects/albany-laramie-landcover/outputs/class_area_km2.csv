@@ -1,0 +1,65 @@
+county,map,class,km2
+Albany County,Neural network,Water,120.32270000000001
+Albany County,Neural network,Developed,186.26760000000002
+Albany County,Neural network,Forest,1363.6923000000002
+Albany County,Neural network,Shrubland,4515.1625
+Albany County,Neural network,Grassland,3684.8793
+Albany County,Neural network,"Hay, pasture and wetland",967.7437
+Albany County,Neural network,Cropland,177.9651
+Albany County,Neural network,Barren,135.7757
+Albany County,Gaussian mixture,Water,84.8391
+Albany County,Gaussian mixture,Developed,97.581
+Albany County,Gaussian mixture,Forest,917.9178
+Albany County,Gaussian mixture,Shrubland,3992.6947
+Albany County,Gaussian mixture,Grassland,5072.939
+Albany County,Gaussian mixture,"Hay, pasture and wetland",662.5035
+Albany County,Gaussian mixture,Cropland,323.3338
+Albany County,Gaussian mixture,Barren,0.0
+Albany County,NLCD 2021,Water,77.5313
+Albany County,NLCD 2021,Developed,85.48
+Albany County,NLCD 2021,Forest,1058.9616
+Albany County,NLCD 2021,Shrubland,5190.8702
+Albany County,NLCD 2021,Grassland,4130.6767
+Albany County,NLCD 2021,"Hay, pasture and wetland",596.7656000000001
+Albany County,NLCD 2021,Cropland,0.0
+Albany County,NLCD 2021,Barren,11.5235
+Albany County,ESA WorldCover 2021,Water,72.3142
+Albany County,ESA WorldCover 2021,Developed,30.256600000000002
+Albany County,ESA WorldCover 2021,Forest,1420.0886
+Albany County,ESA WorldCover 2021,Shrubland,22.7159
+Albany County,ESA WorldCover 2021,Grassland,9404.969000000001
+Albany County,ESA WorldCover 2021,"Hay, pasture and wetland",1.0757
+Albany County,ESA WorldCover 2021,Cropland,41.4517
+Albany County,ESA WorldCover 2021,Barren,158.93720000000002
+Laramie County,Neural network,Water,21.5001
+Laramie County,Neural network,Developed,179.9787
+Laramie County,Neural network,Forest,150.40900000000002
+Laramie County,Neural network,Shrubland,829.9532
+Laramie County,Neural network,Grassland,4037.9175
+Laramie County,Neural network,"Hay, pasture and wetland",502.8106
+Laramie County,Neural network,Cropland,1122.9712
+Laramie County,Neural network,Barren,109.88260000000001
+Laramie County,Gaussian mixture,Water,5.4891000000000005
+Laramie County,Gaussian mixture,Developed,66.8424
+Laramie County,Gaussian mixture,Forest,52.8718
+Laramie County,Gaussian mixture,Shrubland,796.6998
+Laramie County,Gaussian mixture,Grassland,5118.7607
+Laramie County,Gaussian mixture,"Hay, pasture and wetland",145.3374
+Laramie County,Gaussian mixture,Cropland,769.4217
+Laramie County,Gaussian mixture,Barren,0.0
+Laramie County,NLCD 2021,Water,4.0062
+Laramie County,NLCD 2021,Developed,212.4948
+Laramie County,NLCD 2021,Forest,59.7712
+Laramie County,NLCD 2021,Shrubland,363.6474
+Laramie County,NLCD 2021,Grassland,5201.1661
+Laramie County,NLCD 2021,"Hay, pasture and wetland",146.7289
+Laramie County,NLCD 2021,Cropland,963.1976000000001
+Laramie County,NLCD 2021,Barren,4.4107
+Laramie County,ESA WorldCover 2021,Water,4.5411
+Laramie County,ESA WorldCover 2021,Developed,86.4795
+Laramie County,ESA WorldCover 2021,Forest,66.6345
+Laramie County,ESA WorldCover 2021,Shrubland,0.08420000000000001
+Laramie County,ESA WorldCover 2021,Grassland,5894.2999
+Laramie County,ESA WorldCover 2021,"Hay, pasture and wetland",0.0
+Laramie County,ESA WorldCover 2021,Cropland,841.4068000000001
+Laramie County,ESA WorldCover 2021,Barren,61.9769
