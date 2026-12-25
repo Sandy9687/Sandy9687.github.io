@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rangeland greenness and drought in Wyoming, 2001 to 2024 | Sandip Pantha</title>
+<meta name="description" content="24 summers of MODIS greenness on 168,000 km² of Wyoming rangeland, tested against the U.S. Drought Monitor county by county: how much the range browns in drought, whether it carries over, and whether it is greening.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rangeland greenness and drought in Wyoming, 2001 to 2024">
+<meta property="og:description" content="Drought years leave Wyoming rangeland about 10% browner than normal. The apparent greening since 2001 is mostly the end of the 2000s drought run.">
+<meta property="og:image" content="https://sandy9687.github.io/projects/wyoming-rangeland-drought/share.jpg">
+<meta property="og:url" content="https://sandy9687.github.io/projects/wyoming-rangeland-drought/index.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Rangeland greenness and drought in Wyoming, 2001 to 2024</h1>
+    <div class="subhero-meta"><span>Interactive map and charts</span><span>Python · odc-stac · statsmodels · Leaflet</span><span>MODIS NDVI · U.S. Drought Monitor · NLCD · Census TIGERweb</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">Two-thirds of Wyoming is rangeland, and how green it gets each summer sets the forage for cattle, sheep and wildlife. This page measures summer greenness on every 500 m patch of Wyoming rangeland for 24 years from MODIS satellite imagery and tests it against the U.S. Drought Monitor, county by county. It asks three things: how much the range browns in a drought, whether the damage carries into the next year, and whether the range is greening over time.</p>
+
+    <div class="stat-row" style="margin-top:6px;">
+      <div class="stat"><b>168,200 km²</b><span>of rangeland cells tracked, 66% of the state</span></div>
+      <div class="stat"><b>−9.8%</b><span>average greenness in drought years (index 300 or more); +8.8% in years with almost no drought</span></div>
+      <div class="stat"><b>r = −0.65</b><span>greenness against drought across 552 county-years</span></div>
+      <div class="stat"><b>p = 0.33</b><span>for the greening trend once drought is accounted for</span></div>
+    </div>
+
+    <div class="dash-controls no-print">
+      <label for="mode">Map</label><select id="mode"><option value="year">One summer's greenness</option><option value="sens">Drought sensitivity</option><option value="trend">Trend, 2001 to 2024</option></select>
+      <span id="year-ctl"><label for="year">Year</label> <input type="range" id="year" step="1"> <span id="year-label"></span></span>
+      <label for="base">Base map</label><select id="base"><option value="topo">USGS topographic</option><option value="imagery">USGS aerial imagery</option></select>
+    </div>
+
+    <div class="dash-card" style="margin-top:16px;">
+      <p class="panel-label">Wyoming rangeland (click a county for its history)</p><div id="map"></div>
+      <div class="legend" id="legend"></div>
+      <p class="note">Only cells that are at least 90% shrubland or grassland in NLCD 2021 are shown. Each summer is compared with the same cell's 2001 to 2024 average.</p>
+    </div>
+
+    <div class="dash-card" style="margin-top:20px;">
+      <p class="panel-label">Greenness and drought by year</p>
+      <span id="c-name"></span><button class="btn-plain no-print" id="c-reset">Show all of Wyoming</button>
+      <p class="chart-title">Growing-season greenness compared with the average (%)</p><div id="c-anom" class="chart"></div>
+      <p class="chart-title">Drought Monitor severity and coverage index, April to August (0 = none, 500 = all in exceptional drought)</p><div id="c-dsci" class="chart"></div>
+      <p class="note">Point at a bar for its value. The two measures are on separate charts because they use different scales.</p>
+    </div>
+
+    <div class="pair">
+      <div class="dash-card"><p class="panel-label">Every county and year</p><img class="fig" src="figures/fig_scatter.webp" alt="Scatter of 552 county-years: greenness anomaly falls as the drought index rises, from about +8% with no drought to about -15% at an index of 400. Correlation -0.65."></div>
+      <div class="dash-card"><p class="panel-label">How strongly each county responds</p><img class="fig" src="figures/fig_county_slopes.webp" alt="Dot plot of 23 counties. Crook, Laramie and Weston lose 8 to 9% greenness per 100 points of drought index; Sublette and Teton lose under 3%."></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:20px;"><p class="panel-label">The three brownest and three greenest summers</p><img class="fig" src="figures/map_years.webp" alt="Six maps of Wyoming rangeland. In 2012, 2002 and 2006 most of the state is 10 to 20% or more below normal, worst in the east and north. In 2023, 2019 and 2015 most of the state is 10 to 20% or more above normal."></div>
+
+    <div class="dash-card" style="margin-top:20px;"><p class="panel-label">Drought sensitivity and trend, cell by cell</p><img class="fig" src="figures/map_sensitivity_trend.webp" alt="Left: map of the correlation between greenness and drought; most rangeland has correlations of -0.5 to -0.8, weaker in the western mountain basins. Right: trend map; most cells show no significant trend, while large areas of the Bighorn Basin in north-central Wyoming show significant greening."></div>
+
+    <div class="dash-card" style="margin-top:20px;"><p class="panel-label">Counties (click a row for its history)</p>
+      <div class="table-scroll"><table id="cty-tbl" class="data-table" style="width:100%"></table></div>
+      <p class="note">Change in greenness for every 100 points of April to August drought index, from each county's own 24 years. Cells greening: share of rangeland cells with a significant 2001 to 2024 trend (5% false discovery rate).</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>Drought browns the range, and the Drought Monitor tracks it well.</b> Across 552 county-years, summer greenness falls 5.8% for every 100 points of drought index (95% interval 4.3 to 7.3%), and drought alone explains 42% of the year-to-year swings. In drought years (index 300 or more) rangeland averages 9.8% below its normal greenness; in years with almost no drought it averages 8.8% above.</p>
+      <p style="margin:0 0 10px;"><b>The east and northeast respond most.</b> Crook, Laramie and Weston counties lose 8 to 9% of their greenness per 100 points of drought index, and Laramie County's 2002 summer was 32% below normal. Teton, Sublette and Park counties respond least, under 3.5% per 100 points. Their rangeland lies in high mountain valleys, where snowmelt may carry plants through a dry summer; this project does not test that.</p>
+      <p style="margin:0 0 10px;"><b>The worst summer was not the year with the highest drought index.</b> 2012 was the brownest summer of the 24, 19% below normal, with a statewide drought index of 171. 2002 had more than twice that index (372) but was 16% below. 2012 was a fast-developing "flash drought" that struck during the growing season, so an April to August average of the index understates how hard that summer was.</p>
+      <p style="margin:0 0 10px;"><b>No sign of carry-over.</b> Adding the previous year's drought does not show a lingering penalty. With this year's drought held fixed, a dry previous year comes with slightly greener range (+2.7% per 100 points, interval 0.4 to 5.0%). One possible reason is that Drought Monitor ratings often stay in place for months after rain returns, so a county can still be rated in drought while its range is recovering.</p>
+      <p style="margin:0;"><b>The greening is mostly the end of a drought run.</b> Statewide rangeland greenness rose 0.018 NDVI per decade from 2001 to 2024 (p = 0.02), and 11.4% of rangeland cells show significant greening against 0.5% browning. But droughts were common from 2002 to 2007 and rarer afterwards. With the drought index in the model, the trend falls to 0.006 per decade and is no longer significant (p = 0.33). The exception is the Bighorn Basin, where 47 to 73% of rangeland cells in Washakie, Hot Springs, Big Horn and Park counties are greening; this project does not test why.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0 0 10px;">A Jupyter notebook (<a href="https://github.com/Sandy9687/wyoming-rangeland-drought/blob/main/wyoming_rangeland_drought.ipynb" style="color:var(--teal);">wyoming_rangeland_drought.ipynb</a>), split into explained sections, does everything. Rangeland is found from NLCD 2021: a 500 m cell counts only when at least 90% of its 30 m pixels are shrubland or grassland, which leaves out hay meadows, crops, forest and towns. For each year, the nine MODIS Terra 16-day NDVI composites from early May to late September are read from the Planetary Computer, values the MODIS reliability layer does not rate good or marginal are dropped, short gaps are filled from neighboring dates, and the nine are averaged into one growing-season greenness value.</p>
+      <p style="margin:0;">Drought comes from the Drought Monitor's weekly county statistics, turned into its severity and coverage index (0 to 500) and averaged over April to August. Each county is compared with its own 24-year average, so naturally greener and browner counties are treated alike. Pooled regressions use standard errors clustered by year, because counties in the same summer share weather. Cell trends use the Theil-Sen slope and Mann-Kendall test, with a 5% false discovery rate across the 660,640 cells tested.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/wyoming-rangeland-drought/blob/main/wyoming_rangeland_drought.ipynb">wyoming_rangeland_drought.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/county_year_panel.csv">County-year table (CSV)</a>
+      <a href="outputs/county_sensitivity.csv">County drought response (CSV)</a>
+      <a href="https://github.com/Sandy9687/wyoming-rangeland-drought">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
