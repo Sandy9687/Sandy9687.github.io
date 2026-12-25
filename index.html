@@ -523,10 +523,39 @@
         <span class="section-num">07</span>
         <h2 class="section-title">Get in touch</h2>
       </div>
-      <h2 class="reveal">Working on vulnerability, water, or wildfire risk, or just want to talk GIS? I'd like to hear from you.</h2>
-      <div class="contact-links reveal">
-        <a href="mailto:spantha@uwyo.edu">spantha@uwyo.edu</a>
-        <a href="https://www.linkedin.com/in/sandip-pantha-67a148295/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <div class="contact-grid">
+        <div class="contact-intro reveal">
+          <h2>Working on vulnerability, water, or wildfire risk, or just want to talk GIS? I'd like to hear from you.</h2>
+          <p class="contact-lede">I welcome messages about research collaboration, GIS and remote sensing roles, graduate study, and project work. Use the form, or reach me directly.</p>
+          <div class="contact-links">
+            <a href="mailto:spantha@uwyo.edu">spantha@uwyo.edu</a>
+            <a href="https://www.linkedin.com/in/sandip-pantha-67a148295/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm" data-key="955be810-affe-47a5-8ba3-6620f9c9ec07" novalidate>
+          <div class="cf-row">
+            <label>Name<input type="text" name="name" autocomplete="name" required maxlength="120"></label>
+            <label>Email<input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+          </div>
+          <div class="cf-row">
+            <label><span>Organization <span class="cf-opt">(optional)</span></span><input type="text" name="organization" autocomplete="organization" maxlength="160"></label>
+            <label>Topic<select name="topic" required>
+              <option value="">Choose a topic</option>
+              <option>Research collaboration</option>
+              <option>GIS or remote sensing position</option>
+              <option>Graduate study</option>
+              <option>Project or consulting work</option>
+              <option>Other</option>
+            </select></label>
+          </div>
+          <label>Message<textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+          <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="cf-actions">
+            <button type="submit" class="cf-send">Send message</button>
+            <p class="cf-status" id="cfStatus" role="status" aria-live="polite"></p>
+          </div>
+          <p class="cf-note">Messages are delivered to my inbox through Web3Forms. Your details are used only to reply to you.</p>
+        </form>
       </div>
       <div class="footer-bottom">
         <span>© 2026 Sandip Pantha</span>
@@ -548,6 +577,34 @@ const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
 }, {threshold:0.12});
 revealEls.forEach(el => io.observe(el));
+</script>
+<script>
+(function () {
+  var f = document.getElementById('contactForm'); if (!f) return;
+  var st = document.getElementById('cfStatus'), btn = f.querySelector('.cf-send');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    st.className = 'cf-status';
+    if (!f.checkValidity()) { st.textContent = 'Please fill in your name, a valid email, a topic and a message.'; st.classList.add('err'); f.reportValidity(); return; }
+    if (f.botcheck.checked) return;
+    var d = new FormData(f), body = {
+      access_key: f.dataset.key,
+      subject: 'Website message: ' + d.get('topic') + ' from ' + d.get('name'),
+      from_name: 'sandy9687.github.io contact form',
+      name: d.get('name'), email: d.get('email'), organization: d.get('organization') || '-',
+      topic: d.get('topic'), message: d.get('message'), botcheck: false
+    };
+    btn.disabled = true; btn.textContent = 'Sending...'; st.textContent = '';
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j.success) { f.reset(); st.textContent = 'Thank you. Your message has been sent, and I will get back to you soon.'; st.classList.add('ok'); }
+        else { throw new Error(j.message || 'failed'); }
+      })
+      .catch(function () { st.innerHTML = 'Sorry, the message could not be sent. Please email me at <a href="mailto:spantha@uwyo.edu">spantha@uwyo.edu</a>.'; st.classList.add('err'); })
+      .then(function () { btn.disabled = false; btn.textContent = 'Send message'; });
+  });
+})();
 </script>
 </body>
 </html>
