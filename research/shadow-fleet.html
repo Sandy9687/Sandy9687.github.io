@@ -3,8 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sanctioned tankers in the Danish straits: shadow fleet indicators from AIS | Sandip Pantha</title>
-<meta name="description" content="A year of sampled Danish AIS data joined to public sanctions lists and Global Fishing Watch port visits: how many tankers under Russia-related sanctions leave the Baltic, whether they go dark, and where they call next.">
+<title>Sanctioned tankers in the Danish straits and the Black Sea | Sandip Pantha</title>
+<meta name="description" content="Every day of Danish AIS since February 2022 joined to public sanctions lists, and every merchant ship leaving Russia's five seas followed to its next foreign port with Global Fishing Watch.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sanctioned tankers in the Danish straits and the Black Sea">
+<meta property="og:description" content="In 2026, 22% of loaded tankers leaving the Baltic were already under Russia-related sanctions. Across Russia's seas, the listed share of departures rose every year, and Russian Black Sea port calls fell to 13% of their 2025 level in late 2026.">
+<meta property="og:image" content="https://sandy9687.github.io/research/images/shadow-fleet/share.jpg">
+<meta property="og:url" content="https://sandy9687.github.io/research/shadow-fleet.html">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -19,23 +25,23 @@
   <div class="hero-scrim"></div>
   <div class="wrap" style="position:relative;">
     <a class="back-link" href="../projects.html">← Back to projects</a>
-    <h1>Sanctioned tankers in the Danish straits: shadow fleet indicators from AIS</h1>
-    <div class="subhero-meta"><span>Independent project · 2026</span><span>Danish straits and worldwide</span><span>Python · AIS · Global Fishing Watch API</span></div>
+    <h1>Sanctioned tankers in the Danish straits and the Black Sea</h1>
+    <div class="subhero-meta"><span>Independent project · 2026</span><span>Danish straits, Black Sea and all Russian seas</span><span>Python · AIS · Global Fishing Watch API</span></div>
   </div>
 </section>
 
 <section style="padding-bottom:56px;">
   <div class="wrap">
     <p class="eyebrow-label">Overview</p>
-    <p style="font-size:16.5px;max-width:760px;color:var(--text);">Since 2022, Western governments have sanctioned hundreds of tankers that carry Russian oil, often older ships with unclear owners, sometimes called the "shadow fleet". Every tanker leaving Russia's Baltic oil ports passes through the Danish straits, and Denmark publishes every AIS position report its receivers hear. I joined a sample of that data, the first week of every month of 2026, to public sanctions lists, then followed the same ships worldwide with Global Fishing Watch port visits. The project asks how many listed tankers still make the trip, whether they behave differently from other tankers in the straits, and where they call next.</p>
+    <p style="font-size:16.5px;max-width:760px;color:var(--text);">Since 2022, Western governments have sanctioned hundreds of tankers that carry Russian oil, often older ships with unclear owners, sometimes called the "shadow fleet". Every tanker leaving Russia's Baltic oil ports passes through the Danish straits, and Denmark publishes every AIS position report its receivers hear. I read every day of that data from 24 February 2022 to 22 December 2026 and joined it to public sanctions lists. Then I followed every merchant ship leaving a Russian port, on all five of Russia's seas, to its next port abroad with Global Fishing Watch port visits. The project asks how many sanctioned ships still make the trip, how big a part of all traffic they are, whether they behave differently in the straits, and how the Black Sea compares with the Baltic.</p>
 
     <div class="stat-row">
-      <div class="stat"><b>315</b><span>tankers under Russia-related sanctions seen in the Danish sample</span></div>
-      <div class="stat"><b>97%</b><span>of their 176 transits out of the Baltic were loaded</span></div>
-      <div class="stat"><b>23%</b><span>of all loaded tanker transits out of the Baltic were by these ships</span></div>
-      <div class="stat"><b>61%</b><span>of their trips from Russian Baltic ports next called in India</span></div>
+      <div class="stat"><b>354</b><span>tankers left the Baltic while already under Russia-related sanctions, in 1,063 transits, 97% of them loaded</span></div>
+      <div class="stat"><b>22%</b><span>of loaded tanker transits out of the Baltic in 2026 were by tankers already listed, up from almost none in 2023</span></div>
+      <div class="stat"><b>9%</b><span>of all merchant departures from Russian Baltic ports in 2026 were by listed ships, 4% from the Black Sea, 20% from the Caspian</span></div>
+      <div class="stat"><b>13%</b><span>Russian Black Sea port calls from July to December 2026, against the same months of 2025</span></div>
     </div>
-    <p style="font-size:13px;color:var(--text-faint);margin:0;">Data: Danish Maritime Authority historical AIS (84 sample days in 2026), OpenSanctions sanctions collection, Global Fishing Watch port visits (1 January to 18 December 2026). This covers tankers only, from data that is days old. No naval or other military vessels are tracked. The results are indicators for a closer look, not proof that any ship broke a rule.</p>
+    <p style="font-size:13px;color:var(--text-faint);margin:0;">Data: Danish Maritime Authority historical AIS (1,763 days), OpenSanctions sanctions collection, Global Fishing Watch port visits, 24 February 2022 to 22 December 2026. The project covers tankers in the Danish straits and merchant ships at Russian ports, from data that is days old. Naval and other military vessels are not part of it. The results are indicators for a closer look, not proof that any ship broke a rule.</p>
   </div>
 </section>
 
@@ -50,32 +56,35 @@
 
 <section style="padding-top:0;padding-bottom:56px;">
   <div class="wrap">
-    <p class="eyebrow-label">Results</p>
+    <p class="eyebrow-label">Part 1: the Danish straits</p>
     <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;">
-      <div class="map-slot" style="aspect-ratio:1800/840;border-style:solid;"><img src="images/shadow-fleet/outbound.webp" alt="Bar chart of transits out of the Baltic by tankers under Russia-related sanctions in the first week of each month of 2026, between 9 in July and 22 in November, almost all loaded"></div>
+      <div class="map-slot" style="aspect-ratio:1800/828;border-style:solid;"><img src="images/shadow-fleet/outbound.webp" alt="Monthly bar chart of loaded tankers leaving the Baltic from February 2022 to December 2026, about 200 to 300 a month. Tankers listed later make up about 50 to 90 a month from 2022 to 2024, and tankers already under sanctions grow from almost none in 2024 to about 40 to 65 a month in 2026"></div>
     </div>
-    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Transits out of the Baltic through the Great Belt and the Øresund by tankers under Russia-related sanctions, first 7 days of each month.</p>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Loaded tankers leaving the Baltic through the Great Belt and the Øresund each month, by sanctions status at the time of the transit.</p>
 
-    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Who passes.</b> In 84 sample days, 315 tankers under Russia-related sanctions crossed the Danish data area. 154 of them left the Baltic through the Great Belt or the Øresund, in 176 transits, and 171 of those transits (97%) were loaded, judged by draught. Listed tankers made 14% of all tanker transits out of the Baltic but 23% of the loaded ones, because other tankers often sail out empty. They kept coming all year, between 9 and 22 transits in each sample week. Listed tankers used the Great Belt for 284 of their 350 crossings and the Øresund for only 66, while other tankers split 1,235 and 1,038.</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Who passes.</b> 547 different tankers that are under Russia-related sanctions today crossed the Great Belt or the Øresund at some point since February 2022. 354 of them left the Baltic at least once after they had been listed, in 1,063 transits, and 1,030 of those transits (97%) were loaded, judged by draught. Tankers on no list sailed out loaded only 48% of the time. Listed tankers also prefer the Great Belt: 76% of their crossings went that way, against 52% for other tankers.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>The lists caught up with ships that were already there.</b> Tankers that are on a list today made 19% to 30% of the loaded transits out of the Baltic in every year from 2022 to 2026. What changed is when they were listed. In 2022 and 2023 almost none of them was listed yet. By 2026, 22% of all loaded transits were by tankers already under sanctions, between 17% and 30% in every month. Most Russia-related vessel listings came in 2024 (207 vessels) and 2025 (489), long after many of the same ships had started the trip.</p>
 
     <table class="data-table">
-      <thead><tr><th>Through the Great Belt and Øresund</th><th>Transits out</th><th>Loaded</th><th>Transits in</th><th>Loaded</th></tr></thead>
+      <thead><tr><th>Through the Great Belt and Øresund, 2022 to 2026</th><th>Transits out</th><th>Loaded</th><th>Transits in</th><th>Loaded</th></tr></thead>
       <tbody>
-        <tr><td>Tankers under Russia-related sanctions</td><td>176</td><td>171 (97%)</td><td>174</td><td>86 (49%)</td></tr>
-        <tr><td>Tankers not on a sanctions list</td><td>1,127</td><td>565 (50%)</td><td>1,146</td><td>760 (66%)</td></tr>
+        <tr><td>Tankers already under Russia-related sanctions</td><td>1,063</td><td>1,030 (97%)</td><td>1,035</td><td>79 (8%)</td></tr>
+        <tr><td>Tankers listed later</td><td>3,094</td><td>2,805 (91%)</td><td>3,081</td><td>337 (11%)</td></tr>
+        <tr><td>Tankers not on a sanctions list</td><td>24,136</td><td>11,514 (48%)</td><td>23,526</td><td>12,217 (52%)</td></tr>
       </tbody>
     </table>
 
-    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Where they say they are going.</b> On the way out, 43% of transits by listed tankers named Port Said or Suez as their destination, 16% Singapore, and 22% used "for orders" or "to order", which leaves the buyer unstated. On the way in, 70% named only "Gulf of Finland", "Baltic" or "for orders" rather than a port, and 23% named a Russian port outright.</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Where they say they are going.</b> On the way out, 38% of transits by these tankers named Port Said or Suez as their destination and 15% used "for orders", which leaves the buyer unstated. On the way in, 39% named a Russian port outright, and a quarter named only "Gulf of Finland", "Baltic" or "for orders".</p>
 
     <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;margin-top:32px;">
-      <div class="map-slot" style="aspect-ratio:1800/560;border-style:solid;"><img src="images/shadow-fleet/dark-gaps.webp" alt="Bar chart of AIS gaps of one hour or more per 100 ship-days inside the inner Danish straits: 0.8 for tankers under Russia-related sanctions, 5.0 for tankers not on a sanctions list"></div>
+      <div class="map-slot" style="aspect-ratio:1800/560;border-style:solid;"><img src="images/shadow-fleet/dark-gaps.webp" alt="Bar chart of AIS gaps of one hour or more per 100 ship-days inside the inner Danish straits: 1.7 for tankers under Russia-related sanctions, 2.0 for tankers under other sanctions, 5.2 for tankers not on a sanctions list"></div>
     </div>
     <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">AIS gaps of an hour or more while moving inside the inner Danish straits, per 100 ship-days spent there.</p>
 
-    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Going dark: no sign of it in the straits.</b> Inside the inner straits, where Danish receivers hear ships almost everywhere, listed tankers had 2 gaps in 236 ship-days, against 163 in 3,284 ship-days for other tankers. 97 of the gaps by other tankers sit in the northern Kattegat, between Skagen and Gothenburg, where many tankers wait at anchor. Whatever these ships do elsewhere, they keep AIS on while passing Denmark.</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Going dark: no sign of it in the straits.</b> Inside the inner straits, where Danish receivers hear ships almost everywhere, tankers under Russia-related sanctions had 105 gaps in 6,108 ship-days, against 3,588 in 68,786 ship-days for other tankers. 61% of the gaps by other tankers sit in the northern Kattegat, where many tankers wait at anchor. Whatever these ships do elsewhere, they keep AIS on while passing Denmark.</p>
 
-    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Ship-to-ship transfers: one candidate.</b> The screen found 182 cases of two tankers lying within 500 m of each other, nearly stopped and away from land, for 2 hours or more. Almost all of them are at the anchorages off Skagen and off Gothenburg, where refueling and legal cargo transfers are routine. Only one involved a listed tanker: a 2-hour event off the south coast of Sweden.</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Ship-to-ship transfers: three candidates while listed.</b> The screen found 3,406 cases of two tankers lying within 500 m of each other, nearly stopped and away from land, for 2 hours or more. 98% of them are at the anchorages off Skagen and off Gothenburg, where refueling and legal cargo transfers are routine. 88 involved a tanker that is under Russia-related sanctions today, but only 3 happened after it was listed: three events of 2 to 2.5 hours in 2026, all in the same spot off Sweden's south coast near Trelleborg.</p>
 
     <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>A lesson from the first run.</b> The first version of the inner box reached down to 54.6 °N. With that box, listed tankers seemed to go dark 2.5 times as often as other tankers. Mapping the gaps showed that about 90% of them, and 99% of those by listed tankers, lay in one narrow band along the Fehmarn Belt at the edge of Danish receiver coverage, and listed tankers pass that band more often because they prefer the Great Belt route. The difference came from the receivers, not the ships. Moving the edge to 54.9 °N removed it. A dark-gap screen has to look at where its gaps fall before it compares anyone.</p>
   </div>
@@ -83,17 +92,75 @@
 
 <section style="padding-top:0;padding-bottom:56px;">
   <div class="wrap">
-    <p class="eyebrow-label">Map 2: the next port</p>
-    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0 0 18px;">Global Fishing Watch detects port visits from AIS worldwide. For every listed tanker, each departure from a Russian port is joined to its next call at a port outside Russia. Lines are drawn straight between the ports, not along the route sailed, and grow wider with the number of trips.</p>
+    <p class="eyebrow-label">Part 2: every ship leaving Russia</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">Danish AIS shows only one route. To see how big a part of Russia's sea trade the sanctioned ships are, I asked Global Fishing Watch for every port call by merchant ships at Russian ports on the Baltic, the Black Sea and Sea of Azov, the Arctic, the Pacific and the Caspian: 555,639 calls by 17,955 ships. Ships with an IMO number and no registry record as a tug, pilot boat, fishing or government vessel were followed worldwide to their next call in another country. That gives 111,897 departures by 9,551 merchant ships, each marked by whether the ship was already under Russia-related sanctions on the day it left.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;margin-top:24px;">
+      <div class="map-slot" style="aspect-ratio:1800/920;border-style:solid;"><img src="images/shadow-fleet/listed-share.webp" alt="Line chart of the share of departures from Russian ports made by ships already under sanctions, 2022 to 2026: Caspian rising to 22% in 2025 and 20% in 2026, Arctic 10%, Baltic 9%, Pacific 7% and Black Sea and Azov 4% in 2026, all near zero in 2022"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Share of departures to a foreign port made by ships already under Russia-related sanctions, by sea and year. 2022 starts on 24 February and 2026 ends on 22 December.</p>
+
+    <table class="data-table">
+      <thead><tr><th>Departures by ships already listed</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr></thead>
+      <tbody>
+        <tr><td>Baltic</td><td>0.2%</td><td>0.1%</td><td>0.9%</td><td>4.9%</td><td>9.0%</td></tr>
+        <tr><td>Black Sea and Azov</td><td>0.6%</td><td>1.1%</td><td>1.1%</td><td>2.4%</td><td>3.6%</td></tr>
+        <tr><td>Arctic</td><td>0.5%</td><td>1.0%</td><td>1.6%</td><td>8.5%</td><td>10.2%</td></tr>
+        <tr><td>Pacific</td><td>0.0%</td><td>0.1%</td><td>0.5%</td><td>4.4%</td><td>6.6%</td></tr>
+        <tr><td>Caspian</td><td>2.3%</td><td>7.1%</td><td>15.6%</td><td>21.7%</td><td>19.6%</td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Mostly a story about the lists.</b> The share rises on every sea, but mainly because more ships were added to the lists each year, not because more listed ships appeared. Listed ships are a small part of all departures because most traffic is dry cargo, containers and short trips to neighbors: from Russian Black Sea ports, 69% of all departures by ships on no list went next to Turkey. Among tankers alone the share is higher: 12% of the different tankers leaving Russian Baltic ports in 2026 were already listed, and 6.5% of those leaving the Black Sea.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;margin-top:32px;">
+      <div class="map-slot" style="aspect-ratio:1800/684;border-style:solid;"><img src="images/shadow-fleet/listed-next-country.webp" alt="Two bar charts of the next country called at by ships already under sanctions. From the Baltic: India 403 departures by 177 ships, China 65, Turkey 42, Brazil 32, Algeria 20, Saudi Arabia 15. From the Black Sea and Azov: Turkey 373 by 148 ships, Egypt 81, India 44, Syria 26, Algeria 9, Iran 9"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Next country called at after leaving Russia, departures by ships already under Russia-related sanctions, 2022 to 2026.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Where the listed ships go next.</b> From the Baltic, India stands out: 403 departures by 177 listed ships went there next, six times as many as to China. From the Black Sea, the next stop was mostly Turkey (373 departures by 148 ships), then Egypt and India. Syria appears only from the Black Sea, with 26 departures by 14 listed ships.</p>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Map 2: every Russian port</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0 0 18px;">One circle for each Russian port, sized by its departures to a foreign port and colored by sea. Click a port for the share made by ships already under sanctions. Lines join each port to the next foreign ports of listed ships, wider for more departures. Only totals are shown; no ship is named.</p>
+    <iframe class="map-frame" src="../maps/shadow-fleet-russia-ports.html" title="World map of Russian ports by departures, with lines to the next foreign ports of ships under sanctions" loading="lazy"></iframe>
+    <p style="font-size:13px;color:var(--text-faint);margin:8px 0 0;"><a href="../maps/shadow-fleet-russia-ports.html" style="color:var(--teal);">Open the map in its own tab →</a></p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Part 3: the Black Sea and the Baltic</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;">
+      <div class="map-slot" style="aspect-ratio:1800/1152;border-style:solid;"><img src="images/shadow-fleet/baltic-black-sea.webp" alt="Two monthly bar charts on the same scale of tankers leaving Russian Baltic ports and Russian Black Sea ports for a foreign port. Both fall from about 150 to 200 a month in 2022 to under 50. The Black Sea drops to under 20 a month from mid 2026"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Tankers with a registry record leaving Russian ports for a foreign port each month, by sanctions status at the time, on one scale.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Two routes out.</b> Tankers leaving Novorossiysk, Tuapse or the Sea of Azov never pass Denmark; they leave through the Bosporus and the Dardanelles. Stops in the waiting areas of the two straits are treated as passages, not destinations. Counted once each per year, 496 different registry tankers left Russian Black Sea ports for a foreign port in 2022 and 216 in 2026, against 455 and 162 from the Baltic. Since many tankers have no registry record, these counts are a lower bound. Over the period, 36% of Black Sea departures stopped at a Bosporus anchorage on the way; most ships pass without stopping.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;margin-top:32px;">
+      <div class="map-slot" style="aspect-ratio:1800/792;border-style:solid;"><img src="images/shadow-fleet/black-sea-2026.webp" alt="Line chart of port calls per day as a percent of the 2025 average, January 2025 to December 2026. Russian Baltic ports and other Black Sea countries stay between 80% and 135%. Russian Black Sea ports fall from about 85% in March 2026 to 5% in December 2026"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Port calls by merchant ships per day, as a percent of each group's 2025 average. Other Black Sea countries are Turkey, Romania, Bulgaria and Georgia, without the Bosporus anchorages.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Russian Black Sea ports went quiet in 2026.</b> Global Fishing Watch shows 44,283 calls at Russian Black Sea and Azov ports in 2025 and 18,138 in 2026. Calls were already lower in early 2026, fell steeply from May, and by December were at 5% of the 2025 level per day. From July to December 2026, calls per day were at 13% of the same months of 2025, while Russian Baltic ports were at 107% and the Black Sea ports of Turkey, Romania, Bulgaria and Georgia at 91%. Port by port, Novorossiysk kept 52% of its 2025 calls, Kerch and Taganrog 12%.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;">So the data from the Black Sea as a whole is still arriving, and the fall is specific to Russian ports. This data cannot tell whether ships really stopped calling or whether they went silent on AIS near Russia's coast, from jamming, spoofing or switching transponders off. Both look the same in port visits. The same thing happened to Ukraine's Odesa ports in public AIS data from November 2024, as my <a href="black-sea-shipping.html" style="color:var(--teal);">Black Sea shipping project</a> shows. Until another source confirms it, the 2026 Black Sea numbers are best read as a gap in the record, not a count of the trade.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Map 3: where the sanctioned tankers call next</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0 0 18px;">For every tanker under Russia-related sanctions, each departure from a Russian port is joined to its next call at a port outside Russia. Lines are drawn straight between the ports, not along the route sailed, and grow wider with the number of trips.</p>
     <iframe class="map-frame" src="../maps/shadow-fleet-trips.html" title="World map of trips by sanctioned tankers from Russian ports to the next foreign port" loading="lazy"></iframe>
     <p style="font-size:13px;color:var(--text-faint);margin:8px 0 28px;"><a href="../maps/shadow-fleet-trips.html" style="color:var(--teal);">Open the map in its own tab →</a></p>
 
     <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;">
-      <div class="map-slot" style="aspect-ratio:1800/920;border-style:solid;"><img src="images/shadow-fleet/next-call.webp" alt="Bar chart of the next country called at after a Russian Baltic port: India 208 trips, Turkey 28, China 25, Brazil 23, Morocco 10, then smaller counts"></div>
+      <div class="map-slot" style="aspect-ratio:1800/880;border-style:solid;"><img src="images/shadow-fleet/next-call.webp" alt="Stacked bar chart of the next port outside Russia after a Russian Baltic port, trips by sanctioned tankers per year: 498 in 2022, 810 in 2023, 723 in 2024, 432 in 2025 and 343 in 2026, with India the largest destination from 2023"></div>
     </div>
-    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Next port outside Russia after a Russian Baltic port, 343 trips by 215 tankers under Russia-related sanctions.</p>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Next port outside Russia after a Russian Baltic port, trips by tankers that are under Russia-related sanctions today, by year.</p>
 
-    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Where they go.</b> Global Fishing Watch has AIS identities for 991 of the 1,014 vessels under Russia-related sanctions, 771 of them tankers. Their 12,446 port visits in 2026 hold 993 trips from a Russian port to a foreign one. From the Baltic, 208 of 343 trips (61%) next called in India, and 72% of Baltic trips passed the Suez Canal on the way. From Russia's Pacific ports the next call was mostly China (284 trips) or South Korea (82), and from the Black Sea mostly Turkey (115).</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Where they go.</b> Global Fishing Watch has AIS identities for 991 of the 1,014 vessels under Russia-related sanctions, 771 of them tankers. Their 104,759 port visits since February 2022 hold 8,726 trips from a Russian port to a foreign one by 687 tankers. From the Baltic, 1,133 trips by 303 tankers next called in India, and 55% of Baltic trips passed the Suez Canal on the way. From Russia's Pacific ports the next call was mostly China (1,920 trips) or South Korea (465), and from the Black Sea mostly Turkey (1,974).</p>
   </div>
 </section>
 
@@ -101,26 +168,31 @@
   <div class="wrap">
     <p class="eyebrow-label">Method</p>
     <ul class="method-list">
-      <li><span class="method-num">01</span><span><b>Sanctions.</b> Take every vessel in the OpenSanctions collection, pull out its IMO number and record which governments list it. A ship counts as under Russia-related sanctions when an EU, UK, US, Swiss or Australian Russia program lists it.</span></li>
-      <li><span class="method-num">02</span><span><b>AIS.</b> For 84 days (days 1 to 7 of each month), download the Danish Maritime Authority's file of about 17 million reports, keep tankers and sanctioned ships, and thin to one position per ship per 5 minutes. Keep only ships that report their type as tanker.</span></li>
-      <li><span class="method-num">03</span><span><b>Transits.</b> Count crossings of gate lines across the Great Belt, the Øresund and off Skagen with a segment intersection test, and call a tanker loaded when its draught is at least 85% of the deepest it reported.</span></li>
+      <li><span class="method-num">01</span><span><b>Sanctions.</b> Take every vessel in the OpenSanctions collection, pull out its IMO number, the governments that list it and the date of its first listing. A ship counts as under Russia-related sanctions when an EU, UK, US, Swiss or Australian Russia program lists it, and only from that date.</span></li>
+      <li><span class="method-num">02</span><span><b>AIS.</b> For each of 1,763 days, stream the Danish Maritime Authority's file of about 17 million reports, keep tankers and sanctioned ships, and thin to one position per ship per 5 minutes. Keep only ships that report their type as tanker.</span></li>
+      <li><span class="method-num">03</span><span><b>Transits.</b> Count crossings of gate lines across the Great Belt, the Øresund and off Skagen with a segment intersection test, and call a tanker loaded when its draught is at least 85% of the deepest it reported that year.</span></li>
       <li><span class="method-num">04</span><span><b>Dark gaps.</b> Inside the inner straits, find gaps of an hour or more in which the ship moved more than 5 km. Drop any gap that overlaps a receiver outage, found as 5-minute steps when the whole network suddenly heard fewer than half the usual number of tankers.</span></li>
       <li><span class="method-num">05</span><span><b>Ship-to-ship.</b> In each 5-minute step, find pairs of tankers within 500 m, both under 1 knot, at least 2 km from land and not moored, using a k-d tree. Chain the steps into events and keep those of 2 hours or more.</span></li>
-      <li><span class="method-num">06</span><span><b>Next port.</b> Look up each sanctioned IMO number in the Global Fishing Watch vessel API, download its 2026 port visits at the highest confidence level, skip waiting areas of the Suez Canal, the Bosporus and the Dardanelles, and join each last Russian call to the next foreign one. Ports in occupied Crimea, which GFW lists under Ukraine, are treated as Russian-controlled.</span></li>
+      <li><span class="method-num">06</span><span><b>Next port.</b> Look up each sanctioned IMO number in the Global Fishing Watch vessel API, download its port visits at the highest confidence level, skip waiting areas of the Suez Canal, the Bosporus and the Dardanelles, and join each last Russian call to the next foreign one. Ports in occupied Crimea, which GFW lists under Ukraine, are treated as Russian-controlled.</span></li>
+      <li><span class="method-num">07</span><span><b>Every merchant ship.</b> Ask GFW, month by month, for port visits by cargo, carrier, bunker and other non-fishing ships at Russian ports on all five seas. Look up each ship's IMO numbers and registry type, keep merchant ships, download their visits worldwide 50 ships at a time, and turn them into departures the same way. A check: 98% of the sanctioned-tanker departures from step 6 are found again.</span></li>
+      <li><span class="method-num">08</span><span><b>The 2026 check.</b> Download port visits at Turkish, Romanian, Bulgarian and Georgian Black Sea ports for 2025 and 2026 and compare calls per day with Russian Black Sea and Baltic ports, so a regional data loss can be told from a Russian one.</span></li>
     </ul>
 
     <div class="thesis-box" style="margin-top:44px;">
       <div class="tb-label">Limits</div>
-      <p style="margin:0 0 10px;">This is a sample of 84 days, not the whole year, so counts are per sample week. Draught, destination and ship type in AIS are typed in by the crew and can be wrong or stale. A sanctions list records a government decision, not a finding about any single voyage, and ship-to-ship transfers and vague destinations are legal and common.</p>
-      <p style="margin:0;">Port visits from Global Fishing Watch depend on AIS too: a ship that switches AIS off near a port, or unloads into another ship at sea, shows no visit, so the trip counts are a lower bound. The next foreign call is where the ship went next, not proof of where its cargo was sold.</p>
+      <p style="margin:0 0 10px;">Draught, destination and ship type in AIS are typed in by the crew and can be wrong or stale. A sanctions list records a government decision, not a finding about any single voyage, and ship-to-ship transfers and vague destinations are legal and common. The counts are departures and ships, not cargo volumes.</p>
+      <p style="margin:0;">Port visits from Global Fishing Watch depend on AIS too: a ship that switches AIS off near a port, or unloads into another ship at sea, shows no visit, so the trip counts are a lower bound. Many ships have no registry record, so the tanker counts in Parts 2 and 3 are a lower bound as well. The next foreign call is where the ship went next, not proof of where its cargo was sold. Ship stops at anchorages such as Skagen count as port calls, which is why Denmark ranks high among next countries for ships on no list.</p>
     </div>
 
     <p class="eyebrow-label" style="margin-top:44px;">Code</p>
-    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0;">One Jupyter notebook, split into short sections that each explain what they do and why, produces every number, both maps and the charts. The Danish AIS data and the sanctions list need no account. The port-visit step needs a free Global Fishing Watch API token, which is read from a private file and never stored in the project.</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0;">One Jupyter notebook, split into short sections that each explain what they do and why, produces every number, all three maps and the charts. The Danish AIS data and the sanctions list need no account. The port-visit steps need a free Global Fishing Watch API token, which is read from a private file and never stored in the project.</p>
     <div class="code-links">
       <a href="https://github.com/Sandy9687/shadow-fleet/blob/main/shadow_fleet.ipynb">shadow_fleet.ipynb</a>
       <a href="https://github.com/Sandy9687/shadow-fleet">GitHub repository</a>
-      <a href="../projects/shadow-fleet/outputs/transits.csv">Strait transits (CSV)</a>
+      <a href="../projects/shadow-fleet/outputs/outbound_loaded_by_month.csv">Loaded transits by month (CSV)</a>
+      <a href="../projects/shadow-fleet/outputs/all_ships_by_sea_year.csv">All departures by sea and year (CSV)</a>
+      <a href="../projects/shadow-fleet/outputs/baltic_black_sea_monthly.csv">Baltic and Black Sea by month (CSV)</a>
+      <a href="../projects/shadow-fleet/outputs/black_sea_2026_check.csv">2026 check (CSV)</a>
       <a href="../projects/shadow-fleet/outputs/gfw_next_foreign_call.csv">Next foreign call (CSV)</a>
     </div>
   </div>
