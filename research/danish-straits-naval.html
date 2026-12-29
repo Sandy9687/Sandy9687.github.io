@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naval ships in the Danish straits, 2022 to 2026 | Sandip Pantha</title>
+<meta name="description" content="Five years of Danish AIS for ships broadcasting as military: which navies pass between the Baltic and the North Sea, what changed after Finland and Sweden joined NATO, and the few Russian ships that were visible.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Naval ships in the Danish straits, 2022 to 2026">
+<meta property="og:description" content="536 foreign naval ships from 32 countries broadcast AIS in Danish waters since February 2022, led by Germany. June is the busiest month on average. Only five Russian ships broadcasting as military were seen.">
+<meta property="og:image" content="https://sandy9687.github.io/research/images/danish-straits-naval/share.jpg">
+<meta property="og:url" content="https://sandy9687.github.io/research/danish-straits-naval.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../projects.html">Projects</a></li><li><a href="../index.html#research">All research</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../projects.html">← Back to projects</a>
+    <h1>Naval ships in the Danish straits, 2022 to 2026</h1>
+    <div class="subhero-meta"><span>Independent project · 2026</span><span>Danish straits</span><span>Python · AIS · ITU MID table</span></div>
+  </div>
+</section>
+
+<section style="padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Overview</p>
+    <p style="font-size:16.5px;max-width:760px;color:var(--text);">The Danish straits are the only sea route into and out of the Baltic. Since Russia's full-scale invasion of Ukraine, Finland and Sweden have joined NATO, and the Baltic is now ringed by alliance members except for Russia's own coast. Denmark publishes every AIS position its receivers hear. I kept every ship whose AIS ship type is "Military" from 24 February 2022 to 30 November 2026 and read each ship's country from the first three digits of its radio identity, using the ITU's public table. The project asks which navies pass, what changed over five years, and which Russian ships were visible.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b>536</b><span>foreign naval ships from 32 countries broadcast AIS in Danish waters, besides 128 Danish ones</span></div>
+      <div class="stat"><b>142</b><span>of them German, the largest foreign navy by far, then Sweden (80), Poland (53) and the Netherlands (47)</span></div>
+      <div class="stat"><b>June</b><span>is the busiest month on average, with 112 foreign naval ships, and 153 in June 2023</span></div>
+      <div class="stat"><b>5</b><span>Russian ships broadcasting as military were seen in five years, on 13 days in all</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-faint);margin:0;">Data: Danish Maritime Authority historical AIS, 24 February 2022 to 30 November 2026 (the most recent weeks are left out); ITU Maritime Identification Digits. Warships do not have to broadcast AIS and often do not, so every number counts the ships that chose to be seen. It is a lower bound, not a count of every warship.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Map: where naval ships broadcast</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0 0 18px;">One density layer for each of the largest navies, the tracks of the Russian ships in red, and the three gate lines where passages are counted. Turn the layers on and off to compare routes. Denmark's layer starts off, since its patrol and Home Guard boats are everywhere.</p>
+    <iframe class="map-frame" src="../maps/danish-straits-naval.html" title="Map of Danish waters with density of naval ship positions by country and tracks of Russian ships" loading="lazy"></iframe>
+    <p style="font-size:13px;color:var(--text-faint);margin:8px 0 0;"><a href="../maps/danish-straits-naval.html" style="color:var(--teal);">Open the map in its own tab →</a></p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Results</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;">
+      <div class="map-slot" style="aspect-ratio:1800/864;border-style:solid;"><img src="images/danish-straits-naval/ships-by-month.webp" alt="Monthly stacked bar chart of foreign naval ships broadcasting AIS in Danish waters, February 2022 to November 2026, mostly 40 to 120 a month with a peak of 153 in June 2023. Germany is the largest group every month, followed by Sweden, Poland and the Netherlands. Dashed lines mark Finland joining NATO in April 2023 and Sweden in March 2024"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Different foreign naval ships broadcasting AIS in Danish waters each month, by the country of their radio identity. Danish ships are left out.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Who is there.</b> 664 ships broadcasting as military had a country in their radio identity, from 33 countries. Denmark's 128 ships, many of them small patrol and Home Guard boats, were seen on far more days than anyone else's. Among foreign navies, Germany's is in Danish waters every month, with 142 different ships, from the sail training ship Gorch Fock to frigates such as Sachsen and Bayern. Sweden, Poland and the Netherlands follow. Ten of the United Kingdom's 40 ships and 27 of France's 31 broadcast no name or a generic one such as "FRENCH WARSHIP", so their country comes only from the radio identity.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;margin-top:32px;">
+      <div class="map-slot" style="aspect-ratio:1800/880;border-style:solid;"><img src="images/danish-straits-naval/passages-by-year.webp" alt="Stacked bar chart of passages through the Great Belt and Øresund by foreign naval ships: 245 in 2022 from 24 February, 275 in 2023, 274 in 2024, 234 in 2025 and 155 in 2026 to 30 November. Germany makes the largest share each year, then the Netherlands and Sweden"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Passages through the Great Belt and the Øresund by foreign naval ships. A ship crossing the same gate again within 6 hours counts once.</p>
+
+    <table class="data-table">
+      <thead><tr><th>Foreign naval ships</th><th>2022*</th><th>2023</th><th>2024</th><th>2025</th><th>2026*</th></tr></thead>
+      <tbody>
+        <tr><td>Different ships seen in Danish waters</td><td>276</td><td>283</td><td>276</td><td>268</td><td>237</td></tr>
+        <tr><td>Different ships through the Great Belt or Øresund</td><td>84</td><td>88</td><td>91</td><td>72</td><td>66</td></tr>
+        <tr><td>Passages through the Great Belt or Øresund</td><td>245</td><td>275</td><td>274</td><td>234</td><td>155</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px;color:var(--text-faint);margin:-8px 0 24px;">* 2022 from 24 February, 2026 to 30 November.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>What changed.</b> Less than one might expect. The number of foreign naval ships seen each year stayed between 268 and 283 from 2022 to 2025. Passages through the two inner straits peaked in 2023 and 2024 and fell in 2025 and 2026, mostly because fewer German passages were recorded. Since AIS is voluntary for warships, a fall can mean fewer passages or more ships passing with AIS off; this data cannot tell which. Sweden's navy, already present before it joined NATO, passed the inner straits 21 times a year before March 2024 and 29 times a year after. Finland's navy is rarely visible this far west: 2 passages before it joined in April 2023 and 10 after.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;margin-top:32px;">
+      <div class="map-slot" style="aspect-ratio:1800/680;border-style:solid;"><img src="images/danish-straits-naval/calendar.webp" alt="Bar chart of foreign naval ships seen per month, averaged by calendar month: lowest in December with 50 and January with 56, highest in June with 112 and May with 100, with a second peak of 94 in September"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Foreign naval ships seen in Danish waters, average for each calendar month over the five years.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>A yearly rhythm.</b> Naval traffic has a clear season. On average May and June are the busiest months, when NATO's annual BALTOPS exercise is held in the Baltic, with a second peak in September. The busiest month was May in 2022 and 2026, June in 2023 and 2025, and September in 2024. December and January are the quietest. The single busiest month was June 2023, with 153 different foreign naval ships.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Russia: almost invisible.</b> Only five ships with a Russian radio identity broadcast the type "Military" in five years, and each was seen on one to four days. They broadcast the names "WARSHIP"USTINOV"" (187 m, two days in September 2022), GREBENSCHIKOV (June 2023), "RUSSIAN WARSHIP" (December 2023, into the Baltic through the Great Belt), ILYA MUROMETS (June 2024, past Skagen into the Kattegat) and VALENTIN RYKOV (October 2026, out of the Baltic through the Great Belt and past Skagen). Russia's Baltic Fleet uses the same straits, so this list mostly shows how rarely its ships switch AIS on, not how often they pass.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <p class="eyebrow-label">Method</p>
+    <ul class="method-list">
+      <li><span class="method-num">01</span><span><b>AIS.</b> For each of 1,741 days, stream the Danish Maritime Authority's file of every AIS report, keep ships whose ship type is "Military" between 50 and 66 °N, and thin to one position per ship per 5 minutes. The same pass also feeds my shadow fleet project.</span></li>
+      <li><span class="method-num">02</span><span><b>Country.</b> Read the ITU's table of Maritime Identification Digits and give each 9-digit MMSI the country of its first three digits. 54 ships with no valid country code, such as search and rescue aircraft, are left out.</span></li>
+      <li><span class="method-num">03</span><span><b>Ships.</b> One record per ship: country, most often broadcast name, median length, first and last day seen. A name with WARSHIP, NAVAL, NATO, GOV or MILITARY and no number counts as generic.</span></li>
+      <li><span class="method-num">04</span><span><b>Passages.</b> Join each position to the next one within 2 hours and test the segment against gate lines across the Great Belt, the Øresund and off Skagen. Repeated crossings of the same gate within 6 hours are one passage.</span></li>
+      <li><span class="method-num">05</span><span><b>Change.</b> Count different ships per country and month, and compare years and the months around Finland's (4 April 2023) and Sweden's (7 March 2024) entry into NATO.</span></li>
+    </ul>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">Limits</div>
+      <p style="margin:0 0 10px;">AIS is voluntary for warships, so the data shows ships that chose to broadcast, and a change over time can be a change in that choice. Ship type, name and size are typed in by the crew; a few merchant ships under flags such as Liberia or Panama report "Military" by mistake and stay in the list, too few to change any total.</p>
+      <p style="margin:0;">Danish receivers hear Danish waters best, so ships farther out in the Baltic or the North Sea are seen only near Denmark. The Black Sea part I hoped to add is not possible with public data: there is no free AIS archive for it like Denmark's, and the Global Fishing Watch data used in my shadow fleet project holds almost no naval ships.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:44px;">Code</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0;">One Jupyter notebook, in short sections that each explain what they do and why, produces every number, the map and the charts. Both data sources are public and need no account.</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/danish-straits-naval/blob/main/danish_straits_naval.ipynb">danish_straits_naval.ipynb</a>
+      <a href="https://github.com/Sandy9687/danish-straits-naval">GitHub repository</a>
+      <a href="../projects/danish-straits-naval/outputs/naval_ships.csv">Ship list (CSV)</a>
+      <a href="../projects/danish-straits-naval/outputs/naval_ships_by_month.csv">Ships by month and country (CSV)</a>
+      <a href="../projects/danish-straits-naval/outputs/russian_ships.csv">Russian ships (CSV)</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+</body>
+</html>

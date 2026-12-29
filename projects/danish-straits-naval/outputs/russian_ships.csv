@@ -1,0 +1,6 @@
+MMSI,country,name,length_m,first_seen,last_seen,days_seen,generic_name,passages
+273798095,Russia,"WARSHIP""USTINOV""",187.0,2022-09-06 19:40:00,2022-09-07 15:10:00,2,True,
+273542130,Russia,GREBENSCHIKOV,50.0,2023-06-07 20:30:00,2023-06-08 19:40:00,2,False,
+273318510,Russia,RUSSIAN WARSHIP,60.0,2023-12-02 19:40:00,2023-12-12 03:50:00,4,True,"Great Belt into the Baltic, 11 Dec 2023"
+273542050,Russia,ILYA MUROMETS,88.0,2024-06-01 02:20:00,2024-06-01 13:40:00,1,False,"Skaw into the Baltic, 01 Jun 2024"
+273251120,Russia,VALENTIN RYKOV,74.0,2026-10-16 05:50:00,2026-10-19 03:50:00,4,False,"Great Belt out of the Baltic, 17 Oct 2026; Skaw out of the Baltic, 18 Oct 2026"
