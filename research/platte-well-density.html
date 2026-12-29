@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water well permits and well density, Platte River Basin | Sandip Pantha</title>
+<meta name="description" content="56,418 Wyoming State Engineer well permits in the Platte River Basin mapped per square mile: what the wells are for, how household wells spread after 1970, and how often they sit on contamination-sensitive ground.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Water well permits and well density, Platte River Basin, Wyoming">
+<meta property="og:description" content="45,279 active well permits to 2010. Laramie County holds 503 per 100 square miles, almost three times the basin average. 86% of household well permits were filed after 1970.">
+<meta property="og:image" content="https://sandy9687.github.io/research/images/platte-well-density/share.jpg">
+<meta property="og:url" content="https://sandy9687.github.io/research/platte-well-density.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../projects.html">Projects</a></li><li><a href="../index.html#research">All research</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../projects.html">← Back to projects</a>
+    <h1>Water well permits and well density, Platte River Basin</h1>
+    <div class="subhero-meta"><span>Independent project · 2026</span><span>Southeast and central Wyoming</span><span>Python · GeoPandas · Rasterio</span></div>
+  </div>
+</section>
+
+<section style="padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Overview</p>
+    <p style="font-size:16.5px;max-width:760px;color:var(--text);">In Wyoming every water well needs a permit from the State Engineer's Office, and the permit is a water right with a priority date. The Platte River Basin holds Cheyenne, Casper, Laramie, Wheatland, Torrington and Douglas, so it holds most of the state's people and most of its pumped irrigation water. I mapped the State Engineer's well permits in the basin on a 1 square mile grid, followed them decade by decade by use, and compared where household wells sit with the University of Wyoming's map of aquifer sensitivity to surface contamination.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b>45,279</b><span>active well permits of 56,418 on file in the Wyoming part of the basin, to October 2010</span></div>
+      <div class="stat"><b>503</b><span>active wells per 100 square miles in Laramie County, against 188 for the basin as a whole</span></div>
+      <div class="stat"><b>86%</b><span>of household (domestic) well permits were filed after 1970</span></div>
+      <div class="stat"><b>48%</b><span>of household wells sit on the most sensitive third of the land, against 30% if they were spread at random</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-faint);margin:0;">Data: Wyoming State Engineer's Office well permits, as published in the Wyoming Water Development Office's Platte River Basin Plan (2013), an extract dated 1 October 2010; aquifer sensitivity from Hamerlinck and Arneson (1998), University of Wyoming; US Census county outlines. The permits stop in 2010, so this is a history to 2010, not today's count. The State Engineer's e-Permit system holds current records, but it could not be reached for this project.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Map: active wells per square mile</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0 0 18px;">Each square is one square mile. Switch to the domestic or irrigation layers to see the two patterns apart, and turn on sub-basins or irrigation districts for context. The map shows counts per square mile, never single wells.</p>
+    <iframe class="map-frame" src="../maps/platte-well-density.html" title="Map of the Platte River Basin in Wyoming showing active water well permits per square mile" loading="lazy"></iframe>
+    <p style="font-size:13px;color:var(--text-faint);margin:8px 0 0;"><a href="../maps/platte-well-density.html" style="color:var(--teal);">Open the map in its own tab →</a></p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Results</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;">
+      <div class="map-slot" style="aspect-ratio:1500/1080;border-style:solid;"><img src="images/platte-well-density/density-map.webp" alt="Map of active water well permits per square mile in the Wyoming part of the Platte River Basin. The densest areas are around Cheyenne in Laramie County, along the North Platte River near Casper, around Wheatland in Platte County, around Torrington in Goshen County, and near Laramie in Albany County. Most of Carbon County and the west of the basin has one well or none per square mile"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Active well permits per square mile, Wyoming part of the Platte River Basin, as of October 2010.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Where the wells are.</b> Wells crowd onto a small part of the basin. 62% of its 24,076 square miles hold no active well at all, while 117 square miles with 50 or more wells each hold a quarter of all active wells. Laramie County, east and north of Cheyenne, is the densest by far at 503 active wells per 100 square miles, followed by Goshen (287), Natrona (218) and Platte (212). The two most crowded square miles in the basin, near Casper with 357 and 314 permits, are almost all monitoring wells, the kind drilled to watch groundwater at an industrial or cleanup site rather than to pump it.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;margin-top:32px;">
+      <div class="map-slot" style="aspect-ratio:1500/780;border-style:solid;"><img src="images/platte-well-density/permits-by-decade.webp" alt="Stacked bar chart of well permits filed per decade by main use. Under 3,000 per decade before 1970, then a jump to about 13,700 in the 1970s, mostly domestic with many irrigation wells, then 10,400 to 11,100 per decade from the 1980s to the 2000s. Monitoring wells make up a large share in the 1980s and 1990s"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Permits by the decade of their priority date, active or not. A permit lists one or more uses; each is counted once under its main use.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>What they are for.</b> Half of the active permits (49%) are household wells. Stock wells make up 18%, monitoring wells 15% and irrigation wells 9%. Irrigation wells are few but large: their median permitted yield is 625 gallons a minute, against 15 for a house well. Goshen County holds 44% of the basin's permitted irrigation yield, Laramie County 28% and Platte County 19%. Filings changed sharply around 1970. Before then the basin added fewer than 3,000 permits a decade. In the 1970s it added about 13,700, including 7,412 household wells and 2,687 irrigation wells. Monitoring wells, almost absent before, made up about a third of the permits in the 1980s and 1990s.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;margin-top:32px;">
+      <div class="map-slot" style="aspect-ratio:1500/780;border-style:solid;"><img src="images/platte-well-density/domestic-by-county.webp" alt="Line chart of domestic well permits filed per decade by county. All counties are under 250 per decade until the 1960s. In the 1970s Laramie County jumps to about 2,450 and Natrona to about 1,600. Laramie dips to 1,250 in the 1980s and climbs to about 2,500 in the 2000s; the other counties stay between 300 and 950 per decade"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Household well permits per decade in the five counties with the most, and all others together.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Rural homes.</b> Household wells are the clearest record of homes built beyond city water lines. 86% of all household well permits were filed after 1970. Laramie County leads every decade since then and reached its highest count, about 2,500, in the 2000s, as rural lots spread east and north of Cheyenne. The share of household permits filed inside a named subdivision rose from 2% in the 1970s to 18% in the 1990s and 55% in the 2000s. Part of that rise may come from better record keeping, since the subdivision field is filled in more often on recent permits. Where wells are densest, water also sits deepest: the median depth to water in Laramie County's active wells is 95 feet, against 18 feet in Natrona and 16 in Albany.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;margin-top:32px;">
+      <div class="map-slot" style="aspect-ratio:1500/690;border-style:solid;"><img src="images/platte-well-density/aquifer-sensitivity.webp" alt="Bar chart of the share of active wells on the most sensitive third of the basin: land 30%, domestic wells 48%, stock wells 31%, irrigation wells 67%, monitoring wells 62%"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Share of active wells on the third of the basin with the highest aquifer sensitivity scores. The dashed line is that third's share of the land.</p>
+
+    <table class="data-table">
+      <thead><tr><th>Active wells</th><th>On the most sensitive third</th><th>Compared with the land's share</th></tr></thead>
+      <tbody>
+        <tr><td>Land (for comparison)</td><td>30%</td><td>1.00</td></tr>
+        <tr><td>Domestic</td><td>48%</td><td>1.59</td></tr>
+        <tr><td>Stock</td><td>31%</td><td>1.03</td></tr>
+        <tr><td>Irrigation</td><td>67%</td><td>2.24</td></tr>
+        <tr><td>Monitoring</td><td>62%</td><td>2.07</td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Sensitive ground.</b> Outside the towns, a house usually brings its own well and its own septic system. Household wells sit on the most sensitive third of the land 1.6 times as often as they would at random, and irrigation wells 2.2 times as often. Stock wells, scattered across the range, match the land almost exactly. This shows where wells are, not that anyone chose risky ground: the most sensitive land is mostly river valleys with shallow water and sandy soils, which is also where towns, roads and irrigated farms are. It does point to where county planners and the state's groundwater staff would get most from well and septic setback rules and water testing.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <p class="eyebrow-label">Method</p>
+    <ul class="method-list">
+      <li><span class="method-num">01</span><span><b>Permits.</b> Read the State Engineer's permit layer from the basin plan without its applicant name columns, keep one record per permit number, and drop 5 permits with no date. Permits that are Cancelled, Abandoned or Expired are inactive; all others are active.</span></li>
+      <li><span class="method-num">02</span><span><b>Main use.</b> Give each permit one main use, first match wins: municipal, irrigation, industrial (with coal bed methane), domestic, stock, monitoring, other.</span></li>
+      <li><span class="method-num">03</span><span><b>Area.</b> Clip the basin to Wyoming, since the plan's outline also takes in North Park in Colorado, and tag each permit with its county. Work in an equal-area projection (EPSG:5070) so every grid square is one square mile.</span></li>
+      <li><span class="method-num">04</span><span><b>Density.</b> Bin active permits into 1 square mile squares, and count all wells, domestic and irrigation wells, and permitted irrigation yield in each.</span></li>
+      <li><span class="method-num">05</span><span><b>Sensitivity.</b> Sample the 100 m aquifer sensitivity grid under each active well. Split the basin's land into thirds by score, and compare each use's share on the top third with that third's share of the land.</span></li>
+    </ul>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">Limits</div>
+      <p style="margin:0 0 10px;">The permits stop in October 2010. A permit is not always a drilled well: 76% of active permits are reported as drilled. Many permits are located only to the centre of a 40-acre quarter-quarter section, so positions are good to about 400 m. That is fine for counts per square mile but not for any single property. Depth, water level and yield come from the permit records, and many permits leave them blank.</p>
+      <p style="margin:0;">The aquifer sensitivity map is a 1998 regional planning layer at 1:100,000 scale. Its class breaks are not in the download, so "most sensitive third" is relative to this basin. The source file holds applicant names; this project never reads them, and its outputs hold no names and no permit numbers.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:44px;">Code</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0;">One Jupyter notebook, in short sections that each explain what they do and why, downloads the public data and produces every number, the map and the charts.</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/wyoming-well-density/blob/main/platte_well_density.ipynb">platte_well_density.ipynb</a>
+      <a href="https://github.com/Sandy9687/wyoming-well-density">GitHub repository</a>
+      <a href="../projects/wyoming-well-density/outputs/county_density.csv">Density by county (CSV)</a>
+      <a href="../projects/wyoming-well-density/outputs/permits_by_decade_and_use.csv">Permits by decade and use (CSV)</a>
+      <a href="../projects/wyoming-well-density/outputs/aquifer_sensitivity_shares.csv">Aquifer sensitivity shares (CSV)</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+</body>
+</html>

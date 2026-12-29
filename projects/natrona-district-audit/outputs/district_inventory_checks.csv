@@ -1,0 +1,45 @@
+tax_code,name,type,status,formed,dor,tax_year,polygons,acres,active_not_dor,dissolved_flag_yes,stale_tax_year,no_tax_year,no_formation_date,code_has_several_names,name_has_several_codes
+80000,North Platte Water & Sewer,Sanitary Sewer/Water,Dissolved,1965.0,,,2,1350.8,False,False,False,False,False,False,False
+80001,Wardwell,Sanitary Sewer/Water,Dissolved,1970.0,Yes,2018.0,5,3044.9,False,True,True,False,False,False,False
+80002,Brooks Hat Six,Roads/Water,Dissolved,1978.0,,,5,133.4,False,False,False,False,False,False,False
+80003,Westland Park,Roads,Active,1979.0,Yes,2018.0,1,176.2,False,False,True,False,False,False,False
+80004,Park East Ranchettes,Roads,Active,1979.0,Yes,2018.0,1,318.3,False,False,True,False,False,False,False
+80005,Indian Springs,Roads,Active,1978.0,Yes,2018.0,1,187.9,False,False,True,False,False,False,False
+80006,Pioneer Water & Sewer,Sanitary Sewer/Water,Active,1980.0,Yes,2018.0,1,8808.8,False,False,True,False,False,False,False
+80007,Red Butte,Roads,Active,1980.0,Yes,2018.0,1,30.5,False,False,True,False,False,False,False
+80008,Aspens,Roads,Active,1981.0,Yes,2018.0,1,322.6,False,False,True,False,False,False,False
+80009,Skyline Ranches,I & S,Active,1984.0,Yes,2018.0,1,194.9,False,False,True,False,False,False,False
+80010,Webb Creek One,Roads,Active,1982.0,Yes,2018.0,1,101.9,False,False,True,False,False,False,False
+80011,Sandy Lake Estates,Roads,Active,1982.0,Yes,2018.0,1,598.7,False,False,True,False,False,False,False
+80012,Brookhurst,Roads,Active,1984.0,Yes,2018.0,1,341.6,False,False,True,False,False,False,False
+80016,Pursel Lands,Roads,Active,1990.0,Yes,2018.0,1,125.5,False,False,True,False,False,False,False
+80017,Vista West/Westgate,Roads/Water,Active,1990.0,Yes,2018.0,1,945.9,False,False,True,False,False,False,False
+80018,Poison Spider,Water,Active,1992.0,Yes,2018.0,1,16512.9,False,False,True,False,False,False,False
+80019,Brandt Gothberg,Water,Dissolved,1993.0,Yes,2018.0,1,134.0,False,True,True,False,False,False,False
+80020,Skyview Coleman,Roads,Active,1996.0,Yes,2018.0,1,48.3,False,False,True,False,False,False,False
+80021,Thirty Three Mile,Water,Active,1997.0,Yes,2018.0,1,14130.8,False,False,True,False,False,False,False
+80022,Sunlight,Roads,Active,1998.0,Yes,2018.0,1,282.8,False,False,True,False,False,False,False
+80023,Clear Fork,Roads,Dissolved,1999.0,Yes,2018.0,1,829.7,False,True,True,False,False,False,False
+80024,Bloody Turnip,Roads,Dissolved,1999.0,Yes,2018.0,1,294.2,False,True,True,False,False,False,False
+80025,Lakeview,Water,Active,2000.0,Yes,2018.0,1,296.3,False,False,True,False,False,False,False
+80026,Schlager Subdivision,Roads,Dissolved,2001.0,Yes,2018.0,1,210.2,False,True,True,False,False,False,False
+80027,North Mountain View,Roads/Sanitary Sewer/Water,Dissolved,2001.0,Yes,2018.0,1,103.2,False,True,True,False,False,False,False
+80028,Burd Road,Roads,Dissolved,2002.0,,,1,29.2,False,False,False,False,False,False,False
+80030,Big River Estates,Roads,Dissolved,2003.0,Yes,2018.0,1,138.0,False,True,True,False,False,False,False
+80031,East Henrie Roadway,Roads,Active,2004.0,Yes,2018.0,1,288.1,False,False,True,False,False,False,False
+80032,Renauna,Roads,Dissolved,2006.0,Yes,2018.0,1,87.2,False,True,True,False,False,False,False
+80033,SIX MILE DRAW,Roads,Active,2006.0,Yes,2018.0,2,138.0,False,False,True,False,False,False,False
+80034,Mile-Hi,I & S,Active,2009.0,Yes,2018.0,1,576.0,False,False,True,False,False,False,False
+80035,Fullspeed,Roads,Dissolved,2016.0,,,1,34.8,False,False,False,False,False,False,False
+80036,Horse Ranch Acres,Roads,Dissolved,2016.0,Yes,2018.0,1,140.1,False,True,True,False,False,False,False
+80037,Cattle Trail Acres,Roads,Active,2017.0,Yes,2018.0,1,78.6,False,False,True,False,False,False,False
+80038,Masek,Sanitary Sewer/Water,Dissolved,,,,1,5.7,False,False,False,False,True,False,False
+80042,Ardon Subdivision,Roads,Active,,,,1,33.6,True,False,False,True,True,False,False
+80043,Air Base Acres,Water,Active,1980.0,,,1,71.1,True,False,False,True,False,False,False
+80044,South Riverside Acres,Water,Active,1983.0,No,2018.0,1,278.0,True,False,True,False,False,False,False
+80045,Pleasant View Water District,Water,Active,,,,1,125.9,True,False,False,True,True,False,False
+80046,Week Creek,Roads,Active,2018.0,,,1,688.7,True,False,False,True,False,False,False
+80047,Squaw Creek Area,Roads/Water,Dissolved,2004.0,No,2018.0,1,449.0,False,False,True,False,False,False,False
+80048,Garden Creek Heights,Roads,Applied,2019.0,Yes,2019.0,1,175.0,False,False,True,False,False,False,False
+80049,Elkhorn,I & S,Applied,2003.0,,,1,965.2,False,False,False,True,False,False,False
+80050,Ridgecrest View,I & S,Active,2021.0,Yes,,1,98.2,False,False,False,True,False,False,False

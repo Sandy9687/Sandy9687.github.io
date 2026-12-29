@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special district boundary audit, Natrona County | Sandip Pantha</title>
+<meta name="description" content="A GIS audit of Natrona County's improvement and service districts against parcels, town limits and fire response zones: record checks, invalid shapes, overlaps and parcels cut by district lines.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Special district boundary audit, Natrona County, Wyoming">
+<meta property="og:description" content="44 districts checked against 42,880 parcels: 9 dissolved districts still flagged compliant, 4 overlapping pairs, and 153 parcels cut by a district line. Fire response zones leave 5 small gaps and no overlaps.">
+<meta property="og:image" content="https://sandy9687.github.io/research/images/natrona-district-audit/share.jpg">
+<meta property="og:url" content="https://sandy9687.github.io/research/natrona-district-audit.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../projects.html">Projects</a></li><li><a href="../index.html#research">All research</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../projects.html">← Back to projects</a>
+    <h1>Special district boundary audit, Natrona County</h1>
+    <div class="subhero-meta"><span>Independent project · 2026</span><span>Natrona County, Wyoming</span><span>Python · GeoPandas · ArcGIS REST</span></div>
+  </div>
+</section>
+
+<section style="padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Overview</p>
+    <p style="font-size:16.5px;max-width:760px;color:var(--text);">Wyoming improvement and service districts pave rural roads and run small water and sewer systems, and they can levy assessments on the land inside them. The county map of those districts is what decides which parcels pay. I audited Natrona County's district layer the way a county GIS office would before a tax year: checking the records against each other, testing every shape, looking for overlaps with other districts and with town limits, measuring how many parcels a district line cuts through, and checking that the fire response zones cover the whole county once.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b>44</b><span>districts in 54 polygons: 27 active, 15 dissolved and 2 applied for</span></div>
+      <div class="stat"><b>9</b><span>of the 15 dissolved districts still carry a Department of Revenue "compliant" flag</span></div>
+      <div class="stat"><b>153</b><span>parcels are cut by an active district line, 112 of them under 40 acres</span></div>
+      <div class="stat"><b>0</b><span>overlaps between fire response zones, and 5 small gaps covering 0.06% of the county</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-faint);margin:0;">Data: Natrona Regional Geospatial Cooperative public ArcGIS services (district boundaries, county and town limits, parcels, fire response zones), read in December 2026. Parcel shapes only were downloaded, with no owner, address or parcel number. The district layer's contact fields were never requested. This audit checks the map against itself; a flag means "worth a look", not "wrong".</p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Map: districts and audit flags</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0 0 18px;">Click a district for its type, compliance flag and tax year. Orange pieces are the parts of parcels that lie inside a district whose line cuts through them. Purple shows two active districts on the same land, and yellow shows district land inside a town. Fire zone gaps are a layer of their own.</p>
+    <iframe class="map-frame" src="../maps/natrona-district-audit.html" title="Map of Natrona County improvement and service districts with parcels cut by district lines, overlaps and fire zone gaps" loading="lazy"></iframe>
+    <p style="font-size:13px;color:var(--text-faint);margin:8px 0 0;"><a href="../maps/natrona-district-audit.html" style="color:var(--teal);">Open the map in its own tab →</a></p>
+  </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Results</p>
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;">
+      <div class="map-slot" style="aspect-ratio:1500/1110;border-style:solid;"><img src="images/natrona-district-audit/overview-map.webp" alt="Map of improvement and service districts around Casper, Mills, Bar Nunn and Evansville. Large active districts lie west and southwest of Casper, with many orange pieces along their edges where parcels are cut by the district line. Smaller districts lie east of Evansville and south of Casper. Dashed outlines show dissolved districts, several of them next to the city limits"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Active districts (blue), dissolved or applied districts (dashed), the cut parts of split parcels (orange) and overlaps (purple) around Casper.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Inventory.</b> The layer maps 44 districts, keyed by their tax code, in 54 polygons. Most are road districts (25), then water (7), sewer and water (4), combined improvement and service districts (4), road and water (3), and one for roads, water and sewer. The 27 active districts cover 45,800 acres, two thirds of it in two water districts west of Casper: Poison Spider (16,513 acres) and Thirty Three Mile (14,131). Several dissolved districts sit right against the Casper city limits.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;margin-top:32px;">
+      <div class="map-slot" style="aspect-ratio:1350/690;border-style:solid;"><img src="images/natrona-district-audit/record-checks.webp" alt="Bar chart of record checks: 33 districts with a newest tax year before 2020, 9 dissolved districts still flagged compliant, 6 not dissolved with no tax year, 5 active not flagged DOR-compliant, 3 with no formation date, and none with one tax code under several names or one name under several codes"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Districts failing each record check. A district can fail more than one.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Records.</b> The names and tax codes are consistent: no code carries two names and no name two codes. The tax-roll fields are where the gaps are. The newest tax year anywhere in the layer is 2019, and 33 districts show 2018 or 2019, so the compliance flag has not been refreshed in the layer for several years. Nine of the fifteen dissolved districts are still flagged as DOR-compliant, which most likely means the flag was set before they dissolved and never cleared. Five active districts are not flagged compliant: Ardon Subdivision, Air Base Acres, South Riverside Acres, Pleasant View Water District and Week Creek. Six districts that are not dissolved have no tax year at all.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Shapes and overlaps.</b> Two polygons, Westland Park and Pioneer Water &amp; Sewer, have rings that cross themselves. That is invalid geometry, which can break area sums and overlays, so both were repaired before the other checks. Four pairs of active districts share land, 83 acres in all. The largest is 79 acres where Pioneer Water &amp; Sewer overlaps the Cattle Trail Acres road district. Different services on the same land are normal, but each pair is worth confirming against the formation records. Only one pair, Pioneer and Poison Spider, both supplying water, overlaps on a single tenth of an acre, which looks like a digitising edge. Four active districts reach into a town, all by small amounts. The largest is 40 acres of Pioneer Water &amp; Sewer inside Mills, under half a percent of the district.</p>
+
+    <div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;margin-top:32px;">
+      <div class="map-slot" style="aspect-ratio:1350/780;border-style:solid;"><img src="images/natrona-district-audit/parcel-splits.webp" alt="Horizontal stacked bar chart of parcels fully inside and parcels cut by the line for twelve active districts. Pioneer Water and Sewer has 373 inside and 32 cut, Brookhurst 87 and 28, Poison Spider 121 and 26, Red Butte 44 and 14, Thirty Three Mile 124 and 12, and Vista West/Westgate 444 inside with only 3 cut"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Parcels fully inside each active district, and parcels the district line cuts through (both parts over 0.1 acre and between 1% and 99% inside).</p>
+
+    <table class="data-table">
+      <thead><tr><th>Parcel size</th><th>Fully inside a district</th><th>Cut by a district line</th><th>Share cut</th></tr></thead>
+      <tbody>
+        <tr><td>Under 5 acres</td><td>1,631</td><td>61</td><td>3.6%</td></tr>
+        <tr><td>5 to 40 acres</td><td>478</td><td>57</td><td>10.7%</td></tr>
+        <tr><td>40 to 640 acres</td><td>141</td><td>32</td><td>18.5%</td></tr>
+        <tr><td>Over 640 acres</td><td>5</td><td>13</td><td>72%</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px;color:var(--text-faint);margin:-8px 0 24px;">Counted per parcel and district pair (163 pairs, 153 parcels). Pairs where under 1% is inside or outside, or a part is under 0.1 acre, are treated as edge noise and left out.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Parcels cut by district lines.</b> Of the 2,757 parcels that touch an active district, 153 are cut by its line, with between 1% and 99% of their area inside. Large ranch parcels on the edge of the big water districts are often cut, and that is expected, since a water district follows its service area and not ownership lines. The cases that matter for the tax roll are the small ones: 112 cut parcels are under 40 acres, the size of rural home lots. Brookhurst (28 cut against 87 fully inside) and Red Butte (14 against 44) have the highest shares. Vista West/Westgate, the district with the most parcels (444 fully inside), has only 3 cut, which shows what a boundary drawn to parcel lines looks like.</p>
+
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Fire response zones.</b> The 41 fire, EMS and law response zones never overlap, so no land is assigned to two first-due answers. They leave five gaps of an acre or more, 1,991 acres in all, or 0.06% of the county. The zones also extend about 24,900 acres past the county line, which may be intended for mutual aid but is worth confirming.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <p class="eyebrow-label">Method</p>
+    <ul class="method-list">
+      <li><span class="method-num">01</span><span><b>Download.</b> Read each public ArcGIS layer page by page, asking only for the fields the audit needs. Parcel shapes come without the parcel number; district contact, address and note fields are never requested.</span></li>
+      <li><span class="method-num">02</span><span><b>Records.</b> Group polygons into districts by tax code, then test status against the DOR compliance flag, the newest tax year, formation dates and name and code consistency.</span></li>
+      <li><span class="method-num">03</span><span><b>Shapes.</b> Test validity with Shapely and repair invalid rings. Overlay active districts with each other and with town limits, in the Wyoming East Central State Plane projection, and keep pieces over 0.1 acre.</span></li>
+      <li><span class="method-num">04</span><span><b>Parcels.</b> Overlay all 42,880 parcels on the active districts and compute the share of each parcel inside. Between 1% and 99% inside, with both parts over 0.1 acre, is a cut parcel.</span></li>
+      <li><span class="method-num">05</span><span><b>Fire zones.</b> Subtract the union of the zones from the county outline to find gaps, and overlay the zones with each other to find double coverage, keeping pieces of 1 acre or more.</span></li>
+    </ul>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">Limits</div>
+      <p style="margin:0 0 10px;">The audit compares the map with itself and with other county layers. It cannot read the legal description in each district's formation resolution, so a cut parcel may be correct if the resolution really does follow a survey line through the parcel. The compliance flag and tax year are what the public layer shows; the county or the Department of Revenue may hold newer records.</p>
+      <p style="margin:0;">The 0.1-acre and 1% thresholds separate real splits from small digitising offsets. Changing them moves the counts a little but not the pattern. No parcel numbers, owner names or district contact details are in the outputs.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:44px;">Code</p>
+    <p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0;">One Jupyter notebook, in short sections that each explain what they do and why, downloads the public layers and produces every check, the map and the charts.</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/natrona-district-audit/blob/main/natrona_district_audit.ipynb">natrona_district_audit.ipynb</a>
+      <a href="https://github.com/Sandy9687/natrona-district-audit">GitHub repository</a>
+      <a href="../projects/natrona-district-audit/outputs/district_inventory_checks.csv">District checks (CSV)</a>
+      <a href="../projects/natrona-district-audit/outputs/parcel_splits_by_district.csv">Cut parcels by district (CSV)</a>
+      <a href="../projects/natrona-district-audit/outputs/district_overlaps.csv">Overlaps (CSV)</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+</body>
+</html>
