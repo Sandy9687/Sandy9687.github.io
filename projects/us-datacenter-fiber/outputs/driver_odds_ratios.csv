@@ -1,0 +1,13 @@
+driver,odds_ratio,low,high,p,vif,odds_ratio_without_VA_GA,p_without_VA_GA
+County population density,2.786,2.15,3.61,0.0,4.761,2.896,0.0
+Generation within 80 km,2.618,1.832,3.741,0.0,2.361,2.654,0.0
+County area,2.165,1.756,2.669,0.0,1.633,2.606,0.0
+Data centers within 80 km,1.543,1.333,1.786,0.0,1.705,1.451,0.0
+Closeness to 345 kV line,1.39,1.222,1.581,0.0,1.296,1.423,0.0
+Closeness to fiber corridor,1.19,1.019,1.391,0.028,1.715,1.176,0.031
+Mean temperature,1.155,0.877,1.52,0.305,1.494,1.019,0.895
+Fiber links through county,1.139,0.951,1.363,0.158,2.246,1.091,0.364
+Industrial power price,0.839,0.71,0.992,0.04,1.282,0.795,0.011
+Natural hazard loss rate,0.83,0.674,1.023,0.08,1.256,0.893,0.255
+Share of fiber cells with 2+ providers,0.789,0.637,0.977,0.03,1.404,0.844,0.098
+People within 80 km,0.57,0.416,0.779,0.0,5.117,0.634,0.014

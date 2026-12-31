@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiber routes and data centers in the United States: what drives siting, and where next? | Sandip Pantha</title>
+<meta name="description" content="Likely long-haul fiber corridors, 1,472 existing data centers and 1,043 active projects across the lower 48, with a tested county model of what drives siting and which counties look likely next.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fiber routes and data centers in the United States: what drives siting, and where next?">
+<meta property="og:description" content="Likely long-haul fiber corridors, 1,472 existing data centers and 1,043 active projects across the lower 48, with a tested county model of what drives siting and which counties look likely next.">
+<meta property="og:image" content="https://sandy9687.github.io/research/images/us-datacenter-fiber/share.jpg">
+<meta property="og:url" content="https://sandy9687.github.io/research/us-datacenter-fiber.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../projects.html">Projects</a></li><li><a href="../index.html#research">All research</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero"><div class="hero-scrim"></div><div class="wrap" style="position:relative;">
+<a class="back-link" href="../projects.html">← Back to projects</a><h1>Fiber routes and data centers in the United States: what drives siting, and where next?</h1>
+<div class="subhero-meta"><span>Independent project · 2026</span><span>Lower 48 states</span><span>Python · GeoPandas · statsmodels · scikit-learn</span></div></div></section>
+
+<section style="padding-bottom:56px;"><div class="wrap"><p class="eyebrow-label">Overview</p>
+<p style="font-size:16.5px;max-width:760px;color:var(--text);">Data centers need fast fiber, a lot of power, and land. I mapped the likely routes of long-haul fiber across the lower 48 states, the data centers already standing, and the counties where new ones are proposed or being built. I then tested which conditions go with new projects, checked whether the model works on places and dates it had not seen, and used it to find counties that look like the ones getting projects now.</p>
+<div class="stat-row"><div class="stat"><b>128,800 km</b><span>of likely long-haul fiber corridors, merged from 2,298 city-to-city links</span></div><div class="stat"><b>51%</b><span>of active projects are within 5 km of a 345 kV or higher power line, against 25% of people</span></div><div class="stat"><b>29%</b><span>of active projects are more than 50 km from any existing data center</span></div><div class="stat"><b>157</b><span>counties score high but have no project on record; 12 are also picked by a national lab model</span></div></div>
+<p style="font-size:13px;color:var(--text-faint);margin:0;">Data: iGDB and Internet Atlas fiber paths; PNNL IM3 Open Source Data Center Atlas v2026.11.02 (© OpenStreetMap contributors, ODbL) and IM3 projections v1.1 (CC BY 4.0); FracTracker Alliance U.S. Data Centers Tracker, accessed December 2026, shown as county and state totals; FCC National Broadband Map; HIFLD; EIA; FEMA; NOAA; US Census Bureau.</p></div></section>
+
+<section style="padding-top:0;padding-bottom:56px;"><div class="wrap"><p class="eyebrow-label">Map: fiber, data centers and likely next counties</p>
+<p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0 0 18px;">Blue dots are existing data centers. Dark lines are likely fiber corridors, thicker where more provider links share the route. Shaded counties have projects now or look likely next. Hover for details, and switch on the power lines to compare.</p>
+<iframe class="map-frame" src="../maps/us-datacenter-fiber.html" title="Map of the lower 48 states with fiber corridors, existing data centers, and counties with active or likely data center projects" loading="lazy"></iframe>
+<p style="font-size:13px;color:var(--text-faint);margin:8px 0 0;"><a href="../maps/us-datacenter-fiber.html" style="color:var(--teal);">Open the map in its own tab →</a></p></div></section>
+
+<section style="padding-top:0;padding-bottom:56px;"><div class="wrap"><p class="eyebrow-label">Results</p>
+<div class="map-gallery" style="grid-template-columns:1fr;max-width:900px;margin-top:32px;"><div class="map-slot" style="aspect-ratio:1800/1140;border-style:solid;"><img src="images/us-datacenter-fiber/overview-map.webp" alt="Map of the lower 48 states. Grey fiber corridors form a dense web in the East and a few long routes across the West. Blue dots for existing data centers cluster in northern Virginia, the Bay Area, Phoenix, Dallas, Chicago, Atlanta and Columbus. Orange circles for active projects are largest in northern Virginia, with many more across Texas, Georgia, Pennsylvania and Ohio"></div></div>
+<p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Likely fiber corridors, existing data centers, and active projects by county.</p>
+
+<p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Where they are.</b> Existing data centers are very concentrated. Ten counties hold 41% of the 1,472 facilities, and Loudoun County, Virginia, alone has 213. Active projects are more spread out: 1,043 of them in 464 counties, led by Virginia (263), Texas (169), Georgia (93), Pennsylvania (61) and Ohio (40). Pennsylvania stands out, with 61 active projects but only 9 existing facilities in the atlas.</p>
+
+<div class="map-gallery" style="grid-template-columns:1fr;max-width:900px;margin-top:32px;"><div class="map-slot" style="aspect-ratio:1650/540;border-style:solid;"><img src="images/us-datacenter-fiber/distance.webp" alt="Two bar charts. Within 10 km of a fiber corridor: existing data centers 85%, active projects 76%, where people live 77%, random land 31%. Within 5 km of a 345 kV or higher line: existing 44%, active projects 51%, where people live 25%, random land 14%"></div></div>
+<p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Distance to fiber and to high-voltage power, compared with where people live and with random land.</p>
+
+<p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Fiber is needed, but it does not decide.</b> Existing data centers hug the fiber corridors: 85% are within 10 km. But so are 77% of people, and active projects are no closer than people are (76%). Taking fiber out of the model hardly changes how well it predicts. Fiber already reaches most places a developer would look at, so it rarely separates one from another.</p>
+
+<p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Power is what sets projects apart.</b> Active projects are twice as likely as people to be within 5 km of a 345 kV or higher line, and more likely than the data centers already built.</p>
+
+<div class="map-gallery" style="grid-template-columns:1fr;max-width:820px;margin-top:32px;"><div class="map-slot" style="aspect-ratio:1350/750;border-style:solid;"><img src="images/us-datacenter-fiber/drivers.webp" alt="Dot chart of odds ratios with 95% intervals. Above 1: county population density 2.8, generation within 80 km 2.6, county area 2.2, data centers within 80 km 1.5, closeness to a 345 kV line 1.4, closeness to a fiber corridor 1.2. Not clear: mean temperature, fiber links, natural hazard loss rate. Below 1: industrial power price 0.84, share of fiber cells with two or more providers 0.79, people within 80 km 0.57"></div></div>
+<p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">What goes with having an active project, with the other factors held fixed. Above 1 means more likely.</p>
+
+<p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Drivers, side by side.</b> With everything else held fixed, projects are more likely in populated counties with room to build, near a lot of generating capacity, near existing data centers, and near high-voltage lines. Cheaper industrial power helps a little. Climate and natural hazards show no clear effect. The negative sign for people within 80 km is measured with the county’s own density held fixed, and the two overlap, so read it with care. It fits a pattern of projects choosing populated counties outside the very largest metro areas.</p>
+
+<p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>New projects are moving out.</b> The median existing data center has 1.1 million people within 25 km. The median active project has 360,000. And 29% of active projects are more than 50 km from any existing facility. Leaving Virginia out makes the shift stronger, not weaker. They are also large: where a size is stated (430 projects), the median is 300 MW and a quarter are 1,000 MW or more, though these are often plans for a full build-out.</p>
+
+<div class="map-gallery" style="grid-template-columns:1fr;max-width:900px;margin-top:32px;"><div class="map-slot" style="aspect-ratio:1800/1140;border-style:solid;"><img src="images/us-datacenter-fiber/next-map.webp" alt="County map. Orange counties have active projects now, mostly in Virginia, Texas, Georgia, Pennsylvania, Ohio, Indiana and Arizona. Light blue counties score high in this model only, with groups in Texas, Florida, the Carolinas, Illinois, Ohio and Washington. Twelve dark blue counties are supported by both models"></div></div>
+<p style="font-size:13.5px;color:var(--text-faint);margin:8px 0 28px;">Counties with active projects now, and counties that look likely next.</p>
+
+<p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Where next?</b> The surest answer is where projects already are: around the Virginia, Texas, Georgia, Pennsylvania and Ohio hubs. Beyond those, 157 counties score in the top 15% with no project on record. The most are in Texas (18), Florida (14), North Carolina (12), Illinois (9) and Ohio (9). Among the highest scores are York and Greenville, SC; Gwinnett, GA; Gaston and Cleveland, NC; Fort Bend and Comal, TX; and Broward, FL.</p>
+
+<p style="font-size:15px;color:var(--text-dim);max-width:760px;">Twelve are also placed by at least half of the scenarios in PNNL’s separate siting model: Gwinnett GA, Broward FL, Rockland NY, Frederick VA, Sarpy NE, McHenry IL, Morris, Bergen and Monmouth NJ, Sacramento CA, Clackamas OR and Story IA. Some of the 157 already have data centers, such as Sarpy with 15, so a missing project may be a gap in the tracker.</p>
+
+<p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Policy can overrule all of this.</b> In August 2026 <a href="https://www.hklaw.com/en/insights/publications/2026/08/texas-gov-abbott-directs-data-center-audit">Texas ordered an audit</a> of data center projects before more are approved to connect to its grid. In December 2026 <a href="https://gothamist.com/news/ny-gov-hochul-cuts-deal-to-sign-data-center-moratorium-bill">New York signed a pause</a> on large new data centers through 2027. The two states hold 25 of the 157 counties. Several states also paused or cut data center tax breaks in 2026. None of this is in the score.</p>
+
+<p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>Wyoming.</b> Laramie County (Cheyenne) scores in the top 2% of counties. It has 18 existing facilities and 4 active projects. Sweetwater County is the only Wyoming county on the likely next list: it lies on the Interstate 80 fiber corridor, within 8 km of a 345 kV line. Most of the state scores low, mainly because so few people live there.</p>
+
+<table class="data-table"><thead><tr><th>How well does the model predict?</th><th>States it had not seen (AUC)</th><th>First records in 2026 (AUC)</th></tr></thead><tbody>
+<tr><td>All drivers</td><td>0.82</td><td>0.77</td></tr><tr><td>Without fiber</td><td>0.82</td><td>0.77</td></tr><tr><td>Without power</td><td>0.80</td><td>0.74</td></tr><tr><td>People nearby only</td><td>0.72</td><td>0.68</td></tr><tr><td>Data centers nearby only</td><td>0.70</td><td>0.64</td></tr></tbody></table>
+<p style="font-size:15px;color:var(--text-dim);max-width:760px;"><b>How far to trust it.</b> AUC is the chance that a county with a project scores above one without; 0.5 is a coin flip. Fitted only on projects recorded by the end of 2025, the model’s top 10% of remaining counties held 31% of those that got a first project record in 2026, three times what chance would give. That also means most of the new counties came from outside the top 10%. The score narrows the search. It does not name sites. PNNL’s model agrees only weakly with it, and on its own picks out today’s active counties only a little better than chance (AUC 0.59).</p>
+
+</div></section>
+
+<section style="padding-top:0;"><div class="wrap"><p class="eyebrow-label">Method</p><ul class="method-list">
+<li><span class="method-num">01</span><span><b>Fiber corridors.</b> Take 2,918 US city-to-city links from iGDB, drop those over 1,000 km, whose drawn path is mostly a guess, and merge links that follow the same road into one corridor.</span></li>
+<li><span class="method-num">02</span><span><b>Sites.</b> Count each existing facility once from the IM3 atlas. Place tracker projects in counties, drop repeats, and keep cancelled and suspended projects apart.</span></li>
+<li><span class="method-num">03</span><span><b>Fair comparison.</b> Compare distances to fiber and power with where people live, not only with random land, since nearly everything is built near roads.</span></li>
+<li><span class="method-num">04</span><span><b>Drivers.</b> Fit a logistic regression on 3,109 counties with 12 drivers, with errors grouped by state, and repeat it without Virginia and Georgia, where the tracker is densest.</span></li>
+<li><span class="method-num">05</span><span><b>Tests.</b> Predict states the model has not seen, and counties whose first project was recorded in 2026.</span></li>
+<li><span class="method-num">06</span><span><b>Likely next.</b> List counties that stay in the top 15% in at least 80% of 200 refits and have no project on record. Counties above 2,000 people per km² are screened out by rule, because the model alone would rank places like Manhattan highly.</span></li>
+</ul>
+<div class="thesis-box" style="margin-top:44px;"><div class="tb-label">Limits</div>
+<p style="margin:0 0 10px;">The fiber lines are likely routes, not surveyed cables. They come from provider maps of about 2013, drawn along roads, and miss newer builds. Exact routes are private. OpenStreetMap misses some data centers, and the tracker leans towards large projects and states with active local groups.</p>
+<p style="margin:0;">The model shows what goes with projects, not what causes them. It leaves out tax breaks, land prices, water, substation capacity and local opposition. Many proposals will never be built, and the tracker’s dates are when a record was added, not when a project was announced. Do not use this to pick or value a site.</p></div>
+<p class="eyebrow-label" style="margin-top:44px;">Code</p>
+<p style="font-size:15px;color:var(--text-dim);max-width:760px;margin:0;">One Jupyter notebook downloads the public data and produces every number, map and chart. No account or key is needed.</p>
+<div class="code-links"><a href="https://github.com/Sandy9687/us-datacenter-fiber/blob/main/us_datacenter_fiber.ipynb">us_datacenter_fiber.ipynb</a><a href="https://github.com/Sandy9687/us-datacenter-fiber">GitHub repository</a><a href="../projects/us-datacenter-fiber/outputs/likely_next_counties.csv">Likely next counties (CSV)</a><a href="../projects/us-datacenter-fiber/outputs/driver_odds_ratios.csv">Driver odds ratios (CSV)</a><a href="../projects/us-datacenter-fiber/outputs/state_summary.csv">State summary (CSV)</a></div>
+</div></section>
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+</body>
+</html>
